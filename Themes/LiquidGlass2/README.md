@@ -6,6 +6,7 @@
 ![Screenshot](searchscreenshot.png)
 
 > [!IMPORTANT]
+> Tested on latest 26300.10075 Windows Version.
 > This theme is designed for the [redesigned Windows 11 Start menu](https://microsoft.design/articles/start-fresh-redesigning-windows-start-menu/) that is available on version 24H2 and later.
 
 > [!NOTE]
@@ -144,6 +145,7 @@ controlStyles:
       - Width={{MenuWidth * 0.89}}
       - MinWidth:=200
       - Canvas.ZIndex=10
+      - // Bottom tray holding profile, download, power, etc buttons 
   - target: Microsoft.UI.Xaml.Controls.DropDownButton > Grid@CommonStates
     styles:
       - CornerRadius=15
@@ -156,6 +158,7 @@ controlStyles:
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.05" ScaleY="1.025" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
+      - // Dropdown button to select the way you wanna see your apps 
   - target: Button#AddButton
     styles:
       - Background:=$Glass
@@ -241,11 +244,17 @@ controlStyles:
       - Visibility=1
   - target: Windows.UI.Xaml.Controls.ContentDialog
     styles:
-      - Background:=<WindhawkBlur BlurAmount="8" TintColor="#10151515"/>
+      - Background:=<WindhawkBlur BlurAmount="8" TintColor="#10151515" TintSaturation="1.5"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50696969" Offset="0.5" /><GradientStop Color="#653C3C3C" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=30
       - RequestedTheme=Dark
+  - target: Windows.UI.Xaml.Controls.ContentDialog > Border#BackgroundElement
+    styles:
+      - Background=Transparent
+  - target: Windows.UI.Xaml.Controls.ContentDialog > Border#Container
+    styles:
+      - Background=Transparent
   - target: Grid#CommandSpace
     styles:
       - Background=Transparent
@@ -342,25 +351,33 @@ controlStyles:
       - BorderBrush:=Transparent
       - BorderThickness=0
       - CornerRadius=21
+  - target: Windows.UI.Xaml.Controls.ScrollViewer > Windows.UI.Xaml.Controls.ScrollContentPresenter > Windows.UI.Xaml.Controls.Border
+    styles:
+      - ActualWidth=>SearchWinW
+      - ActualHeight=>SearchWinHyt
   - target: Cortana.UI.Views.TaskbarSearchPage
     styles:
       - Background:=Transparent
       - Width=Auto
       - ActualWidth=>SearchPageWidth
       - ActualHeight=>SearchPageHeight
+      - Margin=0,0,0,{{SearchWinW==``?0:SearchWinHyt==``?0:SearchWinHyt>SearchWinW*0.97?max(0,SearchWinHyt-SearchWinW*0.925):0}}
   - target: Windows.UI.Xaml.PopupRoot
     styles:
       - CornerRadius=50
   - target: MenuFlyoutPresenter
     styles:
-      - Background:=Transparent
-      - CornerRadius=40
-      - BorderThickness=0
+      - Background:=Red
+      - CornerRadius={{FlyoutHeight==``?40:MenuHeight==``?40:FlyoutHeight<MenuHeight*0.1067?MenuHeight*0.0373:FlyoutHeight<MenuHeight*0.2667?MenuHeight*0.05:MenuHeight*0.0533}}
+      - BorderThickness=5
+      - BorderBrush=Red
+      - Margin=-10
   - target: MenuFlyoutPresenter > Border
     styles:
+      - ActualHeight=>FlyoutHeight
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#60CDCDCD" Offset="0.25" /><GradientStop Color="#40CDCDCD" Offset="0.4" /><GradientStop Color="#40696969" Offset="0.65" /><GradientStop Color="#553C3C3C" Offset="1" /></LinearGradientBrush>
       - Background:=$GlassDark
-      - CornerRadius=40
+      - CornerRadius={{FlyoutHeight==``?40:MenuHeight==``?40:FlyoutHeight<MenuHeight*0.1067?MenuHeight*0.0373:FlyoutHeight<MenuHeight*0.2667?MenuHeight*0.05:MenuHeight*0.0533}}
       - BorderThickness=1,1,1,1
       - Padding=8,6,8,7
   - target: MenuFlyoutItem
@@ -587,6 +604,9 @@ controlStyles:
       - MinWidth=55
       - Height={{ max(52, min(100, PinAppHyt * 1.22)) }}
       - Width={{ max(55, min(105, PinAppWid * 1.22)) }}
+  - target: Border#FolderPlate > TextBlock
+    styles:
+      - // Might be used in future
   - target: FlyoutPresenter
     styles:
       - BorderThickness=0
@@ -626,6 +646,8 @@ controlStyles:
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.05" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
       - Margin=0,2,10,0
+themeResourceVariables:
+  - ''
 webContentStyles:
   - target: '*'
     styles:
