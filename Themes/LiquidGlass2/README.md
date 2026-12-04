@@ -6,6 +6,7 @@
 ![Screenshot](searchscreenshot.png)
 
 > [!IMPORTANT]
+> Tested on latest 26300.10075 Windows Version.
 > This theme is designed for the [redesigned Windows 11 Start menu](https://microsoft.design/articles/start-fresh-redesigning-windows-start-menu/) that is available on version 24H2 and later.
 
 > [!NOTE]
@@ -37,7 +38,7 @@ styleConstants:
   - Glass=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.1" />
   - Frosted=<WindhawkBlur BlurAmount="15" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.3" />
   - Acrylic=<AcrylicBrush TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0" FallbackColor="{ThemeResource SystemChromeMediumColor}" />
-  - BorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50808080" Offset="0.0" /><GradientStop Color="#50404040" Offset="0.25" /><GradientStop Color="#50808080" Offset="1" /></LinearGradientBrush>
+  - BorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70909090" Offset="0.0" /><GradientStop Color="#10404040" Offset="0.25" /><GradientStop Color="#10404040" Offset="0.75" /><GradientStop Color="#70909090" Offset="1" /></LinearGradientBrush>
   - BorderBrush2=<WindhawkBlur BlurAmount="10" TintColor="#909090" TintOpacity="0.3"/>
   - ClockBG=<WindhawkBlur BlurAmount="15" TintColor="{ThemeResource SystemAccentColorLight2}" TintOpacity="0.3" />
   - BorderThickness=0.3,1,0.3,1
@@ -64,8 +65,18 @@ controlStyles:
     styles:
       - Background:=$GlassDark
       - CornerRadius=62,62,58,58
-      - BorderThickness=$BorderThickness
+      - BorderThickness=0,1,0,1
       - BorderBrush:=$BorderBrush
+      - Padding=0
+  - target: Border#MainMenuHighContrastBorder
+    styles:
+      - Visibility=0
+      - IsHitTestVisible=False
+      - Background:=Transparent
+      - Margin=0
+      - CornerRadius=61,61,57,57
+      - BorderThickness=1,0.5,1,0.5
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#10101010" Offset="0" /><GradientStop Color="#30101010" Offset="0.2" /><GradientStop Color="#30101010" Offset="0.8" /><GradientStop Color="#10101010" Offset="1" /></LinearGradientBrush>
   - target: Grid#Root > Border
     styles:
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#69B5B5B5" Offset="0.0" /><GradientStop Color="#40B5B5B5" Offset="0.2" /><GradientStop Color="#50303030" Offset="0.3" /><GradientStop Color="#50101010" Offset="0.65" /><GradientStop Color="#50303030" Offset="0.75" /><GradientStop Color="#50ACACAC" Offset="1" /></LinearGradientBrush>
@@ -133,17 +144,26 @@ controlStyles:
   - target: Grid#NavPanePlaceholder
     styles:
       - Background:=$GlassDarkBottomTray
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50404040" Offset="0.1" /><GradientStop Color="#69404040" Offset="0.25" /><GradientStop Color="#60292929" Offset="0.5" /><GradientStop Color="#69404040" Offset="0.75" /><GradientStop Color="#50404040" Offset="0.9" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50404040" Offset="0.15" /><GradientStop Color="#69404040" Offset="0.25" /><GradientStop Color="#60292929" Offset="0.5" /><GradientStop Color="#69404040" Offset="0.75" /><GradientStop Color="#50404040" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
       - CornerRadius=26
-      - BorderThickness=1.2,1,1.2,1
+      - BorderThickness=0.3,1,0.3,1
       - Height={{MenuHeight * 0.069}}
       - MinHeight=52
       - MaxHeight=56
-      - Padding=5,0,5,0
+      - Padding=0
       - Margin:=10,0,0,10
       - Width={{MenuWidth * 0.89}}
       - MinWidth:=200
       - Canvas.ZIndex=10
+      - // Bottom tray holding profile, download, power, etc buttons
+  - target: StartDocked.NavigationPaneView#UserControl > Grid#RootPanel
+    styles:
+      - Margin=0
+      - Padding=5,0,5,0
+      - CornerRadius=26
+      - BorderThickness=1
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#19101010" Offset="0" /><GradientStop Color="#30101010" Offset="0.2" /><GradientStop Color="#30101010" Offset="0.8" /><GradientStop Color="#19101010" Offset="1" /></LinearGradientBrush>
+      - // Inner dark bevel for bottom tray dual border
   - target: Microsoft.UI.Xaml.Controls.DropDownButton > Grid@CommonStates
     styles:
       - CornerRadius=15
@@ -156,6 +176,7 @@ controlStyles:
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.05" ScaleY="1.025" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
+      - // Dropdown button to select the way you wanna see your apps
   - target: Button#AddButton
     styles:
       - Background:=$Glass
@@ -241,11 +262,17 @@ controlStyles:
       - Visibility=1
   - target: Windows.UI.Xaml.Controls.ContentDialog
     styles:
-      - Background:=<WindhawkBlur BlurAmount="8" TintColor="#10151515"/>
+      - Background:=<WindhawkBlur BlurAmount="8" TintColor="#10151515" TintSaturation="1.5"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50696969" Offset="0.5" /><GradientStop Color="#653C3C3C" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=30
       - RequestedTheme=Dark
+  - target: Windows.UI.Xaml.Controls.ContentDialog > Border#BackgroundElement
+    styles:
+      - Background=Transparent
+  - target: Windows.UI.Xaml.Controls.ContentDialog > Border#Container
+    styles:
+      - Background=Transparent
   - target: Grid#CommandSpace
     styles:
       - Background=Transparent
@@ -300,8 +327,12 @@ controlStyles:
       - BorderBrush:=$BorderBrush
   - target: Grid#CompanionRoot > Border#AcrylicOverlay
     styles:
-      - CornerRadius=58
-      - BorderThickness=0
+      - Background:=Transparent
+      - Margin=0.3,1,0.3,1
+      - CornerRadius=57
+      - BorderThickness=1
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#19101010" Offset="0" /><GradientStop Color="#30101010" Offset="0.2" /><GradientStop Color="#30101010" Offset="0.8" /><GradientStop Color="#19101010" Offset="1" /></LinearGradientBrush>
+      - // Inner dark bevel for companion panel dual border
   - target: Border#RightCompanionDropShadow
     styles:
       - CornerRadius=58
@@ -333,36 +364,53 @@ controlStyles:
   - target: StartMenu.SearchBoxToggleButton#SearchBoxToggleButton > Grid
     styles:
       - Background:=<WindhawkBlur BlurAmount="18" TintColor="#19292929"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50696969" Offset="0.5" /><GradientStop Color="#653C3C3C" Offset="1" /></LinearGradientBrush>
-      - BorderThickness=1.2,1,1.2,1.2
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#10101010" Offset="0.2" /><GradientStop Color="#10101010" Offset="0.8" /><GradientStop Color="#70B0B0B0" Offset="1" /></LinearGradientBrush>
+      - BorderThickness=0.3,1,0.3,1
       - CornerRadius=21
   - target: StartMenu.SearchBoxToggleButton#SearchBoxToggleButton > Grid@CommonStates > Border#BorderElement
     styles:
       - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#6F000000" Offset="0.0" /><GradientStop Color="#40000000" Offset="0.3" /><GradientStop Color="#30000000" Offset="0.41" /><GradientStop Color="#10000000" Offset="0.6" /><GradientStop Color="#00000000" Offset="0.8" /><GradientStop Color="#00000000" Offset="1" /></LinearGradientBrush>
-      - BorderBrush:=Transparent
-      - BorderThickness=0
-      - CornerRadius=21
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#19101010" Offset="0" /><GradientStop Color="#60101010" Offset="0.2" /><GradientStop Color="#60101010" Offset="0.8" /><GradientStop Color="#19101010" Offset="1" /></LinearGradientBrush>
+      - BorderThickness=1
+      - Margin=0
+      - CornerRadius=20
+      - // Inner dark bevel for Start search bar dual border
+  - target: Windows.UI.Xaml.Controls.ScrollViewer > Windows.UI.Xaml.Controls.ScrollContentPresenter > Windows.UI.Xaml.Controls.Border
+    styles:
+      - ActualWidth=>SearchWinW
+      - ActualHeight=>SearchWinHyt
   - target: Cortana.UI.Views.TaskbarSearchPage
     styles:
       - Background:=Transparent
       - Width=Auto
       - ActualWidth=>SearchPageWidth
       - ActualHeight=>SearchPageHeight
+      - Margin=0,0,0,{{SearchWinW==``?0:SearchWinHyt==``?0:SearchWinHyt>SearchWinW*0.97?max(0,SearchWinHyt-SearchWinW*0.925):0}}
   - target: Windows.UI.Xaml.PopupRoot
     styles:
       - CornerRadius=50
   - target: MenuFlyoutPresenter
     styles:
-      - Background:=Transparent
-      - CornerRadius=40
+      - CornerRadius={{FlyoutHeight==``?40:MenuHeight==``?40:FlyoutHeight<MenuHeight*0.1067?MenuHeight*0.0373:FlyoutHeight<MenuHeight*0.2667?MenuHeight*0.05:MenuHeight*0.0533}}
       - BorderThickness=0
+      - // Layer that control shadows of rightclick / doubletap flyouts
   - target: MenuFlyoutPresenter > Border
     styles:
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#60CDCDCD" Offset="0.25" /><GradientStop Color="#40CDCDCD" Offset="0.4" /><GradientStop Color="#40696969" Offset="0.65" /><GradientStop Color="#553C3C3C" Offset="1" /></LinearGradientBrush>
+      - ActualHeight=>FlyoutHeight
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#10696969" Offset="0.2" /><GradientStop Color="#10696969" Offset="0.8" /><GradientStop Color="#55C3C3C3" Offset="1" /></LinearGradientBrush>
       - Background:=$GlassDark
-      - CornerRadius=40
-      - BorderThickness=1,1,1,1
+      - CornerRadius={{FlyoutHeight==``?40:MenuHeight==``?40:FlyoutHeight<MenuHeight*0.1067?MenuHeight*0.0373:FlyoutHeight<MenuHeight*0.2667?MenuHeight*0.05:MenuHeight*0.0533}}
+      - BorderThickness=0.5,1,0.5,1
+      - Padding=0
+      - // Layer holding bg, borders, etc of rightclick / doubletap flyouts
+  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer
+    styles:
+      - Margin=0
+      - CornerRadius={{FlyoutHeight==``?40:MenuHeight==``?40:FlyoutHeight<MenuHeight*0.1067?MenuHeight*0.0373:FlyoutHeight<MenuHeight*0.2667?MenuHeight*0.05:MenuHeight*0.0533}}
       - Padding=8,6,8,7
+      - BorderThickness:=1
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#19101010" Offset="0" /><GradientStop Color="#30101010" Offset="0.2" /><GradientStop Color="#30101010" Offset="0.8" /><GradientStop Color="#19101010" Offset="1" /></LinearGradientBrush>
+      - // Scrollviewer of that Layer holding bg, borders, etc of rightclick / doubletap flyouts, which has extra borders giving macOS dual borders feel
   - target: MenuFlyoutItem
     styles:
       - CornerRadius=11
@@ -518,15 +566,16 @@ controlStyles:
   - target: Cortana.UI.Views.CortanaRichSearchBox#SearchTextBox > Grid@CommonStates > Border#BorderElement
     styles:
       - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#6F000000" Offset="0.0" /><GradientStop Color="#40000000" Offset="0.3" /><GradientStop Color="#30000000" Offset="0.41" /><GradientStop Color="#10000000" Offset="0.6" /><GradientStop Color="#00000000" Offset="0.8" /><GradientStop Color="#00000000" Offset="1" /></LinearGradientBrush>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50696969" Offset="0.5" /><GradientStop Color="#653C3C3C" Offset="1" /></LinearGradientBrush>
-      - BorderThickness=1.2,1,1.2,1.2
-      - CornerRadius=20
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#19101010" Offset="0" /><GradientStop Color="#30101010" Offset="0.2" /><GradientStop Color="#30101010" Offset="0.8" /><GradientStop Color="#19101010" Offset="1" /></LinearGradientBrush>
+      - BorderThickness=1
+      - CornerRadius=19
       - Height={{SearchPageHeight * 0.055}}
+      - // Inner dark bevel for Search Page search box dual border
   - target: Cortana.UI.Views.RichSearchBoxControl#SearchBoxControl > Grid#RootGrid
     styles:
       - Background:=<WindhawkBlur BlurAmount="18" TintColor="#193A3A3A"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50696969" Offset="0.5" /><GradientStop Color="#653C3C3C" Offset="1" /></LinearGradientBrush>
-      - BorderThickness=0
+      - BorderThickness=1.2,1,1.2,1.2
       - CornerRadius=20
       - Height={{SearchPageHeight * 0.055}}
   - target: Cortana.UI.Views.RichSearchBoxControl#SearchBoxControl
@@ -587,6 +636,9 @@ controlStyles:
       - MinWidth=55
       - Height={{ max(52, min(100, PinAppHyt * 1.22)) }}
       - Width={{ max(55, min(105, PinAppWid * 1.22)) }}
+  - target: Border#FolderPlate > TextBlock
+    styles:
+      - // Might be used in future
   - target: FlyoutPresenter
     styles:
       - BorderThickness=0
@@ -603,21 +655,24 @@ controlStyles:
   - target: AccountControl.View.AccountControlFlyout > Grid
     styles:
       - Background:=<WindhawkBlur BlurAmount="6" TintColor="#353A3A3A"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#58BFBFBF" Offset="0.0" /><GradientStop Color="#1F050505" Offset="0.28" /><GradientStop Color="#50040404" Offset="0.5" /><GradientStop Color="#1F050505" Offset="0.72" /><GradientStop Color="#58B5B5B5" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#58BFBFBF" Offset="0.0" /><GradientStop Color="#10303030" Offset="0.2" /><GradientStop Color="#10303030" Offset="0.5" /><GradientStop Color="#10303030" Offset="0.8" /><GradientStop Color="#58B5B5B5" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=40
+      - Padding=0
   - target: AccountControl.View.UserProfileView
     styles:
-      - Background:=Transparent
-      - CornerRadius=40
+      - Margin=10
   - target: AccountControl.View.UserProfileView > Grid
     styles:
-      - Background:=Transparent
+      - Background:=<WindhawkBlur BlurAmount="10" TintColor="#19292929" TintSaturation="1.5" />
+      - CornerRadius=40
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#5FBFBFBF" Offset="0.0" /><GradientStop Color="#2F050505" Offset="0.28" /><GradientStop Color="#5F040404" Offset="0.5" /><GradientStop Color="#2F050505" Offset="0.72" /><GradientStop Color="#5FB5B5B5" Offset="1" /></LinearGradientBrush>
+      - BorderThickness:=1
   - target: AccountControl.View.DeviceOpsView > StackPanel@CommonStates > Button
     styles:
-      - Background:=<WindhawkBlur BlurAmount="18" TintColor="#19292929"/>
-      - Background@PointerOver:=<WindhawkBlur BlurAmount="18" TintColor="#19292929"/>
-      - Background@Pressed:=<WindhawkBlur BlurAmount="18" TintColor="#19292929"/>
+      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#19292929"/>
+      - Background@PointerOver:=<WindhawkBlur BlurAmount="0" TintColor="#19292929"/>
+      - Background@Pressed:=<WindhawkBlur BlurAmount="0" TintColor="#19292929"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0.45,0" EndPoint="0.55,1"><GradientStop Color="#5FBFBFBF" Offset="0.0" /><GradientStop Color="#2F050505" Offset="0.28" /><GradientStop Color="#5F040404" Offset="0.5" /><GradientStop Color="#2F050505" Offset="0.72" /><GradientStop Color="#5FB5B5B5" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=19
@@ -625,7 +680,9 @@ controlStyles:
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.05" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
-      - Margin=0,2,10,0
+      - Margin=0,10,15,0
+themeResourceVariables:
+  - ''
 webContentStyles:
   - target: '*'
     styles:
@@ -648,10 +705,12 @@ webContentStyles:
       - 'border-radius: 50px !important'
       - 'height: auto !important'
       - 'line-height: normal !important'
-      - 'margin: 1px 10px 3px 5px !important'
+      - 'margin-right: 10px !important'
+      - 'margin-left: 5px !important'
       - 'padding: 7px 15px 8px 15px !important'
       - 'color: white !important'
       - 'text-transform: none !important'
+      - // Controls bg, border, etc of "Settings" header
   - target: div[data-region="TopApps"] .groupTitle, .groupContainer:nth-of-type(3) .groupTitle
     styles:
       - 'background-color: rgba(20, 20, 20, 0.4) !important'
@@ -663,17 +722,20 @@ webContentStyles:
       - 'padding: 7px 15px 8px 15px !important'
       - 'color: white !important'
       - 'text-transform: none !important'
+      - // Controls bg, border, etc of "Folders" header
   - target: .groupContainer:nth-of-type(2) .suggestion
     styles:
       - 'background-color: rgba(50, 50, 50, 0.3) !important'
       - 'border: 1.2px solid rgba(181, 181, 181, 0.25) !important'
       - 'border-radius: 20px !important'
       - 'padding: 3px 5px 0px 5px !important'
+      - // Controls bg, border, etc of search results beneath "Settings" section
   - target: div[data-region="TopApps"] .suggestion, .groupContainer:nth-of-type(3) .suggestion
     styles:
       - 'background-color: rgba(45, 45, 45, 0.25) !important'
       - 'border: 1px solid rgba(181, 181, 181, 0.25) !important'
       - 'border-radius: 30px !important'
+      - // Controls bg, border, etc of search results beneath "Folders" section
   - target: .groupContainer:nth-of-type(2) .suggsList, div[data-region="QuickActionList"] .suggsList, div[data-region="TrendingWebSearches"] .suggsList
     styles:
       - 'background-color: rgba(45, 45, 45, 0.22) !important'
@@ -681,5 +743,6 @@ webContentStyles:
       - 'border-radius: 30px !important'
       - 'padding: 16px 15px 5px 20px !important'
       - 'margin: 0px 10px 15px 5px !important'
+      - // Controls bg, border, etc of container holding search results beneath "Settings" section
 ```
 </details>
