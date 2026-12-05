@@ -444,6 +444,7 @@ controlStyles:
 # Suggestion 2 (hopefully)
 # NOTE: First target is inside "Show all" (suggestions) button, 24h2. Third target is a guess for old Start Menu (23h2 and older)
   - target: ListViewItem#RecommendedItemRoot1 > Grid@CommonStates > Border#BorderBackground, GridViewItem#RecommendedItemRoot1 > Border@CommonStates > Grid > Border#BackgroundBorder
+    styles:
       - CornerRadius=$mcr
       - Background@Normal:=$bn
       - Background@PointerOver:=$bh
