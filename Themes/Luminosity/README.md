@@ -200,7 +200,8 @@ I didn't know how to fix these. I couldn't find the correct target names, or I'm
 
 ## Theme selection
 
-The theme is integrated into the mod and can be selected directly from the mod's settings:
+The theme is integrated into the mod and can be selected directly from the mod's
+settings:
 
 * Open the Windows 11 Start Menu Styler mod in Windhawk.
 * Go to the "Settings" tab.
@@ -213,8 +214,6 @@ The theme styles can also be imported manually. To do that, follow these steps:
 * Open the Windows 11 Start Menu Styler mod in Windhawk.
 * Go to the "Settings" tab and select "Textual mode".
 * Copy the content below to the text box and click "Save settings".
-
----
 
 <details>
 <summary>Content to import (click to expand)</summary>
@@ -962,5 +961,4 @@ themeResourceVariables:
   - SolidBg@Dark=#10FFFFFF
   - SolidBg@Light=#90FFFFFF
 ```
-
 </details>
