@@ -17,12 +17,12 @@ theme automatically.
 
 ## Theme selection
 
-The theme is integrated into the mod and can be selected directly from the
-mod's settings:
+The theme is integrated into the mod and can be selected directly from the mod's
+settings:
 
 * Open the Windows 11 Start Menu Styler mod in Windhawk.
 * Go to the "Settings" tab.
-* Select **LumiPill** as the theme and save the settings.
+* Select the theme and save the settings.
 
 ## Manual installation
 
