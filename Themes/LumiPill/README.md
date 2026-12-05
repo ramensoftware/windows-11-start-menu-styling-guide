@@ -276,9 +276,9 @@ controlStyles:
   - target: Microsoft.UI.Xaml.Controls.DropDownButton#ViewSelectionButton > Windows.UI.Xaml.Controls.Grid@CommonStates
     styles:
       - CornerRadius=16
-      - Background@Normal=$PillBg
-      - Background@PointerOver=$PillHover
-      - Background@Pressed=$PillPressed
+      - Background:=<SolidColorBrush Color="{ThemeResource LumiStartPillBgColor}" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource LumiStartPillHoverColor}" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource LumiStartPillPressedColor}" />
       - BorderBrush=$InnerBorder
       - BorderThickness=1
       - BackgroundTransition:=$HoverFade
@@ -346,5 +346,11 @@ themeResourceVariables:
   - LumiStartTileHover@Dark:=<SolidColorBrush Color="#24FFFFFF" />
   - LumiStartTilePressed@Light:=<SolidColorBrush Color="#26FFFFFF" />
   - LumiStartTilePressed@Dark:=<SolidColorBrush Color="#14FFFFFF" />
+  - LumiStartPillBgColor@Light=#4AFFFFFF
+  - LumiStartPillBgColor@Dark=#20FFFFFF
+  - LumiStartPillHoverColor@Light=#68FFFFFF
+  - LumiStartPillHoverColor@Dark=#30FFFFFF
+  - LumiStartPillPressedColor@Light=#2EFFFFFF
+  - LumiStartPillPressedColor@Dark=#12FFFFFF
 ```
 </details>
