@@ -6,12 +6,12 @@
 ![Screenshot](searchscreenshot.png)
 
 > [!IMPORTANT]
-> Tested on latest 26300.10075 Windows Version.
+> Tested on Windows build 26300.10075, the latest version at the time of writing.
 > This theme is designed for the [redesigned Windows 11 Start menu](https://microsoft.design/articles/start-fresh-redesigning-windows-start-menu/) that is available on version 24H2 and later.
 
 > [!NOTE]
-> This theme is made for Dark mode only.
-> This theme might require at least an 8th/10th gen CPU (if using Intel).
+> This theme is made for dark mode only.
+> This theme might require at least an 8th or 10th generation Intel CPU.
 
 ## Theme selection
 
