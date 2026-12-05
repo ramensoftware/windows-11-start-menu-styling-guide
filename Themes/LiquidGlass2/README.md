@@ -267,9 +267,6 @@ controlStyles:
       - BorderThickness=1
       - CornerRadius=30
       - RequestedTheme=Dark
-  - target: Windows.UI.Xaml.Controls.ContentDialog > Border#BackgroundElement
-    styles:
-      - Background=Transparent
   - target: Windows.UI.Xaml.Controls.ContentDialog > Border#Container
     styles:
       - Background=Transparent
@@ -636,9 +633,6 @@ controlStyles:
       - MinWidth=55
       - Height={{ max(52, min(100, PinAppHyt * 1.22)) }}
       - Width={{ max(55, min(105, PinAppWid * 1.22)) }}
-  - target: Border#FolderPlate > TextBlock
-    styles:
-      - // Might be used in future
   - target: FlyoutPresenter
     styles:
       - BorderThickness=0
@@ -681,8 +675,6 @@ controlStyles:
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.05" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
       - Margin=0,10,15,0
-themeResourceVariables:
-  - ''
 webContentStyles:
   - target: '*'
     styles:
