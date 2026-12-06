@@ -25,14 +25,6 @@ Disable these Windows Start menu settings if they are not already:
 * "Show more tiles on Start"
 * "Use Start full screen"
 
-### Configure user picture
-
-This theme requires you to supply your own user picture image, separate from the one set in Windows settings.
-
-Once you have imported the theme into the Start Menu Styler, go to the mod's settings and scroll all the way down. You should see a style constant with the content `userPicture=REPLACE ME`, after the "=" put the link to whatever image you want to use as your user picture.
-
-For example: `userPicture=https://raw.githubusercontent.com/Sand216/Stuff/refs/heads/main/Nintendo-3DS-AquaOpen-White.png`
-
 ## Manual installation
 
 The theme styles have to be imported manually. To do that, follow these steps:
@@ -45,8 +37,6 @@ The theme styles have to be imported manually. To do that, follow these steps:
 <summary>Content to import (click to expand)</summary>
 
 ```yaml
-styleConstants:
-  - userPicture=REPLACE ME
 controlStyles:
   - target: Grid#PaneRoot
     styles:
@@ -99,9 +89,6 @@ controlStyles:
   - target: StartUI.ResizeThumb#HorizontalThumb
     styles:
       - Visibility=Collapsed
-  - target: StartUI.NavigationPaneButton#UserTileButton > ContentPresenter > StartUI.NavigationPaneItemPanel > Grid > Windows.UI.Xaml.Shapes.Ellipse
-    styles:
-      - Fill:=<ImageBrush ImageSource="$userPicture" />
   - target: StartUI.StartSizingFramePanel
     styles:
       - Margin=0,50,0,0
@@ -146,5 +133,8 @@ controlStyles:
   - target: StartUI.TileViewControl > Grid#MainGrid > Rectangle#Background
     styles:
       - Fill:=<SolidColorBrush Color="{ThemeResource SystemListLowColor}" />
+  - target: StartUI.NavigationPaneView#NavigationPane
+    styles:
+      - UserAccountPictureWidthAndHeight=128
 ```
 </details>
