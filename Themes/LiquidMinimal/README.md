@@ -1,6 +1,6 @@
 # LiquidMinimal theme for Windows 11 Start Menu Styler
 
-A sculpted obsidian liquid-glass Start Menu & Search theme (CornerRadius=24, capsule search bar & footer buttons, Fluid / side-by-side layout) that dynamically adapts to your Windows 11 accent color (SystemAccentColor -> Obsidian gradient). Designed as part of the unified **LiquidMinimal** suite alongside the companion [Taskbar](https://github.com/ramensoftware/windows-11-taskbar-styling-guide) and [Notification Center](https://github.com/ramensoftware/windows-11-notification-center-styling-guide) themes.
+A sculpted obsidian liquid-glass Start Menu & Search theme (CornerRadius=24, capsule search bar & footer buttons, Fluid / side-by-side layout) that dynamically adapts to your Windows 11 accent color (SystemAccentColor -> Obsidian gradient). Designed as part of the unified **LiquidMinimal** suite alongside the companion [Taskbar](https://github.com/ramensoftware/windows-11-taskbar-styling-guide/pull/739) and [Notification Center](https://github.com/ramensoftware/windows-11-notification-center-styling-guide/pull/155) themes.
 
 **Author**: [nyaa666](https://github.com/nyaa666)
 
@@ -10,8 +10,7 @@ A sculpted obsidian liquid-glass Start Menu & Search theme (CornerRadius=24, cap
 
 > [!NOTE]
 > - Designed for Windows 11 **Dark Mode**.
-> - Uses the Fluid base theme and 
-ewLayoutSideBySide Start Menu layout.
+> - Uses [Fluid by Sand216](https://github.com/ramensoftware/windows-11-start-menu-styling-guide/blob/main/Themes/Fluid/README.md) as its base theme and the `newLayoutSideBySide` Start menu layout.
 > - Hover states, active search focus, and glass rim highlights automatically adapt to your Windows accent color (**Settings -> Personalization -> Colors**). Web search suggestions use neutral frosted obsidian glass for seamless contrast with any accent color.
 
 ## Manual installation
