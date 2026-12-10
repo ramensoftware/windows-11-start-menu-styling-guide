@@ -164,6 +164,7 @@ following themes are available:
 | [Raycast](Themes/Raycast/README.md) | [![Raycast](Themes/Raycast/screenshot-small.png)](Themes/Raycast/screenshot.png)
 | [LumiPill](Themes/LumiPill/README.md) | [![LumiPill](Themes/LumiPill/screenshot-small.png)](Themes/LumiPill/screenshot.png)
 | [Luminosity](Themes/Luminosity/README.md) | [![Luminosity](Themes/Luminosity/screenshot-small.png)](Themes/Luminosity/screenshot.png)
+| [iULayAcrylic](Themes/iULayAcrylic/README.md) | [![iULayAcrylic](Themes/iULayAcrylic/screenshot-small.png)](Themes/iULayAcrylic/screenshot.png)
 
 ### Windows 10 Start menu themes
 
