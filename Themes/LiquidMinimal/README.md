@@ -1,6 +1,6 @@
 # LiquidMinimal theme for Windows 11 Start Menu Styler
 
-A sculpted obsidian liquid-glass Start Menu & Search theme (CornerRadius=24, capsule search bar & footer buttons, Fluid / side-by-side layout) that dynamically adapts to your Windows 11 accent color (SystemAccentColor -> Obsidian gradient). Designed as part of the unified **LiquidMinimal** suite alongside the companion [Taskbar](https://github.com/ramensoftware/windows-11-taskbar-styling-guide/pull/739) and [Notification Center](https://github.com/ramensoftware/windows-11-notification-center-styling-guide/pull/155) themes.
+A sculpted obsidian liquid-glass Start Menu & Search theme (CornerRadius=24, capsule search bar & footer buttons, side-by-side layout) that dynamically adapts to your Windows 11 accent color (SystemAccentColor -> Obsidian gradient). Designed as part of the unified **LiquidMinimal** suite alongside the companion [Taskbar](https://github.com/ramensoftware/windows-11-taskbar-styling-guide/pull/739) and [Notification Center](https://github.com/ramensoftware/windows-11-notification-center-styling-guide/pull/155) themes.
 
 **Author**: [nyaa666](https://github.com/nyaa666)
 
@@ -10,7 +10,7 @@ A sculpted obsidian liquid-glass Start Menu & Search theme (CornerRadius=24, cap
 
 > [!NOTE]
 > - Designed for Windows 11 **Dark Mode**.
-> - Uses [Fluid by Sand216](https://github.com/ramensoftware/windows-11-start-menu-styling-guide/blob/main/Themes/Fluid/README.md) as its base theme and the `newLayoutSideBySide` Start menu layout.
+> - This standalone theme uses the `newLayoutSideBySide` Start menu layout. It incorporates styles from [Fluid by Sand216](https://github.com/ramensoftware/windows-11-start-menu-styling-guide/blob/main/Themes/Fluid/README.md), which are included below; no preset is required.
 > - Hover states, active search focus, and glass rim highlights automatically adapt to your Windows accent color (**Settings -> Personalization -> Colors**). Web search suggestions use neutral frosted obsidian glass for seamless contrast with any accent color.
 
 ## Manual installation
@@ -25,9 +25,13 @@ To import the theme manually, follow these steps:
 <summary>Content to import (click to expand)</summary>
 
 ```yaml
-theme: Fluid
+theme: ""
 disableNewStartMenuLayout: newLayoutSideBySide
 styleConstants:
+  - 'borderColor=<LinearGradientBrush x:Key="ShellTaskbarItemGradientStrokeColorSecondaryBrush" MappingMode="Absolute" StartPoint="0,0" EndPoint="0,3"><LinearGradientBrush.GradientStops><GradientStop Offset="0.33" Color="#1AFFFFFF" /><GradientStop Offset="1" Color="#0FFFFFFF" /></LinearGradientBrush.GradientStops></LinearGradientBrush>'
+  - 'backgroundNormal=<SolidColorBrush Color="{ThemeResource ControlFillColorDefault}" />'
+  - 'backgroundHover=<SolidColorBrush Color="{ThemeResource ControlFillColorSecondary}" />'
+  - 'backgroundPressed=<SolidColorBrush Color="{ThemeResource ControlFillColorTertiary}" />'
   - 'glassMain=<WindhawkBlur BlurAmount="22" TintColor="#200B0C10" TintSaturation="1.60" TintLuminosityOpacity="0.30" FallbackColor="#FF0D0E12"/>'
   - 'glassSection=<WindhawkBlur BlurAmount="18" TintColor="#1C0E1015" TintSaturation="1.45" TintLuminosityOpacity="0.26" FallbackColor="#FF111318"/>'
   - 'glassSearch=<WindhawkBlur BlurAmount="22" TintColor="#200B0C10" TintSaturation="1.60" TintLuminosityOpacity="0.30" FallbackColor="#FF0D0E12"/>'
@@ -45,6 +49,149 @@ styleConstants:
   - 'itemBorderHover=<LinearGradientBrush Opacity="0.72" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="{ThemeResource SystemAccentColorLight2}" Offset="0.0"/><GradientStop Color="{ThemeResource SystemAccentColor}" Offset="0.50"/><GradientStop Color="#660B0C10" Offset="1.0"/></LinearGradientBrush>'
   - 'itemBorderPressed=<LinearGradientBrush Opacity="0.88" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="{ThemeResource SystemAccentColorLight2}" Offset="0.0"/><GradientStop Color="{ThemeResource SystemAccentColor}" Offset="0.48"/><GradientStop Color="{ThemeResource SystemAccentColorLight1}" Offset="1.0"/></LinearGradientBrush>'
 controlStyles:
+  - target: 'Border#ContentBorder@CommonStates > Grid > Border#BackgroundBorder'
+    styles:
+      - 'BorderThickness=2'
+      - 'BorderBrush@PointerOver:=$borderColor'
+      - 'BorderBrush@Pressed:=$borderColor'
+  - target: 'Button > Grid@CommonStates > Border#BackgroundBorder'
+    styles:
+      - 'BorderThickness=2'
+      - 'BorderBrush@PointerOver:=$borderColor'
+      - 'BorderBrush@Pressed:=$borderColor'
+      - 'BackgroundSizing=InnerBorderEdge'
+  - target: 'StartMenu.CategoryControl > Grid > Border'
+    styles:
+      - 'BorderThickness=2'
+      - 'BorderBrush:=$borderColor'
+      - 'BackgroundSizing=InnerBorderEdge'
+      - 'Background:=<SolidColorBrush Color="{ThemeResource ControlFillColorDefault}" />'
+      - 'Opacity=0.8'
+  - target: 'Grid#LayoutRoot'
+    styles:
+      - 'BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />'
+  - target: 'Border#BackgroundBorder'
+    styles:
+      - 'BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />'
+  - target: 'Button#Header > Border@CommonStates'
+    styles:
+      - 'BorderThickness=2'
+      - 'BorderBrush@PointerOver:=$borderColor'
+      - 'BorderBrush@Pressed:=$borderColor'
+      - 'BackgroundSizing=InnerBorderEdge'
+  - target: 'ListViewItem > Grid@CommonStates > Border#BorderBackground'
+    styles:
+      - 'BorderThickness=2'
+      - 'BorderBrush@PointerOver:=$borderColor'
+      - 'BorderBrush@Pressed:=$borderColor'
+      - 'BackgroundSizing=InnerBorderEdge'
+  - target: 'StartMenu.SearchBoxToggleButton > Grid@CommonStates > Border#BorderElement'
+    styles:
+      - 'CornerRadius=4'
+      - 'BorderThickness=1'
+      - 'BorderBrush:=$borderColor'
+      - 'Background@Checked:=$backgroundNormal'
+      - 'Background@CheckedPointerOver:=$backgroundHover'
+      - 'Background@CheckedPressed:=$backgroundPressed'
+      - 'BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />'
+  - target: 'Button#HideMoreSuggestionsButton > Grid@CommonStates > Border#BackgroundBorder'
+    styles:
+      - 'Background@Normal:=$backgroundNormal'
+      - 'BorderBrush@Normal:=$borderColor'
+      - 'BorderBrush@PointerOver:=$borderColor'
+      - 'BorderBrush@Pressed:=$borderColor'
+      - 'Background@PointerOver:=$backgroundHover'
+      - 'Background@Pressed:=$backgroundPressed'
+      - 'BorderThickness=1'
+      - 'Margin=2'
+  - target: 'Button#ShowMoreSuggestionsButton > Grid@CommonStates > Border#BackgroundBorder'
+    styles:
+      - 'Background@Normal:=$backgroundNormal'
+      - 'BorderBrush@Normal:=$borderColor'
+      - 'BorderBrush@PointerOver:=$borderColor'
+      - 'BorderBrush@Pressed:=$borderColor'
+      - 'Background@PointerOver:=$backgroundHover'
+      - 'Background@Pressed:=$backgroundPressed'
+      - 'BorderThickness=1'
+      - 'Margin=2'
+  - target: 'StartMenu.FolderModal > Grid#Root > Border'
+    styles:
+      - 'BorderThickness=1'
+      - 'BorderBrush:=$borderColor'
+  - target: 'MenuFlyoutPresenter > Border'
+    styles:
+      - 'BorderThickness=1'
+      - 'BorderBrush:=$borderColor'
+  - target: 'Border#ContentBorder@CommonStates > Grid#DroppedFlickerWorkaroundWrapper > ContentPresenter#ContentPresenter > ContentControl > Grid#RootGrid > Border#LogoBackgroundPlate > Image#AllAppsItemLogo'
+    styles:
+      - 'RenderTransform@Pressed:=<ScaleTransform ScaleX="0.8" ScaleY="0.8" />'
+      - 'RenderTransformOrigin=0.5,0.5'
+  - target: 'StartDocked.NavigationPaneButton > Grid@CommonStates > Border#BackgroundBorder'
+    styles:
+      - 'BorderThickness=1'
+      - 'BorderBrush@PointerOver:=$borderColor'
+      - 'BorderBrush@Pressed:=$borderColor'
+      - 'BackgroundSizing=InnerBorderEdge'
+  - target: 'StartDocked.AppListViewItem > Grid@CommonStates > Border#BackgroundBorder'
+    styles:
+      - 'BorderThickness=1'
+      - 'BorderBrush@PointerOver:=$borderColor'
+      - 'BorderBrush@Pressed:=$borderColor'
+      - 'BackgroundSizing=InnerBorderEdge'
+  - target: 'Microsoft.UI.Xaml.Controls.DropDownButton > Grid@CommonStates'
+    styles:
+      - 'Background@PointerOver:=$backgroundHover'
+      - 'Background@Pressed:=$backgroundPressed'
+      - 'BorderBrush@PointerOver:=$borderColor'
+      - 'BorderBrush@Pressed:=$borderColor'
+      - 'BackgroundSizing=InnerBorderEdge'
+      - 'Background@Normal:=$backgroundNormal'
+      - 'BorderBrush@Normal:=$borderColor'
+      - 'Padding=9,3,7,4'
+  - target: 'Border#ContentBorder@CommonStates > Grid#DroppedFlickerWorkaroundWrapper > ContentPresenter#ContentPresenter > ContentControl > Grid#RootGrid > Grid#LogoContainer > Image#AllAppsTileLogo'
+    styles:
+      - 'RenderTransform@Pressed:=<ScaleTransform ScaleX="0.8" ScaleY="0.8" />'
+      - 'RenderTransformOrigin=0.5,0.5'
+  - target: 'Border#ContentBorder@CommonStates > Grid#DroppedFlickerWorkaroundWrapper > ContentPresenter > Grid > Grid#LogoContainer > Grid'
+    styles:
+      - 'RenderTransform@Pressed:=<ScaleTransform ScaleX="0.8" ScaleY="0.8" />'
+      - 'RenderTransformOrigin=0.5,0.5'
+  - target: 'Grid#ContentBorder@CommonStates > Grid#DroppedFlickerWorkaroundWrapper > ContentPresenter > Grid > Grid#LogoContainer > Grid'
+    styles:
+      - 'RenderTransform@Pressed:=<ScaleTransform ScaleX="0.8" ScaleY="0.8" />'
+      - 'RenderTransformOrigin=0.5,0.5'
+  - target: 'ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid > ScrollContentPresenter > ItemsPresenter > StackPanel'
+    styles:
+      - 'ChildrenTransitions:=<TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="False" FromHorizontalOffset="-25" FromVerticalOffset="0" /></TransitionCollection>'
+  - target: 'FlyoutPresenter > Border > ScrollViewer > Border > Grid > ScrollContentPresenter > ContentPresenter > Border'
+    styles:
+      - 'BorderBrush:=$borderColor'
+      - 'BorderThickness=1'
+  - target: 'Button > ContentPresenter#ContentPresenter@CommonStates'
+    styles:
+      - 'Background@PointerOver:=$backgroundHover'
+      - 'Background@Pressed:=$backgroundPressed'
+      - 'BorderBrush@PointerOver:=$borderColor'
+      - 'BorderBrush@Pressed:=$borderColor'
+      - 'BorderThickness=1'
+      - 'Background@Normal=Transparent'
+  - target: 'Grid@SearchBoxInputStates > Border#TaskbarSearchBackground'
+    styles:
+      - 'CornerRadius=4'
+      - 'Background@ActiveInput:=$backgroundNormal'
+      - 'BorderBrush:=$borderColor'
+      - 'BorderThickness=1'
+      - 'Background@SearchBoxHover:=$backgroundHover'
+      - 'Background@NoFocus:=$backgroundNormal'
+      - 'BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />'
+  - target: 'Border@CommonStates > Grid#DroppedFlickerWorkaroundWrapper > ContentPresenter > Grid > Grid#LogoContainer > Image'
+    styles:
+      - 'RenderTransform@Pressed:=<ScaleTransform ScaleX="0.8" ScaleY="0.8" />'
+      - 'RenderTransformOrigin=0.5,0.5'
+  - target: 'Grid#ContentBorder@CommonStates > ContentPresenter > Grid > Grid#LogoContainer > Grid'
+    styles:
+      - 'RenderTransform@Pressed:=<ScaleTransform ScaleX="0.8" ScaleY="0.8" />'
+      - 'RenderTransformOrigin=0.5,0.5'
   - target: 'Border#AcrylicBorder'
     styles:
       - 'Background:=$glassMain'
@@ -240,6 +387,9 @@ controlStyles:
       - 'Background@Pressed:=$surfacePressed'
       - 'BorderBrush@Pressed:=$itemBorderPressed'
 webContentStyles:
+  - target: '*'
+    styles:
+      - 'transition: background-color 0.083s ease-in-out !important'
   - target: 'html, body, #root'
     styles:
       - 'background: transparent !important;'
