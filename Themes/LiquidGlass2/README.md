@@ -349,6 +349,8 @@ controlStyles:
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#10101010" Offset="0.2" /><GradientStop Color="#10101010" Offset="0.8" /><GradientStop Color="#70B0B0B0" Offset="1" /></LinearGradientBrush>
       - BorderThickness=0.3,1,0.3,1
       - CornerRadius=21
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,32
   - target: StartMenu.SearchBoxToggleButton#SearchBoxToggleButton > Grid@CommonStates > Border#BorderElement
     styles:
       - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#6F000000" Offset="0.0" /><GradientStop Color="#40000000" Offset="0.3" /><GradientStop Color="#30000000" Offset="0.41" /><GradientStop Color="#10000000" Offset="0.6" /><GradientStop Color="#00000000" Offset="0.8" /><GradientStop Color="#00000000" Offset="1" /></LinearGradientBrush>
@@ -573,6 +575,8 @@ controlStyles:
       - CornerRadius=20
       - Height={{SearchPageHeight * 0.055}}
       - MaxHeight=42
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,32
   - target: Cortana.UI.Views.RichSearchBoxControl#SearchBoxControl
     styles:
       - HorizontalAlignment=Center
