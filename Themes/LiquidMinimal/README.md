@@ -288,11 +288,7 @@ controlStyles:
       - BackgroundSizing=InnerBorderEdge
   - target: 'Cortana.UI.Views.RichSearchBoxControl#SearchBoxControl > Grid#RootGrid'
     styles:
-      - CornerRadius=18
-      - BorderThickness=1
-      - 'Margin=0,2,0,4'
-      - 'Background:=$surfaceSearch'
-      - 'BorderBrush:=$rimLightSoft'
+      - 'Margin=1,3,1,5'
   - target: 'Button#HideMoreSuggestionsButton > Grid@CommonStates > Border#BackgroundBorder, Button#ShowMoreSuggestionsButton > Grid@CommonStates > Border#BackgroundBorder'
     styles:
       - CornerRadius=12
