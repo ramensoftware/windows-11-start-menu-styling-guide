@@ -34,6 +34,7 @@ The theme styles can also be imported manually. To do that, follow these steps:
 <summary>Content to import (click to expand)</summary>
 
 ```yaml
+disableNewStartMenuLayout: default
 styleConstants:
   - Glass=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.1" />
   - BorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70909090" Offset="0.0" /><GradientStop Color="#10404040" Offset="0.25" /><GradientStop Color="#10404040" Offset="0.75" /><GradientStop Color="#70909090" Offset="1" /></LinearGradientBrush>
@@ -695,7 +696,7 @@ webContentStyles:
   - target: '*'
     styles:
       - 'transition: background-color 0.083s ease-in-out !important'
-  - target: '.zeroInput19H1 [role="heading"]:not(.groupHeader):not(.groupTitle):not(:has([role="heading"])), .zeroInput19H1 h2, .zeroInput19H1 .headerTitle, .zeroInput19H1 .recentHeader'
+  - target: .zeroInput19H1 [role="heading"]:not(.groupHeader):not(.groupTitle):not(:has([role="heading"])), .zeroInput19H1 h2, .zeroInput19H1 .headerTitle, .zeroInput19H1 .recentHeader
     styles:
       - 'background-color: rgba(20, 20, 20, 0.4) !important'
       - 'border: 1.5px solid rgba(180, 180, 180, 0.5) !important'
@@ -707,34 +708,34 @@ webContentStyles:
       - 'margin-right: auto !important'
       - 'color: white !important'
       - // Pill styling for "Recent searches" (hugs text without pulling right buttons left)
-  - target: 'li:has(> .suggestion), li:has(> .suggContainer), .suggContainer, .suggestion:not(.groupHeader) > *:not(button), .suggestion:not(.groupHeader) > [role="button"]:has(img), .suggestion:not(.groupHeader) > [role="button"]:has(button), .suggestion:not(.groupHeader) > [role="button"]:has([role="button"]), .suggestion::before, .suggestion::after, .suggContainer::before, .suggContainer::after'
+  - target: li:has(> .suggestion), li:has(> .suggContainer), .suggContainer, .suggestion:not(.groupHeader) > *:not(button), .suggestion:not(.groupHeader) > [role="button"]:has(img), .suggestion:not(.groupHeader) > [role="button"]:has(button), .suggestion:not(.groupHeader) > [role="button"]:has([role="button"]), .suggestion::before, .suggestion::after, .suggContainer::before, .suggContainer::after
     styles:
       - 'background-color: transparent !important'
       - 'background: transparent !important'
       - 'border: none !important'
       - 'box-shadow: none !important'
       - // Strips duplicate inner/outer row borders and default square hover layers
-  - target: '.suggestion:not(.groupHeader)'
+  - target: .suggestion:not(.groupHeader)
     styles:
       - 'border-radius: 18px !important'
       - 'border: 1px solid transparent !important'
       - 'overflow: hidden !important'
       - 'transition: background-color 0.083s ease-in-out, border-color 0.083s ease-in-out, box-shadow 0.083s ease-in-out !important'
       - // Single clean rounded layer for search & recent items
-  - target: 'html body .suggestion:not(.groupHeader):hover, html body .suggestion:not(.groupHeader)[aria-selected="true"], html body .suggestion:not(.groupHeader).selected, html body .suggestion:not(.groupHeader).active'
+  - target: html body .suggestion:not(.groupHeader):hover, html body .suggestion:not(.groupHeader)[aria-selected="true"], html body .suggestion:not(.groupHeader).selected, html body .suggestion:not(.groupHeader).active
     styles:
-      - 'box-shadow: inset 0 0 0 100px rgba(255, 255, 255, 0.15) !important'
+      - 'box-shadow: inset 0 0 0 100px rgba(255, 255, 255, 0.16) !important'
       - 'border: 1px solid rgba(220, 220, 220, 0.35) !important'
       - 'border-radius: 18px !important'
       - // Frosted whitish Liquid Glass hover & active highlight (bypasses Windows background override)
-  - target: '.suggestion:not(.groupHeader):hover, .suggestion:not(.groupHeader)[aria-selected="true"], .suggestion:not(.groupHeader).selected, .suggestion:not(.groupHeader).active'
+  - target: .suggestion:not(.groupHeader):hover, .suggestion:not(.groupHeader)[aria-selected="true"], .suggestion:not(.groupHeader).selected, .suggestion:not(.groupHeader).active
     styles:
       - 'background: rgba(255, 255, 255, 0.11) !important'
       - 'background-color: rgba(255, 255, 255, 0.11) !important'
       - 'border: 1px solid rgba(220, 220, 220, 0.30) !important'
       - 'border-radius: 18px !important'
       - // Frosted whitish Liquid Glass hover & active highlight on apps/recent searches
-  - target: '.suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)), .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))'
+  - target: .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)), .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))
     styles:
       - 'border-radius: 999px !important'
       - 'border: 1px solid transparent !important'
@@ -742,14 +743,14 @@ webContentStyles:
       - 'overflow: hidden !important'
       - 'transition: background-color 0.083s ease-in-out, border-color 0.083s ease-in-out !important'
       - // Circular shape strictly for leaf inline Open / Pin / Close (X) buttons
-  - target: '.suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)):hover, .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)):hover'
+  - target: .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)):hover, .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)):hover
     styles:
       - 'background-color: rgba(255, 255, 255, 0.14) !important'
       - 'border-radius: 999px !important'
       - 'border: 1px solid rgba(210, 210, 210, 0.35) !important'
       - 'margin-right: 1px !important'
       - // Hover pill strictly for leaf inline Open / Pin / Close (X) buttons
-  - target: 'html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))::before, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))::after, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))::before, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))::after, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *:hover, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *:focus, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *::before, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *::after, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *:hover, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *:focus, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *::before, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *::after'
+  - target: html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))::before, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))::after, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))::before, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))::after, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *:hover, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *:focus, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *::before, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *::after, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *:hover, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *:focus, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *::before, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *::after
     styles:
       - 'background-color: transparent !important'
       - 'background: transparent !important'
@@ -758,7 +759,7 @@ webContentStyles:
       - 'outline: none !important'
       - 'border-radius: 999px !important'
       - // Clears inner square hover/focus plate & pseudo-elements inside inline action buttons
-  - target: 'li.rightHeaderButtons, li.rightHeaderButtons.itemTooltip'
+  - target: li.rightHeaderButtons, li.rightHeaderButtons.itemTooltip
     styles:
       - 'background-color: rgba(20, 20, 20, 0.38) !important'
       - 'border: 1px solid rgba(185, 185, 185, 0.35) !important'
@@ -768,13 +769,13 @@ webContentStyles:
       - 'overflow: hidden !important'
       - 'transition: background-color 0.083s ease-in-out, transform 0.1s ease-in-out !important'
       - // Top-right account/options & search settings gear buttons
-  - target: 'li.rightHeaderButtons:hover, li.rightHeaderButtons.itemTooltip:hover'
+  - target: li.rightHeaderButtons:hover, li.rightHeaderButtons.itemTooltip:hover
     styles:
       - 'background-color: rgba(60, 60, 60, 0.5) !important'
       - 'border: 1px solid rgba(220, 220, 220, 0.5) !important'
       - 'transform: scale(1.04) !important'
       - // Hover state for top-right search header buttons
-  - target: 'html body li.rightHeaderButtons > *, html body li.rightHeaderButtons a, html body li.rightHeaderButtons button, html body li.rightHeaderButtons div, html body li.rightHeaderButtons span, html body li.rightHeaderButtons a:hover, html body li.rightHeaderButtons button:hover, html body li.rightHeaderButtons div:hover, html body li.rightHeaderButtons span:hover, html body li.rightHeaderButtons a:focus, html body li.rightHeaderButtons button:focus, html body li.rightHeaderButtons *::before, html body li.rightHeaderButtons *::after, html body li.rightHeaderButtons *:hover::before, html body li.rightHeaderButtons *:hover::after'
+  - target: html body li.rightHeaderButtons > *, html body li.rightHeaderButtons a, html body li.rightHeaderButtons button, html body li.rightHeaderButtons div, html body li.rightHeaderButtons span, html body li.rightHeaderButtons a:hover, html body li.rightHeaderButtons button:hover, html body li.rightHeaderButtons div:hover, html body li.rightHeaderButtons span:hover, html body li.rightHeaderButtons a:focus, html body li.rightHeaderButtons button:focus, html body li.rightHeaderButtons *::before, html body li.rightHeaderButtons *::after, html body li.rightHeaderButtons *:hover::before, html body li.rightHeaderButtons *:hover::after
     styles:
       - 'background-color: transparent !important'
       - 'background: transparent !important'
@@ -792,7 +793,7 @@ webContentStyles:
       - 'padding: 0 !important'
       - 'box-shadow: none !important'
       - // Clears outer menuContainer wrapper so it doesn't double-layer behind ul.contextMenu
-  - target: '.darkTheme ul.contextMenu, ul.contextMenu'
+  - target: .darkTheme ul.contextMenu, ul.contextMenu
     styles:
       - 'background-color: rgba(20, 20, 20, 0.6) !important'
       - 'backdrop-filter: blur(18px) saturate(150%) !important'
@@ -801,22 +802,22 @@ webContentStyles:
       - 'padding: 6px !important'
       - 'box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important'
       - // Single translucent Liquid Glass layer for Search right-click context menu
-  - target: 'ul.contextMenu::before, ul.contextMenu::after'
+  - target: ul.contextMenu::before, ul.contextMenu::after
     styles:
       - 'display: none !important'
       - // Removes default square backdrop pseudo-elements behind rounded context menus
-  - target: 'ul.contextMenu li'
+  - target: ul.contextMenu li
     styles:
       - 'border-radius: 13px !important'
       - 'margin: 2px 0 !important'
       - 'border: 1px solid transparent !important'
       - // Individual right-click menu items in Search
-  - target: 'ul.contextMenu li:hover, ul.contextMenu li.selected'
+  - target: ul.contextMenu li:hover, ul.contextMenu li.selected
     styles:
       - 'background-color: rgba(255, 255, 255, 0.14) !important'
       - 'border: 1px solid rgba(210, 210, 210, 0.28) !important'
       - // Hover highlight pill inside Search right-click menu
-  - target: '.groupContainer:first-of-type .groupTitle'
+  - target: .groupContainer:first-of-type .groupTitle
     styles:
       - 'background-color: rgba(20, 20, 20, 0.4) !important'
       - 'border: 1.5px solid rgba(180, 180, 180, 0.5) !important'
@@ -827,7 +828,7 @@ webContentStyles:
       - 'padding: 7px 15px 8px 15px !important'
       - 'color: white !important'
       - 'text-transform: none !important'
-  - target: '.groupContainer:nth-of-type(2) .groupTitle'
+  - target: .groupContainer:nth-of-type(2) .groupTitle
     styles:
       - 'background-color: rgba(20, 20, 20, 0.4) !important'
       - 'border: 1.5px solid rgba(180, 180, 180, 0.5) !important'
@@ -840,7 +841,7 @@ webContentStyles:
       - 'color: white !important'
       - 'text-transform: none !important'
       - // Controls bg, border, etc of "Settings" header
-  - target: 'div[data-region="TopApps"] .groupTitle, .groupContainer:nth-of-type(3) .groupTitle'
+  - target: div[data-region="TopApps"] .groupTitle, .groupContainer:nth-of-type(3) .groupTitle
     styles:
       - 'background-color: rgba(20, 20, 20, 0.4) !important'
       - 'border: 1.5px solid rgba(180, 180, 180, 0.5) !important'
@@ -852,20 +853,20 @@ webContentStyles:
       - 'color: white !important'
       - 'text-transform: none !important'
       - // Controls bg, border, etc of "Folders" header
-  - target: '.groupContainer:nth-of-type(2) .suggestion'
+  - target: .groupContainer:nth-of-type(2) .suggestion
     styles:
       - 'background-color: rgba(50, 50, 50, 0.3) !important'
       - 'border: 1.2px solid rgba(181, 181, 181, 0.25) !important'
       - 'border-radius: 20px !important'
       - 'padding: 3px 5px 0px 5px !important'
       - // Controls bg, border, etc of search results beneath "Settings" section
-  - target: 'div[data-region="TopApps"] .suggestion, .groupContainer:nth-of-type(3) .suggestion'
+  - target: div[data-region="TopApps"] .suggestion, .groupContainer:nth-of-type(3) .suggestion
     styles:
       - 'background-color: rgba(45, 45, 45, 0.25) !important'
       - 'border: 1px solid rgba(181, 181, 181, 0.25) !important'
       - 'border-radius: 30px !important'
       - // Controls bg, border, etc of search results beneath "Folders" section
-  - target: '.groupContainer:nth-of-type(2) .suggsList, div[data-region="QuickActionList"] .suggsList, div[data-region="TrendingWebSearches"] .suggsList'
+  - target: .groupContainer:nth-of-type(2) .suggsList, div[data-region="QuickActionList"] .suggsList, div[data-region="TrendingWebSearches"] .suggsList
     styles:
       - 'background-color: rgba(45, 45, 45, 0.22) !important'
       - 'border: 1px solid rgba(190, 190, 190, 0.5) !important'
