@@ -471,7 +471,7 @@ controlStyles:
       - // "Back" button inside expanded recommended section
   - target: Button#HideMoreSuggestionsButton > Grid@CommonStates > Border#BackgroundBorder
     styles:
-      - CornerRadius=15
+      - CornerRadius=16
       - Background:=<WindhawkBlur BlurAmount="18" TintColor="#10151515" TintSaturation="1.5"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0.45,0" EndPoint="0.55,1"><GradientStop Color="#58BFBFBF" Offset="0.0" /><GradientStop Color="#1F050505" Offset="0.28" /><GradientStop Color="#50040404" Offset="0.5" /><GradientStop Color="#1F050505" Offset="0.72" /><GradientStop Color="#58B5B5B5" Offset="1" /></LinearGradientBrush>
       - // "Back" button inside expanded recommended section
