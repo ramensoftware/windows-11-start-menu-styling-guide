@@ -40,7 +40,7 @@ styleConstants:
   - BorderBrush2=<WindhawkBlur BlurAmount="10" TintColor="#909090" TintOpacity="0.3"/>
   - BorderThickness=0.3,1,0.3,1
   - CornerRadius=25
-  - GlassDark=<WindhawkBlur BlurAmount="5" TintColor="#1A000000" TintSaturation="1.3"  />
+  - GlassDark=<WindhawkBlur BlurAmount="5" TintColor="#1A000000" TintSaturation="1.3" />
   - GlassDark2=<WindhawkBlur BlurAmount="5" TintColor="#0D000000" TintSaturation="1.3" />
   - GlassDarkTitles=<WindhawkBlur BlurAmount="7" TintColor="#10151515"/>
   - GlassDarkBottomTray=<WindhawkBlur BlurAmount="14" TintColor="#3E4A4A4A"/>
@@ -55,7 +55,7 @@ controlStyles:
       - Visibility=1
   - target: Border#AcrylicBorder
     styles:
-      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#1A000000" TintSaturation="1.5"  />
+      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#1A000000" TintSaturation="1.5" />
       - CornerRadius=62,62,58,58
       - BorderThickness=0,1,0,1
       - BorderBrush:=$BorderBrush
@@ -96,6 +96,7 @@ controlStyles:
   - target: Border#BackgroundBorder
     styles:
       - CornerRadius=20
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
   - target: Grid#ContentBorder
     styles:
       - CornerRadius=10
@@ -507,9 +508,6 @@ controlStyles:
     styles:
       - ChildrenTransitions:=<TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="False" FromHorizontalOffset="-40" FromVerticalOffset="0" /></TransitionCollection>
   - target: Grid#LayoutRoot
-    styles:
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-  - target: Border#BackgroundBorder
     styles:
       - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
   - target: Border#ContentBorder@CommonStates > Grid > Border#BackgroundBorder
