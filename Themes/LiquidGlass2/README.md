@@ -34,7 +34,6 @@ The theme styles can also be imported manually. To do that, follow these steps:
 <summary>Content to import (click to expand)</summary>
 
 ```yaml
-disableNewStartMenuLayout: default
 styleConstants:
   - Glass=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.1" />
   - BorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70909090" Offset="0.0" /><GradientStop Color="#10404040" Offset="0.25" /><GradientStop Color="#10404040" Offset="0.75" /><GradientStop Color="#70909090" Offset="1" /></LinearGradientBrush>
@@ -128,9 +127,6 @@ controlStyles:
       - CornerRadius=50
       - Margin=0.3,0,0.3,0
       - Canvas.ZIndex=-1
-  - target: Grid#TopLevelHeader > Grid > Button
-    styles:
-      - RenderTransform:=<TranslateTransform X="0" Y="-5" />
   - target: Grid#TopLevelHeader > Grid > Button
     styles:
       - Visibility=1
@@ -237,9 +233,6 @@ controlStyles:
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#40404040" Offset="0.15" /><GradientStop Color="#40404040" Offset="0.28" /><GradientStop Color="#50252525" Offset="0.5" /><GradientStop Color="#40404040" Offset="0.72" /><GradientStop Color="#40404040" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - Padding=14.5,0,0,0
-  - target: ContentPresenter#ZoomedInPresenter > GridView#AllAppsGrid > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid
-    styles:
-      - MaximumRowsOrColumns=Auto
   - target: StartMenu.FolderModal#StartFolderModal > Grid#Root
     styles:
       - Height=Auto
@@ -258,9 +251,6 @@ controlStyles:
       - BorderThickness=1
       - CornerRadius=30
       - RequestedTheme=Dark
-  - target: Windows.UI.Xaml.Controls.ContentDialog > Border#BackgroundElement
-    styles:
-      - Background=Transparent
   - target: Windows.UI.Xaml.Controls.ContentDialog > Border#Container
     styles:
       - Background=Transparent
@@ -377,9 +367,6 @@ controlStyles:
       - ActualWidth=>SearchPageWidth
       - ActualHeight=>SearchPageHeight
       - Margin=0,0,0,{{SearchWinW==``?0:SearchWinHyt==``?0:SearchWinHyt>SearchWinW*0.97?max(0,SearchWinHyt-SearchWinW*0.925):0}}
-  - target: Windows.UI.Xaml.PopupRoot
-    styles:
-      - CornerRadius=50
   - target: MenuFlyoutPresenter
     styles:
       - CornerRadius={{FlyoutHeight==``?40:MenuHeight==``?40:FlyoutHeight<MenuHeight*0.1067?MenuHeight*0.0373:FlyoutHeight<MenuHeight*0.2667?MenuHeight*0.05:MenuHeight*0.0533}}
@@ -643,9 +630,6 @@ controlStyles:
       - MinWidth=55
       - Height={{ max(52, min(100, PinAppHyt * 1.22)) }}
       - Width={{ max(55, min(105, PinAppWid * 1.22)) }}
-  - target: Border#FolderPlate > TextBlock
-    styles:
-      - // Might be used in future
   - target: FlyoutPresenter
     styles:
       - BorderThickness=0
@@ -690,8 +674,6 @@ controlStyles:
       - Margin=0
       - Background:=Transparent
       - CornerRadius=20
-themeResourceVariables:
-  - ''
 webContentStyles:
   - target: '*'
     styles:
