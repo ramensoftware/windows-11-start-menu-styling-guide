@@ -479,11 +479,13 @@ controlStyles:
   - target: Grid#MoreSuggestionsRoot > Grid
     styles:
       - Background=Transparent
+  - target: ListView#RecommendedList
+    styles:
       - Margin=0,{{ -1 * max(100, min(180, MenuHeight * 0.165)) }},0,0
   - target: ListView#RecommendedList > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter
     styles:
       - Margin=0,{{ max(100, min(180, MenuHeight * 0.165)) }},0,{{ max(60, min(100, MenuHeight * 0.1)) }}
-      - // Recommended heading inside expanded Recommended section
+      - // List inside expanded Recommended section
   - target: Grid#MoreSuggestionsRoot > Grid[1]
     styles:
       - CornerRadius=21.5
