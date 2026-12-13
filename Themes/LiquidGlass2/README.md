@@ -36,18 +36,10 @@ The theme styles can also be imported manually. To do that, follow these steps:
 ```yaml
 styleConstants:
   - Glass=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.1" />
-  - Frosted=<WindhawkBlur BlurAmount="15" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.3" />
-  - Acrylic=<AcrylicBrush TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0" FallbackColor="{ThemeResource SystemChromeMediumColor}" />
   - BorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70909090" Offset="0.0" /><GradientStop Color="#10404040" Offset="0.25" /><GradientStop Color="#10404040" Offset="0.75" /><GradientStop Color="#70909090" Offset="1" /></LinearGradientBrush>
   - BorderBrush2=<WindhawkBlur BlurAmount="10" TintColor="#909090" TintOpacity="0.3"/>
-  - ClockBG=<WindhawkBlur BlurAmount="15" TintColor="{ThemeResource SystemAccentColorLight2}" TintOpacity="0.3" />
   - BorderThickness=0.3,1,0.3,1
   - CornerRadius=25
-  - ElementBG=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.30" />
-  - ElementBorderThickness=0.3,0.5,0.3,1
-  - ElementCornerRadius=20
-  - ElementBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50808080" Offset="1" /><GradientStop Color="#50606060" Offset="0.15" /></LinearGradientBrush>
-  - ElementBorderBrush2=<WindhawkBlur BlurAmount="30" TintColor="#909090" TintOpacity="0.3"/>
   - GlassDark=<WindhawkBlur BlurAmount="5" TintColor="#1A000000" TintSaturation="1.3"  />
   - GlassDark2=<WindhawkBlur BlurAmount="5" TintColor="#0D000000" TintSaturation="1.3" />
   - GlassDarkTitles=<WindhawkBlur BlurAmount="7" TintColor="#10151515"/>
@@ -63,7 +55,7 @@ controlStyles:
       - Visibility=1
   - target: Border#AcrylicBorder
     styles:
-      - Background:=$GlassDark
+      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#1A000000" TintSaturation="1.5"  />
       - CornerRadius=62,62,58,58
       - BorderThickness=0,1,0,1
       - BorderBrush:=$BorderBrush
@@ -91,7 +83,7 @@ controlStyles:
       - Background:=Transparent
   - target: Border#AppBorder, Border#AccentAppBorder
     styles:
-      - Background:=$GlassDarkSearchPage
+      - Background:=<WindhawkBlur BlurAmount="4" TintColor="#1F000000" TintSaturation="1.5"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#40B5B5B5" Offset="0.0" /><GradientStop Color="#40B5B5B5" Offset="0.1" /><GradientStop Color="#10050505" Offset="0.3" /><GradientStop Color="#10040404" Offset="0.5" /><GradientStop Color="#10050505" Offset="0.75" /><GradientStop Color="#40ACACAC" Offset="1" /></LinearGradientBrush>
       - BorderThickness=0.5,1,0.5,1
       - CornerRadius=58
@@ -168,9 +160,7 @@ controlStyles:
     styles:
       - CornerRadius=15
       - Margin=0,0,{{ -1 * max(50, min(100, MenuHeight * 0.068)) }},0
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#15151515"/>
-      - Background@PointerOver:=<WindhawkBlur BlurAmount="0" TintColor="#25252525"/>
-      - Background@Pressed:=<WindhawkBlur BlurAmount="0" TintColor="#0F0F0F0F"/>
+      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#20151515" />
       - BorderBrush:=<LinearGradientBrush StartPoint="0.45,0" EndPoint="0.55,1"><GradientStop Color="#58B5B5B5" Offset="0.0" /><GradientStop Color="#1B050505" Offset="0.28" /><GradientStop Color="#40040404" Offset="0.5" /><GradientStop Color="#1B050505" Offset="0.72" /><GradientStop Color="#58B1B1B1" Offset="1" /></LinearGradientBrush>
       - RenderTransformOrigin=0.5,0.8
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
@@ -188,7 +178,7 @@ controlStyles:
       - BorderThickness=1
       - CornerRadius=40
       - BorderBrush:=<LinearGradientBrush StartPoint="0.01,0" EndPoint="0,1"><GradientStop Color="#58AFAFAF" Offset="0" /><GradientStop Color="#50303030" Offset="0.28" /><GradientStop Color="#90040404" Offset="0.5" /><GradientStop Color="#50303030" Offset="0.72" /><GradientStop Color="#58B1B1B1" Offset="1" /></LinearGradientBrush>
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#50202020"/>
+      - Background:=<SolidColorBrush Color="#50202020"/>
       - Margin=0
       - // View type change flyout for All Apps
   - target: Button#FolderPlate > Grid@CommonStates
@@ -212,7 +202,7 @@ controlStyles:
       - Height=Auto
   - target: StartMenu.PinnedList#StartMenuPinnedList > Grid#Root > GridView#PinnedList > Border
     styles:
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#39151515"/>
+      - Background:=<SolidColorBrush Color="#39151515"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0.28,0" EndPoint="0.72,1"><GradientStop Color="#40B5B5B5" Offset="0.0" /><GradientStop Color="#15050505" Offset="0.28" /><GradientStop Color="#40040404" Offset="0.5" /><GradientStop Color="#15050505" Offset="0.72" /><GradientStop Color="#40B1B1B1" Offset="1" /></LinearGradientBrush>
       - CornerRadius=50
       - BorderThickness=1,0.4,1,0.4
@@ -267,6 +257,9 @@ controlStyles:
       - BorderThickness=1
       - CornerRadius=30
       - RequestedTheme=Dark
+  - target: Windows.UI.Xaml.Controls.ContentDialog > Border#BackgroundElement
+    styles:
+      - Background=Transparent
   - target: Windows.UI.Xaml.Controls.ContentDialog > Border#Container
     styles:
       - Background=Transparent
@@ -372,12 +365,17 @@ controlStyles:
       - Margin=0
       - CornerRadius=20
       - // Inner dark bevel for Start search bar dual border
+  - target: Windows.UI.Xaml.Controls.ScrollViewer > Windows.UI.Xaml.Controls.ScrollContentPresenter > Windows.UI.Xaml.Controls.Border
+    styles:
+      - ActualWidth=>SearchWinW
+      - ActualHeight=>SearchWinHyt
   - target: Cortana.UI.Views.TaskbarSearchPage
     styles:
       - Background:=Transparent
       - Width=Auto
       - ActualWidth=>SearchPageWidth
       - ActualHeight=>SearchPageHeight
+      - Margin=0,0,0,{{SearchWinW==``?0:SearchWinHyt==``?0:SearchWinHyt>SearchWinW*0.97?max(0,SearchWinHyt-SearchWinW*0.925):0}}
   - target: Windows.UI.Xaml.PopupRoot
     styles:
       - CornerRadius=50
@@ -407,6 +405,18 @@ controlStyles:
     styles:
       - CornerRadius=11
       - Margin=2,3,2,3
+  - target: MenuFlyoutSubItem
+    styles:
+      - CornerRadius=11
+      - Margin=2,3,2,3
+  - target: MenuFlyoutPresenter > Border > ScrollViewer#MenuFlyoutPresenterScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > StackPanel > MenuFlyoutItem > Grid#LayoutRoot
+    styles:
+      - CornerRadius=14.5
+      - // Hover highlight pill for normal right-click options
+  - target: MenuFlyoutPresenter > Border > ScrollViewer#MenuFlyoutPresenterScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > StackPanel > MenuFlyoutSubItem > Grid#LayoutRoot
+    styles:
+      - CornerRadius=14.5
+      - // Hover highlight pill for expandable submenu options (e.g. "More >")
   - target: ToolTip > ContentPresenter#LayoutRoot
     styles:
       - Background:=$GlassDark
@@ -416,21 +426,22 @@ controlStyles:
       - FontSize=14
       - CornerRadius={{ max(19, min(67, (TooltipHeight / 2.1) * 1)) }}
       - ActualHeight=>TooltipHeight
+      - Transitions:=<TransitionCollection><EntranceThemeTransition FromHorizontalOffset="0" FromVerticalOffset="20" /></TransitionCollection>
   - target: Button#ShowMoreSuggestionsButton > Grid@CommonStates
     styles:
       - CornerRadius=16
-      - Background:=<WindhawkBlur BlurAmount="18" TintColor="#10151515"/>
+      - Background:=<WindhawkBlur BlurAmount="18" TintColor="#10151515" TintSaturation="1.5"/>
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0.45,0" EndPoint="0.55,1"><GradientStop Color="#5FBFBFBF" Offset="0.0" /><GradientStop Color="#2F050505" Offset="0.28" /><GradientStop Color="#5F040404" Offset="0.5" /><GradientStop Color="#2F050505" Offset="0.72" /><GradientStop Color="#5FB5B5B5" Offset="1" /></LinearGradientBrush>
       - RenderTransformOrigin=0.5,0.59
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.05" ScaleY="1.03" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
-      - // "Show All" button in Recommende section
+      - // "Show All" button in Recommended section
   - target: Grid#TopLevelSuggestionsListHeader
     styles:
       - CornerRadius=21.5
-      - Background:=<WindhawkBlur BlurAmount="18" TintColor="#10151515"/>
+      - Background:=<WindhawkBlur BlurAmount="18" TintColor="#10151515" TintSaturation="1.5"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0.475,0" EndPoint="0.525,1"><GradientStop Color="#5FBFBFBF" Offset="0.0" /><GradientStop Color="#3F050505" Offset="0.28" /><GradientStop Color="#6F040404" Offset="0.5" /><GradientStop Color="#3F050505" Offset="0.72" /><GradientStop Color="#5FBFBFBF" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - Visibility=>RecVis
@@ -457,7 +468,7 @@ controlStyles:
   - target: Grid#AllListHeading
     styles:
       - CornerRadius=23
-      - Background:=<WindhawkBlur BlurAmount="18" TintColor="#10151515"/>
+      - Background:=<WindhawkBlur BlurAmount="18" TintColor="#10151515" TintSaturation="1.5"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70C1C1C1" Offset="0.0" /><GradientStop Color="#50404040" Offset="0.1" /><GradientStop Color="#59393939" Offset="0.25" /><GradientStop Color="#50202020" Offset="0.5" /><GradientStop Color="#59393939" Offset="0.75" /><GradientStop Color="#50404040" Offset="0.9" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1.2,1,1.2,1
       - ActualHeight=>AllAppHyt
@@ -467,16 +478,18 @@ controlStyles:
   - target: Button#HideMoreSuggestionsButton
     styles:
       - Margin=0,{{ max(65, min(100, MenuHeight * 0.106)) }},{{ max(48, min(70, MenuWidth * 0.075)) }},0
+      - // "Back" button inside expanded recommended section
   - target: Button#HideMoreSuggestionsButton > Grid@CommonStates
     styles:
       - RenderTransformOrigin=0.5,0.5
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.05" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
+      - // "Back" button inside expanded recommended section
   - target: Button#HideMoreSuggestionsButton > Grid@CommonStates > Border#BackgroundBorder
     styles:
       - CornerRadius=15
-      - Background:=<WindhawkBlur BlurAmount="18" TintColor="#10151515"/>
+      - Background:=<WindhawkBlur BlurAmount="18" TintColor="#10151515" TintSaturation="1.5"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0.45,0" EndPoint="0.55,1"><GradientStop Color="#58BFBFBF" Offset="0.0" /><GradientStop Color="#1F050505" Offset="0.28" /><GradientStop Color="#50040404" Offset="0.5" /><GradientStop Color="#1F050505" Offset="0.72" /><GradientStop Color="#58B5B5B5" Offset="1" /></LinearGradientBrush>
       - // "Back" button inside expanded recommended section
   - target: TextBlock#AllListHeadingText
@@ -491,15 +504,16 @@ controlStyles:
   - target: ListView#RecommendedList > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter
     styles:
       - Margin=0,{{ max(100, min(180, MenuHeight * 0.165)) }},0,{{ max(60, min(100, MenuHeight * 0.1)) }}
+      - // Recommended heading inside expanded Recommended section
   - target: Grid#MoreSuggestionsRoot > Grid[1]
     styles:
       - CornerRadius=21.5
-      - Background:=<WindhawkBlur BlurAmount="18" TintColor="#10151515"/>
+      - Background:=<WindhawkBlur BlurAmount="18" TintColor="#10151515" TintSaturation="1.5"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0.49,0" EndPoint="0.511,1"><GradientStop Color="#5FBFBFBF" Offset="0.0" /><GradientStop Color="#21050505" Offset="0.28" /><GradientStop Color="#59040404" Offset="0.5" /><GradientStop Color="#21050505" Offset="0.72" /><GradientStop Color="#5FBFBFBF" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1.2,1,1.2,1
       - HorizontalAlignment=Left
       - Padding={{ -1 * max(44, min(88, MenuHeight * 0.06)) }},{{ max(3, min(6, MenuWidth * 0.004)) }},{{ max(4, min(8, MenuWidth * 0.0055)) }},{{ max(4, min(8, MenuWidth * 0.0055)) }}
-      - Margin={{ max(52, min(90, MenuWidth * 0.08)) }},{{ max(75, min(120, MenuHeight * 0.101)) }},0,0
+      - Margin={{ max(49, min(85, MenuWidth * 0.075)) }},{{ max(75, min(120, MenuHeight * 0.101)) }},0,0
       - Canvas.ZIndex=10
       - // Recommended heading inside expanded Recommended section
   - target: TextBlock#MoreSuggestionsListHeaderText
@@ -562,7 +576,6 @@ controlStyles:
       - BorderThickness=1
       - CornerRadius=19
       - Height={{SearchPageHeight * 0.055}}
-      - MaxHeight=42
       - // Inner dark bevel for Search Page search box dual border
   - target: Cortana.UI.Views.RichSearchBoxControl#SearchBoxControl > Grid#RootGrid
     styles:
@@ -571,7 +584,6 @@ controlStyles:
       - BorderThickness=1.2,1,1.2,1.2
       - CornerRadius=20
       - Height={{SearchPageHeight * 0.055}}
-      - MaxHeight=42
   - target: Cortana.UI.Views.RichSearchBoxControl#SearchBoxControl
     styles:
       - HorizontalAlignment=Center
@@ -630,22 +642,28 @@ controlStyles:
       - MinWidth=55
       - Height={{ max(52, min(100, PinAppHyt * 1.22)) }}
       - Width={{ max(55, min(105, PinAppWid * 1.22)) }}
+  - target: Border#FolderPlate > TextBlock
+    styles:
+      - // Might be used in future
   - target: FlyoutPresenter
     styles:
       - BorderThickness=0
       - CornerRadius=40
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,32
   - target: Windows.UI.Xaml.Controls.FlyoutPresenter > Windows.UI.Xaml.Controls.Border
     styles:
       - Background:=Transparent
       - BorderThickness=0
       - CornerRadius=40
       - Padding=0
+      - // Bottom default windows 11 theme color layer in accounts flyout.
   - target: AccountControl.View.AccountControlFlyout
     styles:
       - Background:=Transparent
   - target: AccountControl.View.AccountControlFlyout > Grid
     styles:
-      - Background:=<WindhawkBlur BlurAmount="6" TintColor="#353A3A3A"/>
+      - Background:=<WindhawkBlur BlurAmount="6" TintColor="#353A3A3A" TintSaturation="1.5"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#58BFBFBF" Offset="0.0" /><GradientStop Color="#10303030" Offset="0.2" /><GradientStop Color="#10303030" Offset="0.5" /><GradientStop Color="#10303030" Offset="0.8" /><GradientStop Color="#58B5B5B5" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=40
@@ -659,24 +677,146 @@ controlStyles:
       - CornerRadius=40
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#5FBFBFBF" Offset="0.0" /><GradientStop Color="#2F050505" Offset="0.28" /><GradientStop Color="#5F040404" Offset="0.5" /><GradientStop Color="#2F050505" Offset="0.72" /><GradientStop Color="#5FB5B5B5" Offset="1" /></LinearGradientBrush>
       - BorderThickness:=1
-  - target: AccountControl.View.DeviceOpsView > StackPanel@CommonStates > Button
+  - target: AccountControl.View.DeviceOpsView > StackPanel@CommonStates
     styles:
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#19292929"/>
-      - Background@PointerOver:=<WindhawkBlur BlurAmount="0" TintColor="#19292929"/>
-      - Background@Pressed:=<WindhawkBlur BlurAmount="0" TintColor="#19292929"/>
+      - Background:=<SolidColorBrush Color="#49292929"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0.45,0" EndPoint="0.55,1"><GradientStop Color="#5FBFBFBF" Offset="0.0" /><GradientStop Color="#2F050505" Offset="0.28" /><GradientStop Color="#5F040404" Offset="0.5" /><GradientStop Color="#2F050505" Offset="0.72" /><GradientStop Color="#5FB5B5B5" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
-      - CornerRadius=19
-      - RenderTransformOrigin=0.5,0.5
-      - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
-      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.05" />
-      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
+      - CornerRadius=20
       - Margin=0,10,15,0
+  - target: AccountControl.View.DeviceOpsView > StackPanel@CommonStates > Button
+    styles:
+      - Margin=0
+      - Background:=Transparent
+      - CornerRadius=20
+themeResourceVariables:
+  - ''
 webContentStyles:
   - target: '*'
     styles:
       - 'transition: background-color 0.083s ease-in-out !important'
-  - target: .groupContainer:first-of-type .groupTitle
+  - target: '.zeroInput19H1 [role="heading"]:not(.groupHeader):not(.groupTitle):not(:has([role="heading"])), .zeroInput19H1 h2, .zeroInput19H1 .headerTitle, .zeroInput19H1 .recentHeader'
+    styles:
+      - 'background-color: rgba(20, 20, 20, 0.4) !important'
+      - 'border: 1.5px solid rgba(180, 180, 180, 0.5) !important'
+      - 'border-radius: 50px !important'
+      - 'padding: 6px 16px !important'
+      - 'width: fit-content !important'
+      - 'flex: 0 0 auto !important'
+      - 'margin-top: 4px !important'
+      - 'margin-right: auto !important'
+      - 'color: white !important'
+      - // Pill styling for "Recent searches" (hugs text without pulling right buttons left)
+  - target: 'li:has(> .suggestion), li:has(> .suggContainer), .suggContainer, .suggestion:not(.groupHeader) > *:not(button), .suggestion:not(.groupHeader) > [role="button"]:has(img), .suggestion:not(.groupHeader) > [role="button"]:has(button), .suggestion:not(.groupHeader) > [role="button"]:has([role="button"]), .suggestion::before, .suggestion::after, .suggContainer::before, .suggContainer::after'
+    styles:
+      - 'background-color: transparent !important'
+      - 'background: transparent !important'
+      - 'border: none !important'
+      - 'box-shadow: none !important'
+      - // Strips duplicate inner/outer row borders and default square hover layers
+  - target: '.suggestion:not(.groupHeader)'
+    styles:
+      - 'border-radius: 18px !important'
+      - 'border: 1px solid transparent !important'
+      - 'overflow: hidden !important'
+      - 'transition: background-color 0.083s ease-in-out, border-color 0.083s ease-in-out, box-shadow 0.083s ease-in-out !important'
+      - // Single clean rounded layer for search & recent items
+  - target: 'html body .suggestion:not(.groupHeader):hover, html body .suggestion:not(.groupHeader)[aria-selected="true"], html body .suggestion:not(.groupHeader).selected, html body .suggestion:not(.groupHeader).active'
+    styles:
+      - 'box-shadow: inset 0 0 0 100px rgba(255, 255, 255, 0.15) !important'
+      - 'border: 1px solid rgba(220, 220, 220, 0.35) !important'
+      - 'border-radius: 18px !important'
+      - // Frosted whitish Liquid Glass hover & active highlight (bypasses Windows background override)
+  - target: '.suggestion:not(.groupHeader):hover, .suggestion:not(.groupHeader)[aria-selected="true"], .suggestion:not(.groupHeader).selected, .suggestion:not(.groupHeader).active'
+    styles:
+      - 'background: rgba(255, 255, 255, 0.11) !important'
+      - 'background-color: rgba(255, 255, 255, 0.11) !important'
+      - 'border: 1px solid rgba(220, 220, 220, 0.30) !important'
+      - 'border-radius: 18px !important'
+      - // Frosted whitish Liquid Glass hover & active highlight on apps/recent searches
+  - target: '.suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)), .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))'
+    styles:
+      - 'border-radius: 999px !important'
+      - 'border: 1px solid transparent !important'
+      - 'background-color: transparent !important'
+      - 'overflow: hidden !important'
+      - 'transition: background-color 0.083s ease-in-out, border-color 0.083s ease-in-out !important'
+      - // Circular shape strictly for leaf inline Open / Pin / Close (X) buttons
+  - target: '.suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)):hover, .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)):hover'
+    styles:
+      - 'background-color: rgba(255, 255, 255, 0.14) !important'
+      - 'border-radius: 999px !important'
+      - 'border: 1px solid rgba(210, 210, 210, 0.35) !important'
+      - 'margin-right: 1px !important'
+      - // Hover pill strictly for leaf inline Open / Pin / Close (X) buttons
+  - target: 'html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))::before, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))::after, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))::before, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))::after, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *:hover, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *:focus, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *::before, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *::after, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *:hover, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *:focus, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *::before, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *::after'
+    styles:
+      - 'background-color: transparent !important'
+      - 'background: transparent !important'
+      - 'border: none !important'
+      - 'box-shadow: none !important'
+      - 'outline: none !important'
+      - 'border-radius: 999px !important'
+      - // Clears inner square hover/focus plate & pseudo-elements inside inline action buttons
+  - target: 'li.rightHeaderButtons, li.rightHeaderButtons.itemTooltip'
+    styles:
+      - 'background-color: rgba(20, 20, 20, 0.38) !important'
+      - 'border: 1px solid rgba(185, 185, 185, 0.35) !important'
+      - 'border-radius: 50% !important'
+      - 'margin-top: 6px !important'
+      - 'margin-left: 3px !important'
+      - 'overflow: hidden !important'
+      - 'transition: background-color 0.083s ease-in-out, transform 0.1s ease-in-out !important'
+      - // Top-right account/options & search settings gear buttons
+  - target: 'li.rightHeaderButtons:hover, li.rightHeaderButtons.itemTooltip:hover'
+    styles:
+      - 'background-color: rgba(60, 60, 60, 0.5) !important'
+      - 'border: 1px solid rgba(220, 220, 220, 0.5) !important'
+      - 'transform: scale(1.04) !important'
+      - // Hover state for top-right search header buttons
+  - target: 'html body li.rightHeaderButtons > *, html body li.rightHeaderButtons a, html body li.rightHeaderButtons button, html body li.rightHeaderButtons div, html body li.rightHeaderButtons span, html body li.rightHeaderButtons a:hover, html body li.rightHeaderButtons button:hover, html body li.rightHeaderButtons div:hover, html body li.rightHeaderButtons span:hover, html body li.rightHeaderButtons a:focus, html body li.rightHeaderButtons button:focus, html body li.rightHeaderButtons *::before, html body li.rightHeaderButtons *::after, html body li.rightHeaderButtons *:hover::before, html body li.rightHeaderButtons *:hover::after'
+    styles:
+      - 'background-color: transparent !important'
+      - 'background: transparent !important'
+      - 'border: none !important'
+      - 'outline: none !important'
+      - 'box-shadow: none !important'
+      - 'border-radius: 50% !important'
+      - // Clears square inner hover/focus plate inside top-right profile & settings buttons
+  - target: '.darkTheme #menuContainer, #menuContainer, #menuContainer > div, #menuContainer::before, #menuContainer::after'
+    styles:
+      - 'background: transparent !important'
+      - 'background-color: transparent !important'
+      - 'backdrop-filter: none !important'
+      - 'border: none !important'
+      - 'padding: 0 !important'
+      - 'box-shadow: none !important'
+      - // Clears outer menuContainer wrapper so it doesn't double-layer behind ul.contextMenu
+  - target: '.darkTheme ul.contextMenu, ul.contextMenu'
+    styles:
+      - 'background-color: rgba(20, 20, 20, 0.6) !important'
+      - 'backdrop-filter: blur(18px) saturate(150%) !important'
+      - 'border: 1px solid rgba(190, 190, 190, 0.38) !important'
+      - 'border-radius: 22px !important'
+      - 'padding: 6px !important'
+      - 'box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important'
+      - // Single translucent Liquid Glass layer for Search right-click context menu
+  - target: 'ul.contextMenu::before, ul.contextMenu::after'
+    styles:
+      - 'display: none !important'
+      - // Removes default square backdrop pseudo-elements behind rounded context menus
+  - target: 'ul.contextMenu li'
+    styles:
+      - 'border-radius: 13px !important'
+      - 'margin: 2px 0 !important'
+      - 'border: 1px solid transparent !important'
+      - // Individual right-click menu items in Search
+  - target: 'ul.contextMenu li:hover, ul.contextMenu li.selected'
+    styles:
+      - 'background-color: rgba(255, 255, 255, 0.14) !important'
+      - 'border: 1px solid rgba(210, 210, 210, 0.28) !important'
+      - // Hover highlight pill inside Search right-click menu
+  - target: '.groupContainer:first-of-type .groupTitle'
     styles:
       - 'background-color: rgba(20, 20, 20, 0.4) !important'
       - 'border: 1.5px solid rgba(180, 180, 180, 0.5) !important'
@@ -687,7 +827,7 @@ webContentStyles:
       - 'padding: 7px 15px 8px 15px !important'
       - 'color: white !important'
       - 'text-transform: none !important'
-  - target: .groupContainer:nth-of-type(2) .groupTitle
+  - target: '.groupContainer:nth-of-type(2) .groupTitle'
     styles:
       - 'background-color: rgba(20, 20, 20, 0.4) !important'
       - 'border: 1.5px solid rgba(180, 180, 180, 0.5) !important'
@@ -700,7 +840,7 @@ webContentStyles:
       - 'color: white !important'
       - 'text-transform: none !important'
       - // Controls bg, border, etc of "Settings" header
-  - target: div[data-region="TopApps"] .groupTitle, .groupContainer:nth-of-type(3) .groupTitle
+  - target: 'div[data-region="TopApps"] .groupTitle, .groupContainer:nth-of-type(3) .groupTitle'
     styles:
       - 'background-color: rgba(20, 20, 20, 0.4) !important'
       - 'border: 1.5px solid rgba(180, 180, 180, 0.5) !important'
@@ -712,20 +852,20 @@ webContentStyles:
       - 'color: white !important'
       - 'text-transform: none !important'
       - // Controls bg, border, etc of "Folders" header
-  - target: .groupContainer:nth-of-type(2) .suggestion
+  - target: '.groupContainer:nth-of-type(2) .suggestion'
     styles:
       - 'background-color: rgba(50, 50, 50, 0.3) !important'
       - 'border: 1.2px solid rgba(181, 181, 181, 0.25) !important'
       - 'border-radius: 20px !important'
       - 'padding: 3px 5px 0px 5px !important'
       - // Controls bg, border, etc of search results beneath "Settings" section
-  - target: div[data-region="TopApps"] .suggestion, .groupContainer:nth-of-type(3) .suggestion
+  - target: 'div[data-region="TopApps"] .suggestion, .groupContainer:nth-of-type(3) .suggestion'
     styles:
       - 'background-color: rgba(45, 45, 45, 0.25) !important'
       - 'border: 1px solid rgba(181, 181, 181, 0.25) !important'
       - 'border-radius: 30px !important'
       - // Controls bg, border, etc of search results beneath "Folders" section
-  - target: .groupContainer:nth-of-type(2) .suggsList, div[data-region="QuickActionList"] .suggsList, div[data-region="TrendingWebSearches"] .suggsList
+  - target: '.groupContainer:nth-of-type(2) .suggsList, div[data-region="QuickActionList"] .suggsList, div[data-region="TrendingWebSearches"] .suggsList'
     styles:
       - 'background-color: rgba(45, 45, 45, 0.22) !important'
       - 'border: 1px solid rgba(190, 190, 190, 0.5) !important'
