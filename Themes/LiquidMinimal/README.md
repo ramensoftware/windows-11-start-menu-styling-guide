@@ -49,11 +49,6 @@ styleConstants:
   - 'itemBorderHover=<LinearGradientBrush Opacity="0.72" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="{ThemeResource SystemAccentColorLight2}" Offset="0.0"/><GradientStop Color="{ThemeResource SystemAccentColor}" Offset="0.50"/><GradientStop Color="#660B0C10" Offset="1.0"/></LinearGradientBrush>'
   - 'itemBorderPressed=<LinearGradientBrush Opacity="0.88" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="{ThemeResource SystemAccentColorLight2}" Offset="0.0"/><GradientStop Color="{ThemeResource SystemAccentColor}" Offset="0.48"/><GradientStop Color="{ThemeResource SystemAccentColorLight1}" Offset="1.0"/></LinearGradientBrush>'
 controlStyles:
-  - target: 'Border#ContentBorder@CommonStates > Grid > Border#BackgroundBorder'
-    styles:
-      - 'BorderThickness=2'
-      - 'BorderBrush@PointerOver:=$borderColor'
-      - 'BorderBrush@Pressed:=$borderColor'
   - target: 'Button > Grid@CommonStates > Border#BackgroundBorder'
     styles:
       - 'BorderThickness=2'
@@ -79,65 +74,10 @@ controlStyles:
       - 'BorderBrush@PointerOver:=$borderColor'
       - 'BorderBrush@Pressed:=$borderColor'
       - 'BackgroundSizing=InnerBorderEdge'
-  - target: 'ListViewItem > Grid@CommonStates > Border#BorderBackground'
-    styles:
-      - 'BorderThickness=2'
-      - 'BorderBrush@PointerOver:=$borderColor'
-      - 'BorderBrush@Pressed:=$borderColor'
-      - 'BackgroundSizing=InnerBorderEdge'
-  - target: 'StartMenu.SearchBoxToggleButton > Grid@CommonStates > Border#BorderElement'
-    styles:
-      - 'CornerRadius=4'
-      - 'BorderThickness=1'
-      - 'BorderBrush:=$borderColor'
-      - 'Background@Checked:=$backgroundNormal'
-      - 'Background@CheckedPointerOver:=$backgroundHover'
-      - 'Background@CheckedPressed:=$backgroundPressed'
-      - 'BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />'
-  - target: 'Button#HideMoreSuggestionsButton > Grid@CommonStates > Border#BackgroundBorder'
-    styles:
-      - 'Background@Normal:=$backgroundNormal'
-      - 'BorderBrush@Normal:=$borderColor'
-      - 'BorderBrush@PointerOver:=$borderColor'
-      - 'BorderBrush@Pressed:=$borderColor'
-      - 'Background@PointerOver:=$backgroundHover'
-      - 'Background@Pressed:=$backgroundPressed'
-      - 'BorderThickness=1'
-      - 'Margin=2'
-  - target: 'Button#ShowMoreSuggestionsButton > Grid@CommonStates > Border#BackgroundBorder'
-    styles:
-      - 'Background@Normal:=$backgroundNormal'
-      - 'BorderBrush@Normal:=$borderColor'
-      - 'BorderBrush@PointerOver:=$borderColor'
-      - 'BorderBrush@Pressed:=$borderColor'
-      - 'Background@PointerOver:=$backgroundHover'
-      - 'Background@Pressed:=$backgroundPressed'
-      - 'BorderThickness=1'
-      - 'Margin=2'
-  - target: 'StartMenu.FolderModal > Grid#Root > Border'
-    styles:
-      - 'BorderThickness=1'
-      - 'BorderBrush:=$borderColor'
-  - target: 'MenuFlyoutPresenter > Border'
-    styles:
-      - 'BorderThickness=1'
-      - 'BorderBrush:=$borderColor'
   - target: 'Border#ContentBorder@CommonStates > Grid#DroppedFlickerWorkaroundWrapper > ContentPresenter#ContentPresenter > ContentControl > Grid#RootGrid > Border#LogoBackgroundPlate > Image#AllAppsItemLogo'
     styles:
       - 'RenderTransform@Pressed:=<ScaleTransform ScaleX="0.8" ScaleY="0.8" />'
       - 'RenderTransformOrigin=0.5,0.5'
-  - target: 'StartDocked.NavigationPaneButton > Grid@CommonStates > Border#BackgroundBorder'
-    styles:
-      - 'BorderThickness=1'
-      - 'BorderBrush@PointerOver:=$borderColor'
-      - 'BorderBrush@Pressed:=$borderColor'
-      - 'BackgroundSizing=InnerBorderEdge'
-  - target: 'StartDocked.AppListViewItem > Grid@CommonStates > Border#BackgroundBorder'
-    styles:
-      - 'BorderThickness=1'
-      - 'BorderBrush@PointerOver:=$borderColor'
-      - 'BorderBrush@Pressed:=$borderColor'
-      - 'BackgroundSizing=InnerBorderEdge'
   - target: 'Microsoft.UI.Xaml.Controls.DropDownButton > Grid@CommonStates'
     styles:
       - 'Background@PointerOver:=$backgroundHover'
@@ -175,15 +115,6 @@ controlStyles:
       - 'BorderBrush@Pressed:=$borderColor'
       - 'BorderThickness=1'
       - 'Background@Normal=Transparent'
-  - target: 'Grid@SearchBoxInputStates > Border#TaskbarSearchBackground'
-    styles:
-      - 'CornerRadius=4'
-      - 'Background@ActiveInput:=$backgroundNormal'
-      - 'BorderBrush:=$borderColor'
-      - 'BorderThickness=1'
-      - 'Background@SearchBoxHover:=$backgroundHover'
-      - 'Background@NoFocus:=$backgroundNormal'
-      - 'BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />'
   - target: 'Border@CommonStates > Grid#DroppedFlickerWorkaroundWrapper > ContentPresenter > Grid > Grid#LogoContainer > Image'
     styles:
       - 'RenderTransform@Pressed:=<ScaleTransform ScaleX="0.8" ScaleY="0.8" />'
@@ -340,19 +271,6 @@ controlStyles:
       - 'Background@Pressed:=$surfacePressed'
       - 'BorderBrush@Pressed:=$itemBorderPressed'
       - 'BackgroundTransition:=<BrushTransition Duration="0:0:0.083"/>'
-  - target: 'StartDocked.PowerOptionsView#PowerButton > Grid@CommonStates > Border#BackgroundBorder'
-    styles:
-      - CornerRadius=16
-      - BorderThickness=1
-      - 'Margin=2,0,0,0'
-      - BackgroundSizing=InnerBorderEdge
-      - 'Background@Normal:=$surfaceNormal'
-      - 'BorderBrush@Normal:=$rimLightSoft'
-      - 'Background@PointerOver:=$surfaceHover'
-      - 'BorderBrush@PointerOver:=$rimLightHover'
-      - 'Background@Pressed:=$surfacePressed'
-      - 'BorderBrush@Pressed:=$itemBorderPressed'
-      - 'BackgroundTransition:=<BrushTransition Duration="0:0:0.083"/>'
   - target: 'StartMenu.ExpandedFolderList > Grid > Border, StartMenu.FolderModal > Grid > Border'
     styles:
       - 'Background:=$glassSection'
@@ -379,6 +297,7 @@ controlStyles:
     styles:
       - CornerRadius=12
       - BorderThickness=1
+      - Margin=2
       - BackgroundSizing=InnerBorderEdge
       - 'Background@Normal:=$surfaceNormal'
       - 'BorderBrush@Normal:=$rimLightSoft'
