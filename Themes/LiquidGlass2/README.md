@@ -479,9 +479,14 @@ controlStyles:
   - target: Grid#MoreSuggestionsRoot > Grid
     styles:
       - Background=Transparent
+      - Margin=0,{{ -1 * max(100, min(180, MenuHeight * 0.165)) }},0,0
   - target: ListView#RecommendedList
     styles:
       - Margin=0,{{ -1 * max(100, min(180, MenuHeight * 0.165)) }},0,0
+  - target: Grid#MoreSuggestionsRoot > Grid > * > ListView#RecommendedList
+    styles:
+      - Margin=0
+      - // On builds where the list is inside the Grid above, it moves with the Grid
   - target: ListView#RecommendedList > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter
     styles:
       - Margin=0,{{ max(100, min(180, MenuHeight * 0.165)) }},0,{{ max(60, min(100, MenuHeight * 0.1)) }}
