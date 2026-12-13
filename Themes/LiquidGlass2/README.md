@@ -443,12 +443,7 @@ controlStyles:
       - ActualWidth=>RecContainerWidth
   - target: GridView#RecommendedList > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid
     styles:
-      - MaximumRowsOrColumns=Auto
-      - Orientation=Horizontal
-  - target: GridView#RecommendedList > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid > GridViewItem
-    styles:
-      - MinWidth={{RecContainerWidth / 2.1 - 20}}
-      - Width=Auto
+      - ItemWidth={{RecContainerWidth / 2.1}}
   - target: Grid#AllListHeading
     styles:
       - CornerRadius=23
