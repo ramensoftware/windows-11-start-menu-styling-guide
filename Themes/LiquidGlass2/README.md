@@ -35,13 +35,13 @@ The theme styles can also be imported manually. To do that, follow these steps:
 
 ```yaml
 styleConstants:
-  - Glass=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.1" />
+  - Glass=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.1"/>
   - BorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70909090" Offset="0.0" /><GradientStop Color="#10404040" Offset="0.25" /><GradientStop Color="#10404040" Offset="0.75" /><GradientStop Color="#70909090" Offset="1" /></LinearGradientBrush>
   - BorderBrush2=<WindhawkBlur BlurAmount="10" TintColor="#909090" TintOpacity="0.3"/>
   - BorderThickness=0.3,1,0.3,1
   - CornerRadius=25
-  - GlassDark=<WindhawkBlur BlurAmount="5" TintColor="#1A000000" TintSaturation="1.3" />
-  - GlassDark2=<WindhawkBlur BlurAmount="5" TintColor="#0D000000" TintSaturation="1.3" />
+  - GlassDark=<WindhawkBlur BlurAmount="5" TintColor="#1A000000" TintSaturation="1.3"/>
+  - GlassDark2=<WindhawkBlur BlurAmount="5" TintColor="#0D000000" TintSaturation="1.3"/>
   - GlassDarkTitles=<WindhawkBlur BlurAmount="7" TintColor="#10151515"/>
   - GlassDarkBottomTray=<WindhawkBlur BlurAmount="14" TintColor="#3E4A4A4A"/>
   - fluidBorder=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#2FFFFFFF" /><GradientStop Offset="0.2" Color="#1AFFFFFF" /><GradientStop Offset="0.65" Color="#1AF0F0F0" /><GradientStop Offset="1" Color="#2F707070" /></LinearGradientBrush>
@@ -55,7 +55,7 @@ controlStyles:
       - Visibility=1
   - target: Border#AcrylicBorder
     styles:
-      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#1A000000" TintSaturation="1.5" />
+      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#1A000000" TintSaturation="1.5"/>
       - CornerRadius=62,62,58,58
       - BorderThickness=0,1,0,1
       - BorderBrush:=$BorderBrush
@@ -93,10 +93,6 @@ controlStyles:
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50696969" Offset="0.5" /><GradientStop Color="#653C3C3C" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1,0.5,1,1
       - CornerRadius=20
-  - target: Border#BackgroundBorder
-    styles:
-      - CornerRadius=20
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
   - target: Grid#ContentBorder
     styles:
       - CornerRadius=10
@@ -110,6 +106,11 @@ controlStyles:
   - target: Border#BorderUnderline
     styles:
       - Visibility=Visible
+  - target: Border#BackgroundBorder
+    styles:
+      - CornerRadius=20
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
+      - // Needs to remains up here, otherwise the "Back" button in expanded recommended section will inherit this generic 20px cornerradius
   - target: Grid#DroppedFlickerWorkaroundWrapper > Border#BackgroundBorder
     styles:
       - Background@PointerOver:=$Glass
@@ -357,12 +358,19 @@ controlStyles:
       - Margin=0
       - CornerRadius=20
       - // Inner dark bevel for Start search bar dual border
+  - target: Windows.UI.Xaml.Controls.ScrollViewer > Windows.UI.Xaml.Controls.ScrollContentPresenter > Windows.UI.Xaml.Controls.Border
+    styles:
+      - ActualWidth=>SearchWinW
+      - ActualHeight=>SearchWinHyt
+      - // Neccessary if users are pairing this with Taskbar's "Liquid Glass" theme (which they probably will)
   - target: Cortana.UI.Views.TaskbarSearchPage
     styles:
       - Background:=Transparent
       - Width=Auto
       - ActualWidth=>SearchPageWidth
       - ActualHeight=>SearchPageHeight
+      - Margin=0,0,0,{{SearchWinW==``?0:SearchWinHyt==``?0:SearchWinHyt>SearchWinW*0.97?max(0,SearchWinHyt-SearchWinW*0.925):0}}
+      - // Neccessary if users are pairing this with Taskbar's "Liquid Glass" theme (which they probably will)
   - target: MenuFlyoutPresenter
     styles:
       - CornerRadius={{FlyoutHeight==``?40:MenuHeight==``?40:FlyoutHeight<MenuHeight*0.1067?MenuHeight*0.0373:FlyoutHeight<MenuHeight*0.2667?MenuHeight*0.05:MenuHeight*0.0533}}
@@ -443,7 +451,12 @@ controlStyles:
       - ActualWidth=>RecContainerWidth
   - target: GridView#RecommendedList > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid
     styles:
-      - ItemWidth={{RecContainerWidth / 2.1}}
+      - MaximumRowsOrColumns=Auto
+      - Orientation=Horizontal
+  - target: GridView#RecommendedList > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid > GridViewItem
+    styles:
+      - MinWidth={{RecContainerWidth / 2.1 - 20}}
+      - Width=Auto
   - target: Grid#AllListHeading
     styles:
       - CornerRadius=23
@@ -462,12 +475,12 @@ controlStyles:
     styles:
       - RenderTransformOrigin=0.5,0.5
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
-      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.05" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.05" ScaleY="1.05" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
       - // "Back" button inside expanded recommended section
   - target: Button#HideMoreSuggestionsButton > Grid@CommonStates > Border#BackgroundBorder
     styles:
-      - CornerRadius=15
+      - CornerRadius=16
       - Background:=<WindhawkBlur BlurAmount="18" TintColor="#10151515" TintSaturation="1.5"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0.45,0" EndPoint="0.55,1"><GradientStop Color="#58BFBFBF" Offset="0.0" /><GradientStop Color="#1F050505" Offset="0.28" /><GradientStop Color="#50040404" Offset="0.5" /><GradientStop Color="#1F050505" Offset="0.72" /><GradientStop Color="#58B5B5B5" Offset="1" /></LinearGradientBrush>
       - // "Back" button inside expanded recommended section
@@ -479,13 +492,11 @@ controlStyles:
   - target: Grid#MoreSuggestionsRoot > Grid
     styles:
       - Background=Transparent
-  - target: ListView#RecommendedList
-    styles:
       - Margin=0,{{ -1 * max(100, min(180, MenuHeight * 0.165)) }},0,0
   - target: ListView#RecommendedList > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter
     styles:
       - Margin=0,{{ max(100, min(180, MenuHeight * 0.165)) }},0,{{ max(60, min(100, MenuHeight * 0.1)) }}
-      - // List inside expanded Recommended section
+      - // Recommended heading inside expanded Recommended section
   - target: Grid#MoreSuggestionsRoot > Grid[1]
     styles:
       - CornerRadius=21.5
@@ -564,6 +575,7 @@ controlStyles:
       - CornerRadius=20
       - Height={{SearchPageHeight * 0.055}}
       - MaxHeight=42
+      - // Bottom layer of search box in search menu
   - target: Cortana.UI.Views.RichSearchBoxControl#SearchBoxControl
     styles:
       - HorizontalAlignment=Center
@@ -622,6 +634,9 @@ controlStyles:
       - MinWidth=55
       - Height={{ max(52, min(100, PinAppHyt * 1.22)) }}
       - Width={{ max(55, min(105, PinAppWid * 1.22)) }}
+  - target: Border#FolderPlate > TextBlock
+    styles:
+      - // Might be used in future
   - target: FlyoutPresenter
     styles:
       - BorderThickness=0
@@ -666,6 +681,8 @@ controlStyles:
       - Margin=0
       - Background:=Transparent
       - CornerRadius=20
+themeResourceVariables:
+  - ''
 webContentStyles:
   - target: '*'
     styles:
