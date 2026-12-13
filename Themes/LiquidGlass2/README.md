@@ -356,17 +356,12 @@ controlStyles:
       - Margin=0
       - CornerRadius=20
       - // Inner dark bevel for Start search bar dual border
-  - target: Windows.UI.Xaml.Controls.ScrollViewer > Windows.UI.Xaml.Controls.ScrollContentPresenter > Windows.UI.Xaml.Controls.Border
-    styles:
-      - ActualWidth=>SearchWinW
-      - ActualHeight=>SearchWinHyt
   - target: Cortana.UI.Views.TaskbarSearchPage
     styles:
       - Background:=Transparent
       - Width=Auto
       - ActualWidth=>SearchPageWidth
       - ActualHeight=>SearchPageHeight
-      - Margin=0,0,0,{{SearchWinW==``?0:SearchWinHyt==``?0:SearchWinHyt>SearchWinW*0.97?max(0,SearchWinHyt-SearchWinW*0.925):0}}
   - target: MenuFlyoutPresenter
     styles:
       - CornerRadius={{FlyoutHeight==``?40:MenuHeight==``?40:FlyoutHeight<MenuHeight*0.1067?MenuHeight*0.0373:FlyoutHeight<MenuHeight*0.2667?MenuHeight*0.05:MenuHeight*0.0533}}
@@ -564,6 +559,7 @@ controlStyles:
       - BorderThickness=1
       - CornerRadius=19
       - Height={{SearchPageHeight * 0.055}}
+      - MaxHeight=42
       - // Inner dark bevel for Search Page search box dual border
   - target: Cortana.UI.Views.RichSearchBoxControl#SearchBoxControl > Grid#RootGrid
     styles:
@@ -572,6 +568,7 @@ controlStyles:
       - BorderThickness=1.2,1,1.2,1.2
       - CornerRadius=20
       - Height={{SearchPageHeight * 0.055}}
+      - MaxHeight=42
   - target: Cortana.UI.Views.RichSearchBoxControl#SearchBoxControl
     styles:
       - HorizontalAlignment=Center
