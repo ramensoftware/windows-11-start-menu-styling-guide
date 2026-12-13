@@ -444,6 +444,10 @@ controlStyles:
   - target: GridView#RecommendedList > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid
     styles:
       - ItemWidth={{RecContainerWidth / 2.1}}
+  - target: GridView#RecommendedList > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid > GridViewItem
+    styles:
+      - MinWidth={{max(0, RecContainerWidth / 2.1 - 20)}}
+      - Width=Auto
   - target: Grid#AllListHeading
     styles:
       - CornerRadius=23
