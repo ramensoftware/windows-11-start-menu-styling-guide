@@ -4,7 +4,7 @@ A sculpted obsidian liquid-glass Start menu and search theme (CornerRadius=24, c
 
 **Author**: [nyaa666](https://github.com/nyaa666)
 
-![LiquidMinimal preview](preview.png)
+![LiquidMinimal preview](screenshot.png)
 
 ![LiquidMinimal suite showcase](showcase.png)
 
