@@ -225,7 +225,7 @@ controlStyles:
     styles:
       - CornerRadius=$InnerRadius
       - // Adds a rounded corner to some other list view items
-  - target: ScrollContentPresenter > Border
+  - target: Windows.UI.Xaml.Controls.ScrollContentPresenter > Border
     styles:
       - MaxHeight=665
       - VerticalAlignment=Bottom

@@ -593,7 +593,7 @@ controlStyles:
       - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
       - BackgroundSizing=InnerBorderEdge
       - Opacity=1
-  - target: Button > ContentPresenter@CommonStates
+  - target: Windows.UI.Xaml.Controls.Button > ContentPresenter@CommonStates
     styles:
       - BorderBrush:=$ButtonBorderAlt
       - BorderBrush@Normal:=transparent

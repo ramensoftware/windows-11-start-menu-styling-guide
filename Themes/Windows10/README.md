@@ -972,7 +972,7 @@ controlStyles:
   - target: Border#TaskbarMargin
     styles:
       - Visibility=Collapsed
-  - target: Grid#RootGrid@SearchBoxLocationStates
+  - target: Windows.UI.Xaml.Controls.Grid#RootGrid@SearchBoxLocationStates
     styles:
       - HorizontalAlignment=Left
       - Margin@SearchBoxOnBottomWithoutQFMargin=0

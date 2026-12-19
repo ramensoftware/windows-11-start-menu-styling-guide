@@ -166,7 +166,7 @@ controlStyles:
     styles:
       - BorderBrush:=$borderColor
       - BorderThickness=1
-  - target: Button > ContentPresenter#ContentPresenter@CommonStates
+  - target: Windows.UI.Xaml.Controls.Button > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - Background@PointerOver:=$backgroundHover
       - Background@Pressed:=$backgroundPressed

@@ -216,7 +216,7 @@ controlStyles:
       
 
 #Pinned/Recommended List Scroll Mode (allows scrolling, otherwise fixed height)  
-  - target: ScrollViewer
+  - target: Windows.UI.Xaml.Controls.ScrollViewer
     styles:
       - ScrollViewer.VerticalScrollMode=0 
   - target: GridView#AllAppsGrid > Border > Grid#SideBySidePinnedWrapper > ScrollViewer#ScrollViewer   

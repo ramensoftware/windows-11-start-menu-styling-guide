@@ -186,7 +186,7 @@ controlStyles:
   - target: StartDocked.UserTileView
     styles:
       - Visibility=1
-  - target: FontIcon
+  - target: Windows.UI.Xaml.Controls.FontIcon
     styles:
       - FontFamily=Segoe MDL2 Assets
   - target: MenuFlyoutPresenter
@@ -655,7 +655,7 @@ controlStyles:
   - target: StartDocked.AllAppsPane#AllAppsPanel
     styles:
       - Margin=28,0,28,-65
-  - target: FontIcon
+  - target: Windows.UI.Xaml.Controls.FontIcon
     styles:
       - FontFamily=Segoe MDL2 Assets
   - target: MenuFlyoutPresenter
