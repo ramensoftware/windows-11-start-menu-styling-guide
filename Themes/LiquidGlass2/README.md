@@ -91,7 +91,8 @@ controlStyles:
     styles:
       - Background:=<WindhawkBlur BlurAmount="15" TintColor="#15151515"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50696969" Offset="0.5" /><GradientStop Color="#653C3C3C" Offset="1" /></LinearGradientBrush>
-      - BorderThickness=1,0.5,1,1
+      - BorderBrush@Focused:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50696969" Offset="0.5" /><GradientStop Color="{ThemeResource SystemAccentColorLight1}" Offset="1" /></LinearGradientBrush>
+      - BorderThickness=1
       - CornerRadius=20
   - target: Border#BackgroundBorder
     styles:
@@ -110,6 +111,7 @@ controlStyles:
   - target: Border#BorderUnderline
     styles:
       - Visibility=Visible
+      - Background:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.7" />
   - target: Grid#DroppedFlickerWorkaroundWrapper > Border#BackgroundBorder
     styles:
       - Background@PointerOver:=$Glass
@@ -273,16 +275,14 @@ controlStyles:
   - target: ContentPresenter#Content
     styles:
       - Background=Transparent
-  - target: Button#PrimaryButton@CommonStates
+  - target: Grid#DialogSpace > Grid#CommandSpace > Button#PrimaryButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
-      - Background:=<WindhawkBlur BlurAmount="15" TintColor="#25FFFFFF"/>
-      - Background@PointerOver:=<WindhawkBlur BlurAmount="20" TintColor="#35FFFFFF"/>
-      - Background@Pressed:=<WindhawkBlur BlurAmount="10" TintColor="#15FFFFFF"/>
-      - BorderBrush:=<SolidColorBrush Color="#35FFFFFF"/>
-      - BorderBrush@PointerOver:=<SolidColorBrush Color="#45FFFFFF"/>
-      - BorderBrush@Pressed:=<SolidColorBrush Color="#20FFFFFF"/>
+      - Background:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource SystemAccentColorLight1}" TintOpacity="0.5" />
+      - Background@PointerOver:=<WindhawkBlur BlurAmount="12" TintColor="#D09A1B12" TintOpacity="0.5" />
+      - Background@Pressed:=<WindhawkBlur BlurAmount="12" TintColor="#D09A1B12" TintOpacity="0.6" />
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#59606060" Offset="0.17" /><GradientStop Color="#50393939" Offset="0.27" /><GradientStop Color="#60202020" Offset="0.5" /><GradientStop Color="#50393939" Offset="0.71" /><GradientStop Color="#50606060" Offset="0.83" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
-      - CornerRadius=14
+      - CornerRadius=16
       - FontWeight=Medium
   - target: Button#SecondaryButton
     styles:
@@ -291,12 +291,14 @@ controlStyles:
       - BorderThickness=1
       - CornerRadius=14
       - FontWeight=Medium
-  - target: Button#CloseButton
+  - target: Grid#DialogSpace > Grid#CommandSpace > Button#CloseButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
-      - Background:=<WindhawkBlur BlurAmount="15" TintColor="#25FFFFFF"/>
-      - BorderBrush:=<SolidColorBrush Color="#20FFFFFF"/>
+      - Background:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource SystemAccentColorLight1}" TintOpacity="0.5" />
+      - Background@PointerOver:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource SystemAccentColorLight1}" TintOpacity="0.4" />
+      - Background@Pressed:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource SystemAccentColorLight1}" TintOpacity="0.7" />
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#59606060" Offset="0.17" /><GradientStop Color="#50393939" Offset="0.27" /><GradientStop Color="#60202020" Offset="0.5" /><GradientStop Color="#50393939" Offset="0.71" /><GradientStop Color="#50606060" Offset="0.83" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
-      - CornerRadius=14
+      - CornerRadius=16
       - FontWeight=Medium
   - target: Grid#RightCompanionContainerGrid
     styles:
@@ -627,7 +629,7 @@ controlStyles:
       - Visibility=1
   - target: Border#FolderPlate
     styles:
-      - Background:=<WindhawkBlur BlurAmount="15" TintColor="#003A3A3A"/>
+      - Background:=<WindhawkBlur BlurAmount="15" TintColor="#103A3A3A" TintSaturation="1.5"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0.3,0" EndPoint="0.7,1"><GradientStop Color="#58BFBFBF" Offset="0.0" /><GradientStop Color="#1F050505" Offset="0.28" /><GradientStop Color="#50040404" Offset="0.5" /><GradientStop Color="#1F050505" Offset="0.72" /><GradientStop Color="#58B5B5B5" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=15
@@ -679,6 +681,141 @@ controlStyles:
       - Margin=0
       - Background:=Transparent
       - CornerRadius=20
+  - target: Microsoft.UI.Xaml.Controls.MenuFlyoutPresenter
+    styles:
+      - Background:=Transparent
+      - SystemBackdrop:=<WindhawkBlur BlurAmount="0" TintColor="#30202020" TintSaturation="1.8" />
+      - // WinUI 3 right-click menu popup - live neutral WindhawkBlur backdrop matching the main panel
+  - target: Microsoft.UI.Xaml.Controls.MenuFlyoutPresenter > Microsoft.UI.Xaml.Controls.Border
+    styles:
+      - Background:=Transparent
+      - // WinUI 3 right-click menu inner border - cleared so the old tint does not stack over WindhawkBlur
+  - target: Microsoft.UI.Xaml.Controls.ToolTip
+    styles:
+      - Background:=Transparent
+      - SystemBackdrop:=<WindhawkBlur BlurAmount="0" TintColor="#30202020" TintSaturation="1.5" />
+      - // WinUI 3 tooltip popup - live neutral WindhawkBlur backdrop (requires commit ce97131)
+  - target: Microsoft.UI.Xaml.Controls.ToolTip > Microsoft.UI.Xaml.Controls.ContentPresenter#LayoutRoot
+    styles:
+      - Background:=Transparent
+      - // WinUI 3 tooltip inner root - clears the old solid fallback so WindhawkBlur shows cleanly
+  - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Grid#AcrylicAnchor
+    styles:
+      - Visibility=Visible
+      - Opacity=1
+      - Background:=<WindhawkBlur BackgroundSource="HostBackdrop" BlurAmount="0" TintColor="#20202020" TintSaturation="1.5" />
+      - // Main Win+S panel backdrop layer - empty sibling behind BackPlate that draws live HostBackdrop blur + tint
+  - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Grid#BackPlate
+    styles:
+      - Background:=Transparent
+      - BorderBrush:=$BorderBrush
+      - BorderThickness=0.5,1,0.5,1
+      - // Outer main panel frame - holds the specular outer glass border around the whole search panel
+  - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Grid#BackPlate > Border#HighContrastBackgroundFix
+    styles:
+      - Visibility=Visible
+      - IsHitTestVisible=False
+      - Background:=Transparent
+      - Margin=-7
+      - BorderThickness=1,0.5,1,0.5
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#10101010" Offset="0" /><GradientStop Color="#30101010" Offset="0.2" /><GradientStop Color="#30101010" Offset="0.8" /><GradientStop Color="#10101010" Offset="1" /></LinearGradientBrush>
+      - // Inner dark bevel layer - Margin=-7 matches BackPlate Padding=7 so the dual-border bevel sits flush on all 4 sides
+  - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Grid#BackPlate > Microsoft.UI.Xaml.IUIElementOverrides#ComposerStatusControl > Grid > Border
+    styles:
+      - Background:=Transparent
+      - BorderThickness=0
+      - // "Tip" / status banner wrapper - strips the extra dark box behind the tip text above the search bar
+  - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Grid#BackPlate > Grid#Composer
+    styles:
+      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#80000000" Offset="0.0" /><GradientStop Color="#50000000" Offset="0.27" /><GradientStop Color="#30000000" Offset="0.45" /><GradientStop Color="#19000000" Offset="0.62" /><GradientStop Color="#00000000" Offset="0.85" /><GradientStop Color="#00000000" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50696969" Offset="0.5" /><GradientStop Color="#653C3C3C" Offset="1" /></LinearGradientBrush>
+      - BorderThickness=1,1,1,1
+      - CornerRadius=28
+      - // Bottom search input container - rounder outer frosted dark pill and gradient rim around the search box
+  - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Grid#BackPlate > Grid#Composer > Microsoft.UI.Xaml.IUIElementOverrides#Entry > Grid@CommonStates > Border#BorderElement
+    styles:
+      - Background:=Transparent
+      - // Inner search TextBox recessed cavity - top-down shadow gradient + inner dark rim inside Grid#Composer
+  - target: RunUX.SystemComposerControl > Microsoft.UI.Xaml.Controls.Grid#RootGrid > Microsoft.UI.Xaml.Controls.Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Microsoft.UI.Xaml.Controls.Grid#BackPlate > Microsoft.UI.Xaml.Controls.Grid#ComposerCommandBar > Microsoft.UI.Xaml.Controls.StackPanel > Microsoft.UI.Xaml.Controls.Button#PrimaryCommandButton > Microsoft.UI.Xaml.Controls.ContentPresenter#ContentPresenter@CommonStates
+    styles:
+      - Background:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource SystemAccentColorLight1}" TintOpacity="0.7" />
+      - Background@PointerOver:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource SystemAccentColorLight1}" TintOpacity="0.5" />
+      - Background@Pressed:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource SystemAccentColorLight1}" TintOpacity="0.7" />
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#59606060" Offset="0.17" /><GradientStop Color="#50393939" Offset="0.27" /><GradientStop Color="#60202020" Offset="0.5" /><GradientStop Color="#50393939" Offset="0.71" /><GradientStop Color="#50606060" Offset="0.83" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderThickness=1
+      - CornerRadius=16
+      - FontWeight=Medium
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
+      - // Bottom-right primary action button ("Open" / "Apply") - pill shape and transform origin for hover/press scaling
+  - target: RunUX.ResultsListView#ResultsList > * > ListViewItem > Grid@CommonStates > ContentPresenter
+    styles:
+      - CornerRadius=20
+      - BorderThickness=1
+      - BackgroundSizing=InnerBorderEdge
+      - BorderBrush@PointerOver:=$fluidBorder
+      - BorderBrush@Pressed:=$fluidBorder
+      - BorderBrush@Selected:=$fluidBorder
+      - BorderBrush@PointerOverSelected:=$fluidBorder
+      - BorderBrush@PressedSelected:=$fluidBorder
+      - // Search result row container - LiquidGlass2 fluid border highlight on hover, press, and selection
+  - target: RunUX.ResultsListView#ResultsList > * > Grid@CommonStates > * > Grid#ItemHeaderGrid
+    styles:
+      - CornerRadius=20
+      - Background@PointerOver:=<SolidColorBrush Color="#24FFFFFF" />
+      - Background@Pressed:=<SolidColorBrush Color="#18FFFFFF" />
+      - Background@Selected:=<SolidColorBrush Color="#1EFFFFFF" />
+      - Background@PointerOverSelected:=<SolidColorBrush Color="#2CFFFFFF" />
+      - Background@PressedSelected:=<SolidColorBrush Color="#1CFFFFFF" />
+      - // Result row header surface - frosted glass highlight fill matching LiquidGlass2 states
+  - target: RunUX.ResultsListView#ResultsList > * > Button#PreviewButton, RunUX.ResultsListView#ResultsList > * > Button#MoreActionsButton, RunUX.ResultsListView#ResultsList > * > Button#ActionButton, RunUX.ResultsListView#ResultsList > * > Button#AttachButton
+    styles:
+      - CornerRadius=25
+      - // Right-side inline row buttons (preview chevron, More actions ..., open/action, attach) - full circle radius
+  - target: RunUX.ResultsListView#ResultsList > * > Button#PreviewButton > ContentPresenter#ContentPresenter@CommonStates, RunUX.ResultsListView#ResultsList > * > Button#MoreActionsButton > ContentPresenter#ContentPresenter@CommonStates, RunUX.ResultsListView#ResultsList > * > Button#ActionButton > ContentPresenter#ContentPresenter@CommonStates, RunUX.ResultsListView#ResultsList > * > Button#AttachButton > ContentPresenter#ContentPresenter@CommonStates
+    styles:
+      - CornerRadius=25
+      - BorderThickness=1
+      - Background:=<SolidColorBrush Color="#28FFFFFF"/>
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.5"/>
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.7"/>
+      - BorderBrush@PointerOver:=$fluidBorder
+      - BorderBrush@Pressed:=$fluidBorder
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.9" ScaleY="0.9" />
+      - // Circular glass highlight + subtle scale on hover/press for each right-side row icon button
+  - target: RunUX.ResultsListView#ResultsList > * > Border#CardSurface, RunUX.ResultsListView#ResultsList > * > Border#CardContent
+    styles:
+      - Background:=<SolidColorBrush Color="#39151515" />
+      - BorderBrush:=$fluidBorder
+      - BorderThickness=1
+      - CornerRadius=25
+      - // Rich preview / expanded answer card surface inside result items - frosted glass fill with LiquidGlass2 fluid border
+  
+themeResourceVariables:
+  - ComposerListViewItemBackground:=<SolidColorBrush Color="Transparent" />
+  - ComposerListViewItemBackgroundPointerOver:=<SolidColorBrush Color="#24FFFFFF" />
+  - ComposerListViewItemBackgroundPressed:=<SolidColorBrush Color="#18FFFFFF" />
+  - ComposerListViewItemBackgroundSelected:=<SolidColorBrush Color="#29FFFFFF" />
+  - ComposerListViewItemBackgroundSelectedPointerOver:=<SolidColorBrush Color="#33FFFFFF" />
+  - ComposerListViewItemBorderBrush:=<SolidColorBrush Color="Transparent" />
+  - ComposerListViewItemBorderBrushPointerOver:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#2FFFFFFF" /><GradientStop Offset="0.2" Color="#1AFFFFFF" /><GradientStop Offset="0.65" Color="#1AF0F0F0" /><GradientStop Offset="1" Color="#2F707070" /></LinearGradientBrush>
+  - ComposerListViewItemBorderBrushSelected:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#3FFFFFFF" /><GradientStop Offset="0.2" Color="#1AFFFFFF" /><GradientStop Offset="0.65" Color="#1AF0F0F0" /><GradientStop Offset="1" Color="#3F707070" /></LinearGradientBrush>
+  - ComposerListViewItemSelectionPillBrush:=<SolidColorBrush Color="#B0FFFFFF" />
+  - ComposerPrimaryCommandBackground:=<SolidColorBrush Color="#26FFFFFF" />
+  - ComposerPrimaryCommandBackgroundPointerOver:=<SolidColorBrush Color="#38FFFFFF" />
+  - ComposerPrimaryCommandBackgroundPressed:=<SolidColorBrush Color="#18FFFFFF" />
+  - ComposerPrimaryCommandBorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#55FFFFFF" /><GradientStop Offset="0.5" Color="#20FFFFFF" /><GradientStop Offset="1" Color="#45B0B0B0" /></LinearGradientBrush>
+  - ComposerPrimaryCommandBorderBrushPointerOver:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#75FFFFFF" /><GradientStop Offset="0.5" Color="#30FFFFFF" /><GradientStop Offset="1" Color="#60D0D0D0" /></LinearGradientBrush>
+  - ComposerPrimaryCommandForeground:=<SolidColorBrush Color="#FFFFFFFF" />
+  - ComposerPrimaryCommandForegroundPointerOver:=<SolidColorBrush Color="#FFFFFFFF" />
+  - ComposerPrimaryCommandForegroundPressed:=<SolidColorBrush Color="#D0FFFFFF" />
+  - ComposerCardSurfaceBrush:=<SolidColorBrush Color="#39151515" />
+  - ComposerFlatCardSurfaceBrush:=<SolidColorBrush Color="#2D151515" />
+  - ComposerFlatCardSurfaceBrushPointerOver:=<SolidColorBrush Color="#40202020" />
+  - ComposerCardSurfaceBorderBrush:=<SolidColorBrush Color="#35B5B5B5" />
 webContentStyles:
   - target: '*'
     styles:
@@ -722,22 +859,43 @@ webContentStyles:
       - 'border: 1px solid rgba(220, 220, 220, 0.30) !important'
       - 'border-radius: 18px !important'
       - // Frosted whitish Liquid Glass hover & active highlight on apps/recent searches
-  - target: .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)), .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))
+  - target: '.suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)))'
     styles:
       - 'border-radius: 999px !important'
       - 'border: 1px solid transparent !important'
       - 'background-color: transparent !important'
       - 'overflow: hidden !important'
       - 'transition: background-color 0.083s ease-in-out, border-color 0.083s ease-in-out !important'
-      - // Circular shape strictly for leaf inline Open / Pin / Close (X) buttons
-  - target: .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)):hover, .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)):hover
+      - // Circular shape strictly for leaf inline Run as admin / Pin / Close (X) buttons
+  - target: '.suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))):hover'
     styles:
-      - 'background-color: rgba(255, 255, 255, 0.14) !important'
+      - 'background-color: color-mix(in srgb, AccentColor 32%, transparent) !important'
       - 'border-radius: 999px !important'
-      - 'border: 1px solid rgba(210, 210, 210, 0.35) !important'
+      - 'border: 1px solid color-mix(in srgb, AccentColor 60%, rgba(210, 210, 210, 0.35)) !important'
       - 'margin-right: 1px !important'
-      - // Hover pill strictly for leaf inline Open / Pin / Close (X) buttons
-  - target: html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))::before, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))::after, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))::before, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))::after, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *:hover, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *:focus, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *::before, html body .suggestion button:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *::after, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *:hover, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *:focus, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *::before, html body .suggestion [role="button"]:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)) *::after
+      - // Low-opacity accent circular hover pill for inline Run as admin / Pin buttons
+  - target: '.suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))):active'
+    styles:
+      - 'background-color: color-mix(in srgb, AccentColor 52%, transparent) !important'
+      - 'border-radius: 999px !important'
+      - 'border: 1px solid color-mix(in srgb, AccentColor 75%, rgba(255, 255, 255, 0.4)) !important'
+      - 'margin-right: 1px !important'
+      - // Deeper accent circular click state for inline Run as admin / Pin buttons
+  - target: 'html body .suggestion .removeIcon:hover, html body .suggestion .removeIcon button:hover, html body .suggestion button:has(.removeIcon):hover, html body .suggestion button[aria-label*="Remove" i]:hover, html body .suggestion button[aria-label*="Delete" i]:hover, html body .suggestion button[title*="Remove" i]:hover, html body .suggestion button[title*="Delete" i]:hover, html body .suggestion [role="button"][aria-label*="Remove" i]:hover, html body .suggestion [role="button"][aria-label*="Delete" i]:hover'
+    styles:
+      - 'background-color: rgba(196, 43, 28, 0.45) !important'
+      - 'border-radius: 999px !important'
+      - 'border: 1px solid rgba(255, 110, 95, 0.60) !important'
+      - 'margin-right: 1px !important'
+      - // Low-opacity reddish circular hover pill strictly for the Close/Remove (X) button
+  - target: 'html body .suggestion .removeIcon:active, html body .suggestion .removeIcon button:active, html body .suggestion button:has(.removeIcon):active, html body .suggestion button[aria-label*="Remove" i]:active, html body .suggestion button[aria-label*="Delete" i]:active, html body .suggestion button[title*="Remove" i]:active, html body .suggestion button[title*="Delete" i]:active, html body .suggestion [role="button"][aria-label*="Remove" i]:active, html body .suggestion [role="button"][aria-label*="Delete" i]:active'
+    styles:
+      - 'background-color: rgba(154, 27, 18, 0.68) !important'
+      - 'border-radius: 999px !important'
+      - 'border: 1px solid rgba(255, 130, 115, 0.78) !important'
+      - 'margin-right: 1px !important'
+      - // Deeper crimson click state strictly for the Close/Remove (X) button
+  - target: 'html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)))::before, html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)))::after, html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))) *, html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))) *:hover, html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))) *:focus, html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))) *::before, html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))) *::after'
     styles:
       - 'background-color: transparent !important'
       - 'background: transparent !important'
@@ -779,31 +937,36 @@ webContentStyles:
       - 'border: none !important'
       - 'padding: 0 !important'
       - 'box-shadow: none !important'
-      - // Clears outer menuContainer wrapper so it doesn't double-layer behind ul.contextMenu
-  - target: .darkTheme ul.contextMenu, ul.contextMenu
+      - // Clears outer menuContainer wrapper so it doesn't double-layer behind context menus
+  - target: '.darkTheme .contextMenu, .contextMenu, .darkTheme ul.contextMenu, ul.contextMenu, .darkTheme [role="menu"], [role="menu"], #qfPreviewPane [role="menu"], #localPane [role="menu"]'
     styles:
-      - 'background-color: rgba(20, 20, 20, 0.6) !important'
+      - 'background: rgba(20, 20, 20, 0.55) !important'
+      - 'background-color: rgba(40, 40, 40, 0.85) !important'
       - 'backdrop-filter: blur(18px) saturate(150%) !important'
       - 'border: 1px solid rgba(190, 190, 190, 0.38) !important'
       - 'border-radius: 22px !important'
       - 'padding: 6px !important'
       - 'box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important'
-      - // Single translucent Liquid Glass layer for Search right-click context menu
-  - target: ul.contextMenu::before, ul.contextMenu::after
+      - // Translucent neutral Liquid Glass for right-click menus and the Options dropdown (zero accent)
+  - target: '.contextMenu::before, .contextMenu::after, ul.contextMenu::before, ul.contextMenu::after, [role="menu"]::before, [role="menu"]::after'
     styles:
       - 'display: none !important'
-      - // Removes default square backdrop pseudo-elements behind rounded context menus
-  - target: ul.contextMenu li
+      - // Removes default square backdrop pseudo-elements behind rounded menus
+  - target: '.contextMenu li, ul.contextMenu li, .contextMenu [role="menuitem"], .contextMenu button, [role="menu"] li, [role="menu"] [role="menuitem"], [role="menu"] button'
     styles:
+      - 'background: transparent !important'
+      - 'background-color: transparent !important'
       - 'border-radius: 13px !important'
       - 'margin: 2px 0 !important'
       - 'border: 1px solid transparent !important'
-      - // Individual right-click menu items in Search
-  - target: ul.contextMenu li:hover, ul.contextMenu li.selected
+      - 'color: white !important'
+      - // Neutral transparent items inside right-click and Options menus (zero accent)
+  - target: '.contextMenu li:hover, .contextMenu li.selected, ul.contextMenu li:hover, ul.contextMenu li.selected, .contextMenu [role="menuitem"]:hover, .contextMenu button:hover, [role="menu"] li:hover, [role="menu"] [role="menuitem"]:hover, [role="menu"] button:hover'
     styles:
+      - 'background: rgba(255, 255, 255, 0.14) !important'
       - 'background-color: rgba(255, 255, 255, 0.14) !important'
       - 'border: 1px solid rgba(210, 210, 210, 0.28) !important'
-      - // Hover highlight pill inside Search right-click menu
+      - // Neutral whitish hover pill inside right-click and Options menus
   - target: .groupContainer:first-of-type .groupTitle
     styles:
       - 'background-color: rgba(20, 20, 20, 0.4) !important'
@@ -815,6 +978,7 @@ webContentStyles:
       - 'padding: 7px 15px 8px 15px !important'
       - 'color: white !important'
       - 'text-transform: none !important'
+      - // Controls bg, border, etc of first group header
   - target: .groupContainer:nth-of-type(2) .groupTitle
     styles:
       - 'background-color: rgba(20, 20, 20, 0.4) !important'
@@ -861,5 +1025,40 @@ webContentStyles:
       - 'padding: 16px 15px 5px 20px !important'
       - 'margin: 0px 10px 15px 5px !important'
       - // Controls bg, border, etc of container holding search results beneath "Settings" section
+  - target: '#qfPreviewPane .actionItem__container, #localPane .actionItem__container, #qfPreviewPane .sectionItem, #localPane .sectionItem, #qfPreviewPane li button, #localPane li button, #qfPreviewPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]), #localPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]), #qfPreviewPane button:has(.iconContainer):not(.appButton):not([aria-haspopup]):not([aria-expanded]), #localPane button:has(.iconContainer):not(.appButton):not([aria-haspopup]):not([aria-expanded]), #localPane.previewContainer .expanderContainer button'
+    styles:
+      - 'background-color: rgba(255, 255, 255, 0.08) !important'
+      - 'border: 1px solid rgba(220, 220, 220, 0.22) !important'
+      - 'border-radius: 14px !important'
+      - 'color: white !important'
+      - 'transition: background-color 0.083s ease-in-out, border-color 0.083s ease-in-out !important'
+      - // Neutral whitish frosted glass for "Actions" / "Pinned" rows and the bottom expander circle (zero accent)
+  - target: '#qfPreviewPane .actionItem__container:hover, #localPane .actionItem__container:hover, #qfPreviewPane .sectionItem:hover, #localPane .sectionItem:hover, #qfPreviewPane li button:hover, #localPane li button:hover, #qfPreviewPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, #localPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, #qfPreviewPane button:has(.iconContainer):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, #localPane button:has(.iconContainer):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, #localPane.previewContainer .expanderContainer button:hover'
+    styles:
+      - 'background-color: rgba(255, 255, 255, 0.16) !important'
+      - 'border: 1px solid rgba(230, 230, 230, 0.35) !important'
+      - // Neutral whitish frosted hover for "Actions" / "Pinned" rows and expander circle
+  - target: '#localPane.previewContainer .expanderContainer button, #qfPreviewPane .expanderContainer button'
+    styles:
+      - 'border-radius: 999px !important'
+      - // Keeps the bottom preview expander button fully circular
+  - target: 'html body #qfPreviewPane .appButton, html body #localPane .appButton, html body #qfPreviewPane button[aria-haspopup], html body #localPane button[aria-haspopup], html body #qfPreviewPane button[aria-expanded], html body #localPane button[aria-expanded], #qfPreviewPane button:not(.expanderButton):not([role="menuitem"]):not(.menuItem):not(:has(img)):not(:has(.iconContainer)), #localPane button:not(.expanderButton):not([role="menuitem"]):not(.menuItem):not(:has(img)):not(:has(.iconContainer))'
+    styles:
+      - 'background-color: color-mix(in srgb, AccentColor 28%, transparent) !important'
+      - 'border: 1px solid color-mix(in srgb, AccentColor 55%, rgba(220, 220, 220, 0.35)) !important'
+      - 'border-radius: 999px !important'
+      - 'color: white !important'
+      - 'transition: background-color 0.083s ease-in-out, border-color 0.083s ease-in-out !important'
+      - // Low-opacity accent glass strictly for "Open" and "Options v" buttons
+  - target: 'html body #qfPreviewPane .appButton:hover, html body #localPane .appButton:hover, html body #qfPreviewPane button[aria-haspopup]:hover, html body #localPane button[aria-haspopup]:hover, html body #qfPreviewPane button[aria-expanded]:hover, html body #localPane button[aria-expanded]:hover, #qfPreviewPane button:not(.expanderButton):not([role="menuitem"]):not(.menuItem):not(:has(img)):not(:has(.iconContainer)):hover, #localPane button:not(.expanderButton):not([role="menuitem"]):not(.menuItem):not(:has(img)):not(:has(.iconContainer)):hover'
+    styles:
+      - 'background-color: color-mix(in srgb, AccentColor 42%, transparent) !important'
+      - 'border: 1px solid color-mix(in srgb, AccentColor 70%, rgba(255, 255, 255, 0.45)) !important'
+      - // Brighter accent hover state for "Open" and "Options v" buttons
+  - target: 'html body #qfPreviewPane .appButton:active, html body #localPane .appButton:active, html body #qfPreviewPane button[aria-haspopup]:active, html body #localPane button[aria-haspopup]:active, html body #qfPreviewPane button[aria-expanded]:active, html body #localPane button[aria-expanded]:active, #qfPreviewPane button:not(.expanderButton):not([role="menuitem"]):not(.menuItem):not(:has(img)):not(:has(.iconContainer)):active, #localPane button:not(.expanderButton):not([role="menuitem"]):not(.menuItem):not(:has(img)):not(:has(.iconContainer)):active'
+    styles:
+      - 'background-color: color-mix(in srgb, AccentColor 58%, transparent) !important'
+      - 'border: 1px solid color-mix(in srgb, AccentColor 85%, rgba(255, 255, 255, 0.55)) !important'
+      - // Deeper accent click state for "Open" and "Options v" buttons
 ```
 </details>
