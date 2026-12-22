@@ -681,73 +681,153 @@ controlStyles:
       - Margin=0
       - Background:=Transparent
       - CornerRadius=20
+  # === New Win+S Search Panel (ShellHost.exe / WinUI 3 / RunUX ONLY) ===
+  - target: RunUX.ResultsListView#ResultsList > * > Grid#SliderContainer
+    styles:
+      - MinHeight=25
+      - Margin=0
+      - // Keeps the taller 26px LiquidGlass2 slider thumb and 20px track from clipping
+  - target: RunUX.ResultsListView#ResultsList > * > Grid#HorizontalTemplate > Microsoft.UI.Xaml.Shapes.Rectangle#HorizontalTrackRect
+    styles:
+      - Height=20
+      - RadiusX=10
+      - RadiusY=10
+      - Fill:=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.2" />
+      - Stroke:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#49D3D3D3" Offset="0.0" /><GradientStop Color="#50404040" Offset="0.2" /><GradientStop Color="#60191919" Offset="0.5" /><GradientStop Color="#50404040" Offset="0.8" /><GradientStop Color="#49D3D3D3" Offset="1" /></LinearGradientBrush>
+      - StrokeThickness=1
+      - Margin:=20,0,20,0
+      - // Thick frosted glass track matching Control Center slider
+  - target: RunUX.ResultsListView#ResultsList > * > Grid#HorizontalTemplate > Microsoft.UI.Xaml.Shapes.Rectangle#HorizontalDecreaseRect
+    styles:
+      - Height=18
+      - RadiusX=10
+      - RadiusY=10
+      - Margin=20,0,0,0
+      - Fill:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="1" />
+      - // Accent progress fill flowing slightly under the translucent pill thumb
+  - target: RunUX.ResultsListView#ResultsList > * > Grid#HorizontalTemplate > Microsoft.UI.Xaml.Controls.Primitives.Thumb#HorizontalThumb
+    styles:
+      - Visibility=Visible
+      - Height=26
+      - Width=45
+      - CornerRadius=12
+      - Background:=Transparent
+      - // Hides the default inner blue dot and sets the LiquidGlass2 pill size
+  - target: RunUX.ResultsListView#ResultsList > * > Grid#HorizontalTemplate > Microsoft.UI.Xaml.Controls.Primitives.Thumb#HorizontalThumb > Border
+    styles:
+      - CornerRadius=12
+      - Background:=<WindhawkBlur BlurAmount="3" TintColor="#30CCCCCC" TintSaturation="1.5" />
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#90FFFFFF" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#60191919" Offset="0.4" /><GradientStop Color="#60191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#90FFFFFF" Offset="1" /></LinearGradientBrush>
+      - BorderThickness=1
+      - Margin:=-20,0,20,0
+      - // LiquidGlass2 pill thumb shell matching Control Center (ScreenBackdrop blur + bright-edge border)
+  - target: RunUX.ResultsListView#ResultsList > * > Microsoft.UI.Xaml.IUIElementOverrides#PreviewButton
+    styles:
+      - CornerRadius=25
+      - // Show/Hide preview button (PalettePreviewButton) - full circle radius
+  - target: RunUX.ResultsListView#ResultsList > * > Microsoft.UI.Xaml.IUIElementOverrides#PreviewButton > ContentPresenter#ContentPresenter@CommonStates, RunUX.ResultsListView#ResultsList > * > Microsoft.UI.Xaml.IUIElementOverrides#PreviewButton > * > ContentPresenter#ContentPresenter@CommonStates
+    styles:
+      - CornerRadius=25
+      - BorderThickness=1
+      - Background:=<SolidColorBrush Color="#28FFFFFF" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.5" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.7" />
+      - Background@Checked:=<SolidColorBrush Color="#33FFFFFF" />
+      - Background@CheckedPointerOver:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.55" />
+      - Background@CheckedPressed:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.7" />
+      - BorderBrush@PointerOver:=$fluidBorder
+      - BorderBrush@Pressed:=$fluidBorder
+      - BorderBrush@Checked:=$fluidBorder
+      - BorderBrush@CheckedPointerOver:=$fluidBorder
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.9" ScaleY="0.9" />
+      - RenderTransform@CheckedPointerOver:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
+      - RenderTransform@CheckedPressed:=<ScaleTransform ScaleX="0.9" ScaleY="0.9" />
+      - // Circular glass highlight + accent hover + bounce for Show/Hide preview button
   - target: Microsoft.UI.Xaml.Controls.MenuFlyoutPresenter
     styles:
       - Background:=Transparent
-      - SystemBackdrop:=<WindhawkBlur BlurAmount="0" TintColor="#30202020" TintSaturation="1.8" />
-      - // WinUI 3 right-click menu popup - live neutral WindhawkBlur backdrop matching the main panel
+      - SystemBackdrop:=<WindhawkBlur BackgroundSource="ScreenBackdrop" BlurAmount="5" TintColor="#1A000000" TintSaturation="1.5" FallbackColor="#E6181818" />
+      - CornerRadius={{WinSFlyoutHeight==``?33:WinSFlyoutHeight>200?max(45,min(55,WinSFlyoutHeight*0.13)):WinSFlyoutHeight>=80?max(42.5,min(52.5,WinSFlyoutHeight*0.2625)):max(33,min(36,WinSFlyoutHeight*0.45))}}
+      - // WinUI 3 right-click menu popup - true 5px ScreenBackdrop blur matching Start Menu
   - target: Microsoft.UI.Xaml.Controls.MenuFlyoutPresenter > Microsoft.UI.Xaml.Controls.Border
     styles:
       - Background:=Transparent
+      - CornerRadius={{WinSFlyoutHeight==``?33:WinSFlyoutHeight>200?max(45,min(55,WinSFlyoutHeight*0.13)):WinSFlyoutHeight>=80?max(42.5,min(52.5,WinSFlyoutHeight*0.2625)):max(33,min(36,WinSFlyoutHeight*0.45))}}
       - // WinUI 3 right-click menu inner border - cleared so the old tint does not stack over WindhawkBlur
+  - target: Microsoft.UI.Xaml.Controls.MenuFlyoutPresenter > Microsoft.UI.Xaml.Controls.Border > Microsoft.UI.Xaml.Controls.ScrollViewer#MenuFlyoutPresenterScrollViewer
+    styles:
+      - CornerRadius={{WinSFlyoutHeight==``?33:WinSFlyoutHeight>200?max(45,min(55,WinSFlyoutHeight*0.13)):WinSFlyoutHeight>=80?max(42.5,min(52.5,WinSFlyoutHeight*0.2625)):max(33,min(36,WinSFlyoutHeight*0.45))}}
+      - // WinUI 3 right-click menu scrollviewer - matches clamped outer CornerRadius
   - target: Microsoft.UI.Xaml.Controls.ToolTip
     styles:
       - Background:=Transparent
-      - SystemBackdrop:=<WindhawkBlur BlurAmount="0" TintColor="#30202020" TintSaturation="1.5" />
-      - // WinUI 3 tooltip popup - live neutral WindhawkBlur backdrop (requires commit ce97131)
+      - SystemBackdrop:=<WindhawkBlur BackgroundSource="ScreenBackdrop" BlurAmount="5" TintColor="#1A000000" TintSaturation="1.5" FallbackColor="#E6181818" />
+      - // WinUI 3 tooltip popup - true 5px ScreenBackdrop blur matching Start Menu
   - target: Microsoft.UI.Xaml.Controls.ToolTip > Microsoft.UI.Xaml.Controls.ContentPresenter#LayoutRoot
     styles:
       - Background:=Transparent
       - // WinUI 3 tooltip inner root - clears the old solid fallback so WindhawkBlur shows cleanly
   - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Grid#AcrylicAnchor
     styles:
-      - Visibility=Visible
-      - Opacity=1
-      - Background:=<WindhawkBlur BackgroundSource="HostBackdrop" BlurAmount="0" TintColor="#20202020" TintSaturation="1.5" />
-      - // Main Win+S panel backdrop layer - empty sibling behind BackPlate that draws live HostBackdrop blur + tint
+      - Opacity=0
+      - Margin:=-40
+      - CornerRadius:=0
+      - ActualHeight=>WinSHeight
+      - ActualWidth=>WinSWidth
+      - // Main Win+S panel backdrop layer
   - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Grid#BackPlate
     styles:
       - Background:=Transparent
-      - BorderBrush:=$BorderBrush
-      - BorderThickness=0.5,1,0.5,1
-      - // Outer main panel frame - holds the specular outer glass border around the whole search panel
+      - BorderThickness=0
+      - CornerRadius:=0
+      - Margin:=-40,0,-40,0
+      - // Outer main panel frame
   - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Grid#BackPlate > Border#HighContrastBackgroundFix
     styles:
+      - CornerRadius:=40
       - Visibility=Visible
       - IsHitTestVisible=False
-      - Background:=Transparent
-      - Margin=-7
-      - BorderThickness=1,0.5,1,0.5
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#10101010" Offset="0" /><GradientStop Color="#30101010" Offset="0.2" /><GradientStop Color="#30101010" Offset="0.8" /><GradientStop Color="#10101010" Offset="1" /></LinearGradientBrush>
+      - Background:=<WindhawkBlur BackgroundSource="ScreenBackdrop" BlurAmount="7" TintColor="#20202020" TintSaturation="1.5" />
+      - Margin=-6,-4,-6,-6
+      - BorderThickness:=0.5
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70C1C1C1" Offset="0" /><GradientStop Color="#60303030" Offset="0.1" /><GradientStop Color="#70101010" Offset="0.3" /><GradientStop Color="#70101010" Offset="0.7" /><GradientStop Color="#60303030" Offset="0.9" /><GradientStop Color="#70C3C3C3" Offset="1" /></LinearGradientBrush>
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,48
       - // Inner dark bevel layer - Margin=-7 matches BackPlate Padding=7 so the dual-border bevel sits flush on all 4 sides
   - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Grid#BackPlate > Microsoft.UI.Xaml.IUIElementOverrides#ComposerStatusControl > Grid > Border
     styles:
-      - Background:=Transparent
-      - BorderThickness=0
+      - Background:=<WindhawkBlur BackgroundSource="ScreenBackdrop" BlurAmount="7" TintColor="#20202020" TintSaturation="1.5" />
+      - BorderThickness=1
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70C1C1C1" Offset="0" /><GradientStop Color="#60303030" Offset="0.1" /><GradientStop Color="#70101010" Offset="0.3" /><GradientStop Color="#70101010" Offset="0.7" /><GradientStop Color="#60303030" Offset="0.9" /><GradientStop Color="#70C3C3C3" Offset="1" /></LinearGradientBrush>
       - // "Tip" / status banner wrapper - strips the extra dark box behind the tip text above the search bar
   - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Grid#BackPlate > Grid#Composer
     styles:
-      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#80000000" Offset="0.0" /><GradientStop Color="#50000000" Offset="0.27" /><GradientStop Color="#30000000" Offset="0.45" /><GradientStop Color="#19000000" Offset="0.62" /><GradientStop Color="#00000000" Offset="0.85" /><GradientStop Color="#00000000" Offset="1" /></LinearGradientBrush>
+      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#A0000000" Offset="0.0" /><GradientStop Color="#60000000" Offset="0.27" /><GradientStop Color="#40000000" Offset="0.45" /><GradientStop Color="#29000000" Offset="0.62" /><GradientStop Color="#00000000" Offset="0.88" /><GradientStop Color="#00000000" Offset="1" /></LinearGradientBrush>
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50696969" Offset="0.5" /><GradientStop Color="#653C3C3C" Offset="1" /></LinearGradientBrush>
-      - BorderThickness=1,1,1,1
+      - BorderThickness=1
       - CornerRadius=28
       - // Bottom search input container - rounder outer frosted dark pill and gradient rim around the search box
   - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Grid#BackPlate > Grid#Composer > Microsoft.UI.Xaml.IUIElementOverrides#Entry > Grid@CommonStates > Border#BorderElement
     styles:
       - Background:=Transparent
-      - // Inner search TextBox recessed cavity - top-down shadow gradient + inner dark rim inside Grid#Composer
+      - // Inner search TextBox recessed cavity
   - target: RunUX.SystemComposerControl > Microsoft.UI.Xaml.Controls.Grid#RootGrid > Microsoft.UI.Xaml.Controls.Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Microsoft.UI.Xaml.Controls.Grid#BackPlate > Microsoft.UI.Xaml.Controls.Grid#ComposerCommandBar > Microsoft.UI.Xaml.Controls.StackPanel > Microsoft.UI.Xaml.Controls.Button#PrimaryCommandButton > Microsoft.UI.Xaml.Controls.ContentPresenter#ContentPresenter@CommonStates
     styles:
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource SystemAccentColorLight1}" TintOpacity="0.7" />
-      - Background@PointerOver:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource SystemAccentColorLight1}" TintOpacity="0.5" />
-      - Background@Pressed:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource SystemAccentColorLight1}" TintOpacity="0.7" />
+      - Background:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.65" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.5" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.8" />
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#59606060" Offset="0.17" /><GradientStop Color="#50393939" Offset="0.27" /><GradientStop Color="#60202020" Offset="0.5" /><GradientStop Color="#50393939" Offset="0.71" /><GradientStop Color="#50606060" Offset="0.83" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=16
       - FontWeight=Medium
       - RenderTransformOrigin=0.5,0.5
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
-      - // Bottom-right primary action button ("Open" / "Apply") - pill shape and transform origin for hover/press scaling
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.9" ScaleY="0.9" />
+      - // Bottom-right primary action button ("Open" / "Apply") - accent glass pill with hover/press scale
   - target: RunUX.ResultsListView#ResultsList > * > ListViewItem > Grid@CommonStates > ContentPresenter
     styles:
       - CornerRadius=20
@@ -777,10 +857,9 @@ controlStyles:
       - CornerRadius=25
       - BorderThickness=1
       - Background:=<SolidColorBrush Color="#28FFFFFF"/>
-      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.5"/>
-      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.7"/>
-      - BorderBrush@PointerOver:=$fluidBorder
-      - BorderBrush@Pressed:=$fluidBorder
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.6"/>
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.75"/>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#60C1C1C1" /><GradientStop Offset="0.25" Color="#60393939" /><GradientStop Offset="0.75" Color="#60393939" /><GradientStop Offset="1" Color="#60C1C1C1" /></LinearGradientBrush>
       - RenderTransformOrigin=0.5,0.5
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
@@ -793,6 +872,94 @@ controlStyles:
       - BorderThickness=1
       - CornerRadius=25
       - // Rich preview / expanded answer card surface inside result items - frosted glass fill with LiquidGlass2 fluid border
+  - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Grid#BackPlate > Border#NavigationBar > Grid > Button#NavigationBackButton
+    styles:
+      - CornerRadius=16
+      - // Win+S top-left navigation back button - full circular radius
+  - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Grid#BackPlate > Border#NavigationBar > Grid > Button#NavigationBackButton > ContentPresenter#ContentPresenter@CommonStates
+    styles:
+      - CornerRadius=16
+      - BorderThickness=1
+      - Background:=<SolidColorBrush Color="#24FFFFFF" />
+      - Background@PointerOver:=<SolidColorBrush Color="#38FFFFFF" />
+      - Background@Pressed:=<SolidColorBrush Color="#1AFFFFFF" />
+      - BorderBrush:=$fluidBorder
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.06" ScaleY="1.06" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.94" ScaleY="0.94" />
+      - // Frosted circular glass + hover/press bounce for Win+S back button
+  - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Grid#BackPlate > Border#NavigationBar > Grid > Microsoft.UI.Xaml.IUIElementOverrides#CategoryFilterButton
+    styles:
+      - CornerRadius=16
+      - // Win+S top-right category filter dropdown button - pill radius
+  - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Grid#BackPlate > Border#NavigationBar > Grid > Microsoft.UI.Xaml.IUIElementOverrides#CategoryFilterButton > Grid@CommonStates
+    styles:
+      - CornerRadius=16
+      - BorderThickness=1
+      - Background:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.32" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.48" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.62" />
+      - BorderBrush:=$fluidBorder
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.04" ScaleY="1.04" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
+      - // Low-opacity accent glass pill + hover/press bounce for Win+S category filter button
+  - target: RunUX.ResultsListView#ResultsList > * > Grid#CardFrame > Canvas > Microsoft.UI.Xaml.Shapes.Path#CardFrameFill
+    styles:
+      - Visibility=Collapsed
+      - // Hides the hardcoded small-radius Path shape behind expanded cards
+  - target: RunUX.ResultsListView#ResultsList > * > Grid#CardFrame
+    styles:
+      - CornerRadius=25
+      - Background:=<SolidColorBrush Color="#16B0B0B0" />
+      - // Replaces CardFrameFill with a properly rounded frosted container around expanded cards
+  - target: RunUX.ResultsListView#ResultsList > * > Border#FlatCardSurfaceFill
+    styles:
+      - CornerRadius=25
+      - // Ensures the inner flat card fill matches CardSurface corner radius
+  - target: Microsoft.UI.Xaml.Controls.MenuFlyoutPresenter > * > Microsoft.UI.Xaml.Controls.StackPanel#ButtonPanel > Microsoft.UI.Xaml.IUIElementOverrides#PositiveFeedbackButton, Microsoft.UI.Xaml.Controls.MenuFlyoutPresenter > * > Microsoft.UI.Xaml.Controls.StackPanel#ButtonPanel > Microsoft.UI.Xaml.IUIElementOverrides#NegativeFeedbackButton, Microsoft.UI.Xaml.Controls.MenuFlyoutPresenter > * > Microsoft.UI.Xaml.Controls.StackPanel#ButtonPanel > Feedback.ThumbToggleButton#PositiveFeedbackButton, Microsoft.UI.Xaml.Controls.MenuFlyoutPresenter > * > Microsoft.UI.Xaml.Controls.StackPanel#ButtonPanel > Feedback.ThumbToggleButton#NegativeFeedbackButton
+    styles:
+      - CornerRadius=25
+      - // Circular radius for Like / Dislike feedback buttons in Win+S menu flyouts
+  - target: Microsoft.UI.Xaml.Controls.MenuFlyoutPresenter > * > Microsoft.UI.Xaml.Controls.StackPanel#ButtonPanel > * > Microsoft.UI.Xaml.Controls.ContentPresenter#ContentPresenter@CommonStates
+    styles:
+      - CornerRadius=25
+      - BorderThickness=1
+      - Background:=<SolidColorBrush Color="#24FFFFFF" />
+      - Background@PointerOver:=<SolidColorBrush Color="#38FFFFFF" />
+      - Background@Pressed:=<SolidColorBrush Color="#1AFFFFFF" />
+      - Background@Checked:=<SolidColorBrush Color="#38FFFFFF" />
+      - Background@CheckedPointerOver:=<SolidColorBrush Color="#48FFFFFF" />
+      - Background@CheckedPressed:=<SolidColorBrush Color="#24FFFFFF" />
+      - BorderBrush:=$fluidBorder
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.9" ScaleY="0.9" />
+      - RenderTransform@CheckedPointerOver:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
+      - RenderTransform@CheckedPressed:=<ScaleTransform ScaleX="0.9" ScaleY="0.9" />
+      - // Circular neutral glass highlight and hover/press bounce for Like / Dislike feedback buttons
+  - target: RunUX.ResultsListView#ResultsList > * > ContentPresenter#RenderedCard > * > Button
+    styles:
+      - CornerRadius=14
+      - // Clickable path / action button inside expanded Adaptive Cards - pill radius
+  - target: RunUX.ResultsListView#ResultsList > * > ContentPresenter#RenderedCard > * > Button > ContentPresenter#ContentPresenter@CommonStates
+    styles:
+      - CornerRadius=14
+      - BorderThickness=1
+      - Padding=10,2,10,3.5
+      - Background:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.45" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.6" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.75" />
+      - BorderBrush:=$fluidBorder
+      - Margin:=0,0,4,0
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.05" ScaleY="1.05" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
+      - // Accent glass pill fill and hover/press bounce for clickable file paths inside expanded cards
   
 themeResourceVariables:
   - ComposerListViewItemBackground:=<SolidColorBrush Color="Transparent" />
@@ -803,7 +970,7 @@ themeResourceVariables:
   - ComposerListViewItemBorderBrush:=<SolidColorBrush Color="Transparent" />
   - ComposerListViewItemBorderBrushPointerOver:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#2FFFFFFF" /><GradientStop Offset="0.2" Color="#1AFFFFFF" /><GradientStop Offset="0.65" Color="#1AF0F0F0" /><GradientStop Offset="1" Color="#2F707070" /></LinearGradientBrush>
   - ComposerListViewItemBorderBrushSelected:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#3FFFFFFF" /><GradientStop Offset="0.2" Color="#1AFFFFFF" /><GradientStop Offset="0.65" Color="#1AF0F0F0" /><GradientStop Offset="1" Color="#3F707070" /></LinearGradientBrush>
-  - ComposerListViewItemSelectionPillBrush:=<SolidColorBrush Color="#B0FFFFFF" />
+  - ComposerListViewItemSelectionPillBrush:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" />
   - ComposerPrimaryCommandBackground:=<SolidColorBrush Color="#26FFFFFF" />
   - ComposerPrimaryCommandBackgroundPointerOver:=<SolidColorBrush Color="#38FFFFFF" />
   - ComposerPrimaryCommandBackgroundPressed:=<SolidColorBrush Color="#18FFFFFF" />
