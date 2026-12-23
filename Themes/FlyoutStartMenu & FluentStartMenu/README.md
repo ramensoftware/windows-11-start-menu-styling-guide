@@ -16,15 +16,19 @@ This theme includes some UI tweaks, and they are:
 ## Previews
 
 Windows 11 Start Menu With SideBySide Layout:
+
 ![WithSideBySideDark](Dark-mode1.png) ![WithSideBySideLight](Light-mode1.png)
 
 Windows 11 Start Menu Without SideBySide Layout (Native):
+
 ![WithoutSideBySideDark](Dark-mode2.png) ![WithoutSideBySideLight](Light-mode2.png)
 
 Windows 11 New Search Native-fied:
+
 ![NewSearchDark](NewSearch-dark.png) ![NewSearchLight](NewSearch-light.png)
 
 Windows 10 Start Menu Win11-fied (inspired by [ModernStartMenu](https://github.com/ramensoftware/windows-11-start-menu-styling-guide/blob/main/Themes/ModernStartMenu/README.md)):
+
 ![FluentStartMenuDark](FluentStartMenu-dark.png) ![FluentStartMenuLight](FluentStartMenu-light.png)
 
 > [!IMPORTANT]
