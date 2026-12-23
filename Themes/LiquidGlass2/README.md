@@ -35,27 +35,28 @@ The theme styles can also be imported manually. To do that, follow these steps:
 
 ```yaml
 styleConstants:
-  - Glass=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.1" />
-  - BorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70909090" Offset="0.0" /><GradientStop Color="#10404040" Offset="0.25" /><GradientStop Color="#10404040" Offset="0.75" /><GradientStop Color="#70909090" Offset="1" /></LinearGradientBrush>
-  - BorderBrush2=<WindhawkBlur BlurAmount="10" TintColor="#909090" TintOpacity="0.3"/>
+  - Glass=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource HoverGlassTint}" TintOpacity="0.1" />
+  - BorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource MainBorderEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource MainBorderCore}" Offset="0.25" /><GradientStop Color="{ThemeResource MainBorderCore}" Offset="0.75" /><GradientStop Color="{ThemeResource MainBorderEdge}" Offset="1" /></LinearGradientBrush>
+  - BorderBrush2=<WindhawkBlur BlurAmount="10" TintColor="{ThemeResource BorderBrush2Tint}" TintOpacity="0.3"/>
   - BorderThickness=0.3,1,0.3,1
   - CornerRadius=25
-  - GlassDark=<WindhawkBlur BlurAmount="5" TintColor="#1A000000" TintSaturation="1.3" />
-  - GlassDark2=<WindhawkBlur BlurAmount="5" TintColor="#0D000000" TintSaturation="1.3" />
-  - GlassDarkTitles=<WindhawkBlur BlurAmount="7" TintColor="#10151515"/>
-  - GlassDarkBottomTray=<WindhawkBlur BlurAmount="14" TintColor="#3E4A4A4A"/>
-  - fluidBorder=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#2FFFFFFF" /><GradientStop Offset="0.2" Color="#1AFFFFFF" /><GradientStop Offset="0.65" Color="#1AF0F0F0" /><GradientStop Offset="1" Color="#2F707070" /></LinearGradientBrush>
+  - GlassDark=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource MainGlassBg}" TintSaturation="1.3" />
+  - GlassDark2=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource FolderFlyoutGlassBg}" TintSaturation="1.3" />
+  - GlassDarkTitles=<WindhawkBlur BlurAmount="7" TintColor="{ThemeResource TitlePillGlassBg}"/>
+  - GlassDarkBottomTray=<WindhawkBlur BlurAmount="14" TintColor="{ThemeResource BottomTrayGlassBg}"/>
+  - fluidBorder=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="{ThemeResource FluidBorderTop}" /><GradientStop Offset="0.2" Color="{ThemeResource FluidBorderMid1}" /><GradientStop Offset="0.65" Color="{ThemeResource FluidBorderMid2}" /><GradientStop Offset="1" Color="{ThemeResource FluidBorderBottom}" /></LinearGradientBrush>
+  - startItemFluidBorder=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="{ThemeResource StartItemBorderTop}" /><GradientStop Offset="0.2" Color="{ThemeResource StartItemBorderMid1}" /><GradientStop Offset="0.65" Color="{ThemeResource StartItemBorderMid2}" /><GradientStop Offset="1" Color="{ThemeResource StartItemBorderBottom}" /></LinearGradientBrush>
   - fluidNormal=<SolidColorBrush Color="{ThemeResource ControlFillColorDefault}" />
   - fluidHover=<SolidColorBrush Color="{ThemeResource ControlFillColorSecondary}" />
   - fluidPressed=<SolidColorBrush Color="{ThemeResource ControlFillColorTertiary}" />
-  - GlassDarkSearchPage=<WindhawkBlur BlurAmount="4" TintColor="#1F000000"/>
+  - GlassDarkSearchPage=<WindhawkBlur BlurAmount="4" TintColor="{ThemeResource SearchPageGlassBg}"/>
 controlStyles:
   - target: Border#AcrylicOverlay
     styles:
       - Visibility=1
   - target: Border#AcrylicBorder
     styles:
-      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#1A000000" TintSaturation="1.5" />
+      - Background:=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource MainGlassBg}" TintSaturation="1.5" />
       - CornerRadius=62,62,58,58
       - BorderThickness=0,1,0,1
       - BorderBrush:=$BorderBrush
@@ -68,10 +69,10 @@ controlStyles:
       - Margin=0
       - CornerRadius=61,61,57,57
       - BorderThickness=1,0.5,1,0.5
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#10101010" Offset="0" /><GradientStop Color="#30101010" Offset="0.2" /><GradientStop Color="#30101010" Offset="0.8" /><GradientStop Color="#10101010" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource InnerBevelLightEdge}" Offset="0" /><GradientStop Color="{ThemeResource InnerBevelCore}" Offset="0.2" /><GradientStop Color="{ThemeResource InnerBevelCore}" Offset="0.8" /><GradientStop Color="{ThemeResource InnerBevelLightEdge}" Offset="1" /></LinearGradientBrush>
   - target: Grid#Root > Border
     styles:
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#69B5B5B5" Offset="0.0" /><GradientStop Color="#40B5B5B5" Offset="0.2" /><GradientStop Color="#50303030" Offset="0.3" /><GradientStop Color="#50101010" Offset="0.65" /><GradientStop Color="#50303030" Offset="0.75" /><GradientStop Color="#50ACACAC" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeFolderTop}" Offset="0.0" /><GradientStop Color="{ThemeResource SpecEdgeGentleTop}" Offset="0.2" /><GradientStop Color="{ThemeResource BorderMid30}" Offset="0.3" /><GradientStop Color="{ThemeResource BorderCore10}" Offset="0.65" /><GradientStop Color="{ThemeResource BorderMid30}" Offset="0.75" /><GradientStop Color="{ThemeResource SpecEdgeSubtleBot}" Offset="1" /></LinearGradientBrush>
       - Background:=$GlassDark2
       - BorderThickness=1
       - CornerRadius=62
@@ -83,15 +84,15 @@ controlStyles:
       - Background:=Transparent
   - target: Border#AppBorder, Border#AccentAppBorder
     styles:
-      - Background:=<WindhawkBlur BlurAmount="4" TintColor="#1F000000" TintSaturation="1.5"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#40B5B5B5" Offset="0.0" /><GradientStop Color="#40B5B5B5" Offset="0.1" /><GradientStop Color="#10050505" Offset="0.3" /><GradientStop Color="#10040404" Offset="0.5" /><GradientStop Color="#10050505" Offset="0.75" /><GradientStop Color="#40ACACAC" Offset="1" /></LinearGradientBrush>
+      - Background:=<WindhawkBlur BlurAmount="4" TintColor="{ThemeResource SearchPageGlassBg}" TintSaturation="1.5"/>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeGentleTop}" Offset="0.0" /><GradientStop Color="{ThemeResource SpecEdgeGentleTop}" Offset="0.1" /><GradientStop Color="{ThemeResource BorderCore05Faint}" Offset="0.3" /><GradientStop Color="{ThemeResource BorderCore04Faint}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderCore05Faint}" Offset="0.75" /><GradientStop Color="{ThemeResource SpecEdgeGentleBot}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=0.5,1,0.5,1
       - CornerRadius=58
   - target: TextBox#MutableFolderNameTextBox > Grid@CommonStates > Border#BorderElement
     styles:
-      - Background:=<WindhawkBlur BlurAmount="15" TintColor="#15151515"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50696969" Offset="0.5" /><GradientStop Color="#653C3C3C" Offset="1" /></LinearGradientBrush>
-      - BorderBrush@Focused:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50696969" Offset="0.5" /><GradientStop Color="{ThemeResource SystemAccentColorLight1}" Offset="1" /></LinearGradientBrush>
+      - Background:=<WindhawkBlur BlurAmount="15" TintColor="{ThemeResource TextBoxGlassBg}"/>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeBright}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderMid69}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderMid3C}" Offset="1" /></LinearGradientBrush>
+      - BorderBrush@Focused:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeBright}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderMid69}" Offset="0.5" /><GradientStop Color="{ThemeResource AccentColor}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=20
   - target: Border#BackgroundBorder
@@ -111,7 +112,7 @@ controlStyles:
   - target: Border#BorderUnderline
     styles:
       - Visibility=Visible
-      - Background:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.7" />
+      - Background:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.7" />
   - target: Grid#DroppedFlickerWorkaroundWrapper > Border#BackgroundBorder
     styles:
       - Background@PointerOver:=$Glass
@@ -124,7 +125,7 @@ controlStyles:
       - Visibility=Visible
       - BorderThickness=7.5,9.5,7.5,8
       - Background:=Transparent
-      - BorderBrush:=<WindhawkBlur BlurAmount="60" TintColor="#100F0F0F"/>
+      - BorderBrush:=<WindhawkBlur BlurAmount="60" TintColor="{ThemeResource DropShadowTint}"/>
   - target: Border#RootGridDropShadow
     styles:
       - CornerRadius=50
@@ -136,7 +137,7 @@ controlStyles:
   - target: Grid#NavPanePlaceholder
     styles:
       - Background:=$GlassDarkBottomTray
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50404040" Offset="0.15" /><GradientStop Color="#69404040" Offset="0.25" /><GradientStop Color="#60292929" Offset="0.5" /><GradientStop Color="#69404040" Offset="0.75" /><GradientStop Color="#50404040" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeBright}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderMid40}" Offset="0.15" /><GradientStop Color="{ThemeResource BorderMid40High}" Offset="0.25" /><GradientStop Color="{ThemeResource BorderCore29}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderMid40High}" Offset="0.75" /><GradientStop Color="{ThemeResource BorderMid40}" Offset="0.85" /><GradientStop Color="{ThemeResource SpecEdgeSilver}" Offset="1" /></LinearGradientBrush>
       - CornerRadius=26
       - BorderThickness=0.3,1,0.3,1
       - Height={{MenuHeight * 0.069}}
@@ -154,14 +155,14 @@ controlStyles:
       - Padding=5,0,5,0
       - CornerRadius=26
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#19101010" Offset="0" /><GradientStop Color="#30101010" Offset="0.2" /><GradientStop Color="#30101010" Offset="0.8" /><GradientStop Color="#19101010" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource InnerBevelEdge}" Offset="0" /><GradientStop Color="{ThemeResource InnerBevelCore}" Offset="0.2" /><GradientStop Color="{ThemeResource InnerBevelCore}" Offset="0.8" /><GradientStop Color="{ThemeResource InnerBevelEdge}" Offset="1" /></LinearGradientBrush>
       - // Inner dark bevel for bottom tray dual border
   - target: Microsoft.UI.Xaml.Controls.DropDownButton > Grid@CommonStates
     styles:
       - CornerRadius=15
       - Margin=0,0,{{ -1 * max(50, min(100, MenuHeight * 0.068)) }},0
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#20151515" />
-      - BorderBrush:=<LinearGradientBrush StartPoint="0.45,0" EndPoint="0.55,1"><GradientStop Color="#58B5B5B5" Offset="0.0" /><GradientStop Color="#1B050505" Offset="0.28" /><GradientStop Color="#40040404" Offset="0.5" /><GradientStop Color="#1B050505" Offset="0.72" /><GradientStop Color="#58B1B1B1" Offset="1" /></LinearGradientBrush>
+      - Background:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource DropDownGlassBg}" />
+      - BorderBrush:=<LinearGradientBrush StartPoint="0.45,0" EndPoint="0.55,1"><GradientStop Color="{ThemeResource SpecEdgeMidSilver}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderCore05Light}" Offset="0.28" /><GradientStop Color="{ThemeResource BorderCore04Soft}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderCore05Light}" Offset="0.72" /><GradientStop Color="{ThemeResource SpecEdgeMidSoft}" Offset="1" /></LinearGradientBrush>
       - RenderTransformOrigin=0.5,0.8
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.05" ScaleY="1.025" />
@@ -177,8 +178,8 @@ controlStyles:
     styles:
       - BorderThickness=1
       - CornerRadius=40
-      - BorderBrush:=<LinearGradientBrush StartPoint="0.01,0" EndPoint="0,1"><GradientStop Color="#58AFAFAF" Offset="0" /><GradientStop Color="#50303030" Offset="0.28" /><GradientStop Color="#90040404" Offset="0.5" /><GradientStop Color="#50303030" Offset="0.72" /><GradientStop Color="#58B1B1B1" Offset="1" /></LinearGradientBrush>
-      - Background:=<SolidColorBrush Color="#50202020"/>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0.01,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeMidAlt}" Offset="0" /><GradientStop Color="{ThemeResource BorderMid30}" Offset="0.28" /><GradientStop Color="{ThemeResource BorderCore04Max}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderMid30}" Offset="0.72" /><GradientStop Color="{ThemeResource SpecEdgeMidSoft}" Offset="1" /></LinearGradientBrush>
+      - Background:=<SolidColorBrush Color="{ThemeResource CategoryFlyoutBg}"/>
       - Margin=0
       - // View type change flyout for All Apps
   - target: Button#FolderPlate > Grid@CommonStates
@@ -189,10 +190,10 @@ controlStyles:
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
   - target: Button#FolderPlate > Grid@CommonStates > Border
     styles:
-      - Background@Normal:=<WindhawkBlur BlurAmount="15" TintColor="#10909090"/>
-      - Background@PointerOver:=<WindhawkBlur BlurAmount="15" TintColor="#19FFFFFF"/>
+      - Background@Normal:=<WindhawkBlur BlurAmount="15" TintColor="{ThemeResource FolderTileNormalBg}"/>
+      - Background@PointerOver:=<WindhawkBlur BlurAmount="15" TintColor="{ThemeResource FolderTileHoverBg}"/>
       - Background@Pressed:=<WindhawkBlur BlurAmount="15" TintColor="#00909090"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0.3,0" EndPoint="0.7,1"><GradientStop Color="#58BFBFBF" Offset="0.0" /><GradientStop Color="#1F050505" Offset="0.28" /><GradientStop Color="#50040404" Offset="0.5" /><GradientStop Color="#1F050505" Offset="0.72" /><GradientStop Color="#58B5B5B5" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0.3,0" EndPoint="0.7,1"><GradientStop Color="{ThemeResource SpecEdgeMidBright}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderCore05Soft}" Offset="0.28" /><GradientStop Color="{ThemeResource BorderCore04Mid}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderCore05Soft}" Offset="0.72" /><GradientStop Color="{ThemeResource SpecEdgeMidSilver}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=18
       - Margin=4.5
@@ -202,8 +203,8 @@ controlStyles:
       - Height=Auto
   - target: StartMenu.PinnedList#StartMenuPinnedList > Grid#Root > GridView#PinnedList > Border
     styles:
-      - Background:=<SolidColorBrush Color="#39151515"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0.28,0" EndPoint="0.72,1"><GradientStop Color="#40B5B5B5" Offset="0.0" /><GradientStop Color="#15050505" Offset="0.28" /><GradientStop Color="#40040404" Offset="0.5" /><GradientStop Color="#15050505" Offset="0.72" /><GradientStop Color="#40B1B1B1" Offset="1" /></LinearGradientBrush>
+      - Background:=<SolidColorBrush Color="{ThemeResource PinnedListBg}"/>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0.28,0" EndPoint="0.72,1"><GradientStop Color="{ThemeResource SpecEdgeGentleTop}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderCore05Subtle}" Offset="0.28" /><GradientStop Color="{ThemeResource BorderCore04Soft}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderCore05Subtle}" Offset="0.72" /><GradientStop Color="{ThemeResource SpecEdgeGentleMid}" Offset="1" /></LinearGradientBrush>
       - CornerRadius=50
       - BorderThickness=1,0.4,1,0.4
       - Padding:=0
@@ -232,8 +233,8 @@ controlStyles:
       - MinWidth=40
       - Width=Auto
       - HorizontalAlignment=Left
-      - Background:=<WindhawkBlur BlurAmount="20" TintColor="#39151515"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#40404040" Offset="0.15" /><GradientStop Color="#40404040" Offset="0.28" /><GradientStop Color="#50252525" Offset="0.5" /><GradientStop Color="#40404040" Offset="0.72" /><GradientStop Color="#40404040" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
+      - Background:=<WindhawkBlur BlurAmount="20" TintColor="{ThemeResource PinnedListBg}"/>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeBright}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderMid40Soft}" Offset="0.15" /><GradientStop Color="{ThemeResource BorderMid40Soft}" Offset="0.28" /><GradientStop Color="{ThemeResource BorderCore25}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderMid40Soft}" Offset="0.72" /><GradientStop Color="{ThemeResource BorderMid40Soft}" Offset="0.85" /><GradientStop Color="{ThemeResource SpecEdgeSilver}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - Padding=14.5,0,0,0
   - target: StartMenu.FolderModal#StartFolderModal > Grid#Root
@@ -249,11 +250,10 @@ controlStyles:
       - Visibility=1
   - target: Windows.UI.Xaml.Controls.ContentDialog
     styles:
-      - Background:=<WindhawkBlur BlurAmount="8" TintColor="#10151515" TintSaturation="1.5"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50696969" Offset="0.5" /><GradientStop Color="#653C3C3C" Offset="1" /></LinearGradientBrush>
+      - Background:=<WindhawkBlur BlurAmount="8" TintColor="{ThemeResource TitlePillGlassBg}" TintSaturation="1.5"/>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeBright}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderMid69}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderMid3C}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=30
-      - RequestedTheme=Dark
   - target: Windows.UI.Xaml.Controls.ContentDialog > Border#Container
     styles:
       - Background=Transparent
@@ -277,26 +277,26 @@ controlStyles:
       - Background=Transparent
   - target: Grid#DialogSpace > Grid#CommandSpace > Button#PrimaryButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
-      - Background:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource SystemAccentColorLight1}" TintOpacity="0.5" />
+      - Background:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource AccentColor}" TintOpacity="0.5" />
       - Background@PointerOver:=<WindhawkBlur BlurAmount="12" TintColor="#D09A1B12" TintOpacity="0.5" />
       - Background@Pressed:=<WindhawkBlur BlurAmount="12" TintColor="#D09A1B12" TintOpacity="0.6" />
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#59606060" Offset="0.17" /><GradientStop Color="#50393939" Offset="0.27" /><GradientStop Color="#60202020" Offset="0.5" /><GradientStop Color="#50393939" Offset="0.71" /><GradientStop Color="#50606060" Offset="0.83" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeBright}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderMid60High}" Offset="0.17" /><GradientStop Color="{ThemeResource BorderMid39}" Offset="0.27" /><GradientStop Color="{ThemeResource BorderCore20High}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderMid39}" Offset="0.71" /><GradientStop Color="{ThemeResource BorderMid60}" Offset="0.83" /><GradientStop Color="{ThemeResource SpecEdgeSilver}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=16
       - FontWeight=Medium
   - target: Button#SecondaryButton
     styles:
-      - Background:=<WindhawkBlur BlurAmount="15" TintColor="#25FFFFFF"/>
-      - BorderBrush:=<SolidColorBrush Color="#20FFFFFF"/>
+      - Background:=<WindhawkBlur BlurAmount="15" TintColor="{ThemeResource SecondaryBtnBg}"/>
+      - BorderBrush:=<SolidColorBrush Color="{ThemeResource SecondaryBtnBorder}"/>
       - BorderThickness=1
       - CornerRadius=14
       - FontWeight=Medium
   - target: Grid#DialogSpace > Grid#CommandSpace > Button#CloseButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
-      - Background:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource SystemAccentColorLight1}" TintOpacity="0.5" />
-      - Background@PointerOver:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource SystemAccentColorLight1}" TintOpacity="0.4" />
-      - Background@Pressed:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource SystemAccentColorLight1}" TintOpacity="0.7" />
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#59606060" Offset="0.17" /><GradientStop Color="#50393939" Offset="0.27" /><GradientStop Color="#60202020" Offset="0.5" /><GradientStop Color="#50393939" Offset="0.71" /><GradientStop Color="#50606060" Offset="0.83" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
+      - Background:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource AccentColor}" TintOpacity="0.5" />
+      - Background@PointerOver:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource AccentColor}" TintOpacity="0.4" />
+      - Background@Pressed:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource AccentColor}" TintOpacity="0.7" />
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeBright}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderMid60High}" Offset="0.17" /><GradientStop Color="{ThemeResource BorderMid39}" Offset="0.27" /><GradientStop Color="{ThemeResource BorderCore20High}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderMid39}" Offset="0.71" /><GradientStop Color="{ThemeResource BorderMid60}" Offset="0.83" /><GradientStop Color="{ThemeResource SpecEdgeSilver}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=16
       - FontWeight=Medium
@@ -315,14 +315,14 @@ controlStyles:
       - Margin=0.3,1,0.3,1
       - CornerRadius=57
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#19101010" Offset="0" /><GradientStop Color="#30101010" Offset="0.2" /><GradientStop Color="#30101010" Offset="0.8" /><GradientStop Color="#19101010" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource InnerBevelEdge}" Offset="0" /><GradientStop Color="{ThemeResource InnerBevelCore}" Offset="0.2" /><GradientStop Color="{ThemeResource InnerBevelCore}" Offset="0.8" /><GradientStop Color="{ThemeResource InnerBevelEdge}" Offset="1" /></LinearGradientBrush>
       - // Inner dark bevel for companion panel dual border
   - target: Border#RightCompanionDropShadow
     styles:
       - CornerRadius=58
       - Visibility=0
       - Background=Transparent
-      - BorderBrush:=<WindhawkBlur BlurAmount="60" TintColor="#100F0F0F"/>
+      - BorderBrush:=<WindhawkBlur BlurAmount="60" TintColor="{ThemeResource DropShadowTint}"/>
       - Margin=5,0,0.3,0
       - BorderThickness=7.5,9.5,7.5,8
   - target: Grid#WidgetFrameGrid
@@ -347,16 +347,16 @@ controlStyles:
       - VerticalAlignment=Center
   - target: StartMenu.SearchBoxToggleButton#SearchBoxToggleButton > Grid
     styles:
-      - Background:=<WindhawkBlur BlurAmount="18" TintColor="#19292929"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#10101010" Offset="0.2" /><GradientStop Color="#10101010" Offset="0.8" /><GradientStop Color="#70B0B0B0" Offset="1" /></LinearGradientBrush>
+      - Background:=<WindhawkBlur BlurAmount="18" TintColor="{ThemeResource SearchBoxGlassBg}"/>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeBright}" Offset="0.0" /><GradientStop Color="{ThemeResource InnerBevelLightEdge}" Offset="0.2" /><GradientStop Color="{ThemeResource InnerBevelLightEdge}" Offset="0.8" /><GradientStop Color="{ThemeResource SpecEdgeSoftSilver}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=0.3,1,0.3,1
       - CornerRadius=21
       - Shadow:=<ThemeShadow />
       - Translation=0,0,32
   - target: StartMenu.SearchBoxToggleButton#SearchBoxToggleButton > Grid@CommonStates > Border#BorderElement
     styles:
-      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#6F000000" Offset="0.0" /><GradientStop Color="#40000000" Offset="0.3" /><GradientStop Color="#30000000" Offset="0.41" /><GradientStop Color="#10000000" Offset="0.6" /><GradientStop Color="#00000000" Offset="0.8" /><GradientStop Color="#00000000" Offset="1" /></LinearGradientBrush>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#19101010" Offset="0" /><GradientStop Color="#60101010" Offset="0.2" /><GradientStop Color="#60101010" Offset="0.8" /><GradientStop Color="#19101010" Offset="1" /></LinearGradientBrush>
+      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SearchCavityTop}" Offset="0.0" /><GradientStop Color="{ThemeResource SearchCavityUpperMid}" Offset="0.3" /><GradientStop Color="{ThemeResource SearchCavityMid}" Offset="0.41" /><GradientStop Color="{ThemeResource SearchCavityLowerMid}" Offset="0.6" /><GradientStop Color="#00000000" Offset="0.8" /><GradientStop Color="#00000000" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource InnerBevelEdge}" Offset="0" /><GradientStop Color="{ThemeResource InnerBevelDeepCore}" Offset="0.2" /><GradientStop Color="{ThemeResource InnerBevelDeepCore}" Offset="0.8" /><GradientStop Color="{ThemeResource InnerBevelEdge}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - Margin=0
       - CornerRadius=20
@@ -375,7 +375,7 @@ controlStyles:
   - target: MenuFlyoutPresenter > Border
     styles:
       - ActualHeight=>FlyoutHeight
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#10696969" Offset="0.2" /><GradientStop Color="#10696969" Offset="0.8" /><GradientStop Color="#55C3C3C3" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeBright}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderMid69Soft}" Offset="0.2" /><GradientStop Color="{ThemeResource BorderMid69Soft}" Offset="0.8" /><GradientStop Color="{ThemeResource SpecEdgeFlyoutBot}" Offset="1" /></LinearGradientBrush>
       - Background:=$GlassDark
       - CornerRadius={{FlyoutHeight==``?40:MenuHeight==``?40:FlyoutHeight<MenuHeight*0.1067?MenuHeight*0.0373:FlyoutHeight<MenuHeight*0.2667?MenuHeight*0.05:MenuHeight*0.0533}}
       - BorderThickness=0.5,1,0.5,1
@@ -387,7 +387,7 @@ controlStyles:
       - CornerRadius={{FlyoutHeight==``?40:MenuHeight==``?40:FlyoutHeight<MenuHeight*0.1067?MenuHeight*0.0373:FlyoutHeight<MenuHeight*0.2667?MenuHeight*0.05:MenuHeight*0.0533}}
       - Padding=8,6,8,7
       - BorderThickness:=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#19101010" Offset="0" /><GradientStop Color="#30101010" Offset="0.2" /><GradientStop Color="#30101010" Offset="0.8" /><GradientStop Color="#19101010" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource InnerBevelEdge}" Offset="0" /><GradientStop Color="{ThemeResource InnerBevelCore}" Offset="0.2" /><GradientStop Color="{ThemeResource InnerBevelCore}" Offset="0.8" /><GradientStop Color="{ThemeResource InnerBevelEdge}" Offset="1" /></LinearGradientBrush>
       - // Scrollviewer of that Layer holding bg, borders, etc of rightclick / doubletap flyouts, which has extra borders giving macOS dual borders feel
   - target: MenuFlyoutItem
     styles:
@@ -408,7 +408,7 @@ controlStyles:
   - target: ToolTip > ContentPresenter#LayoutRoot
     styles:
       - Background:=$GlassDark
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#59606060" Offset="0.17" /><GradientStop Color="#50393939" Offset="0.27" /><GradientStop Color="#60202020" Offset="0.5" /><GradientStop Color="#50393939" Offset="0.71" /><GradientStop Color="#50606060" Offset="0.83" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeBright}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderMid60High}" Offset="0.17" /><GradientStop Color="{ThemeResource BorderMid39}" Offset="0.27" /><GradientStop Color="{ThemeResource BorderCore20High}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderMid39}" Offset="0.71" /><GradientStop Color="{ThemeResource BorderMid60}" Offset="0.83" /><GradientStop Color="{ThemeResource SpecEdgeSilver}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - Padding={{ max(14, min(18.5, TooltipHeight * 0.25)) }},{{ max(8, min(12, TooltipHeight * 0.2)) }},{{ max(14, min(17, TooltipHeight * 0.25)) }},{{ max(9, min(12, TooltipHeight * 0.22)) }}
       - FontSize=14
@@ -418,9 +418,9 @@ controlStyles:
   - target: Button#ShowMoreSuggestionsButton > Grid@CommonStates
     styles:
       - CornerRadius=16
-      - Background:=<WindhawkBlur BlurAmount="18" TintColor="#10151515" TintSaturation="1.5"/>
+      - Background:=<WindhawkBlur BlurAmount="18" TintColor="{ThemeResource TitlePillGlassBg}" TintSaturation="1.5"/>
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0.45,0" EndPoint="0.55,1"><GradientStop Color="#5FBFBFBF" Offset="0.0" /><GradientStop Color="#2F050505" Offset="0.28" /><GradientStop Color="#5F040404" Offset="0.5" /><GradientStop Color="#2F050505" Offset="0.72" /><GradientStop Color="#5FB5B5B5" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0.45,0" EndPoint="0.55,1"><GradientStop Color="{ThemeResource SpecEdgePillTop}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderCore05Med}" Offset="0.28" /><GradientStop Color="{ThemeResource BorderCore04High}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderCore05Med}" Offset="0.72" /><GradientStop Color="{ThemeResource SpecEdgePillBot}" Offset="1" /></LinearGradientBrush>
       - RenderTransformOrigin=0.5,0.59
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.05" ScaleY="1.03" />
@@ -429,8 +429,8 @@ controlStyles:
   - target: Grid#TopLevelSuggestionsListHeader
     styles:
       - CornerRadius=21.5
-      - Background:=<WindhawkBlur BlurAmount="18" TintColor="#10151515" TintSaturation="1.5"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0.475,0" EndPoint="0.525,1"><GradientStop Color="#5FBFBFBF" Offset="0.0" /><GradientStop Color="#3F050505" Offset="0.28" /><GradientStop Color="#6F040404" Offset="0.5" /><GradientStop Color="#3F050505" Offset="0.72" /><GradientStop Color="#5FBFBFBF" Offset="1" /></LinearGradientBrush>
+      - Background:=<WindhawkBlur BlurAmount="18" TintColor="{ThemeResource TitlePillGlassBg}" TintSaturation="1.5"/>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0.475,0" EndPoint="0.525,1"><GradientStop Color="{ThemeResource SpecEdgePillTop}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderCore05Deep}" Offset="0.28" /><GradientStop Color="{ThemeResource BorderCore04Deep}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderCore05Deep}" Offset="0.72" /><GradientStop Color="{ThemeResource SpecEdgePillTop}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - Visibility=>RecVis
       - HorizontalAlignment=Left
@@ -455,8 +455,8 @@ controlStyles:
   - target: Grid#AllListHeading
     styles:
       - CornerRadius=23
-      - Background:=<WindhawkBlur BlurAmount="18" TintColor="#10151515" TintSaturation="1.5"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70C1C1C1" Offset="0.0" /><GradientStop Color="#50404040" Offset="0.1" /><GradientStop Color="#59393939" Offset="0.25" /><GradientStop Color="#50202020" Offset="0.5" /><GradientStop Color="#59393939" Offset="0.75" /><GradientStop Color="#50404040" Offset="0.9" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
+      - Background:=<WindhawkBlur BlurAmount="18" TintColor="{ThemeResource TitlePillGlassBg}" TintSaturation="1.5"/>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeSilver}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderMid40}" Offset="0.1" /><GradientStop Color="{ThemeResource BorderMid39Med}" Offset="0.25" /><GradientStop Color="{ThemeResource BorderCore20}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderMid39Med}" Offset="0.75" /><GradientStop Color="{ThemeResource BorderMid40}" Offset="0.9" /><GradientStop Color="{ThemeResource SpecEdgeSilver}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1.2,1,1.2,1
       - ActualHeight=>AllAppHyt
       - Padding={{ max(44, min(88, AllAppHyt * 1)) }},{{ max(5, min(1000, AllAppHyt * 0.1)) }},{{ max(44, min(88, AllAppHyt * 1)) }},{{ max(6, min(1000, AllAppHyt * 0.11)) }}
@@ -476,8 +476,8 @@ controlStyles:
   - target: Button#HideMoreSuggestionsButton > Grid@CommonStates > Border#BackgroundBorder
     styles:
       - CornerRadius=16
-      - Background:=<WindhawkBlur BlurAmount="18" TintColor="#10151515" TintSaturation="1.5"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0.45,0" EndPoint="0.55,1"><GradientStop Color="#58BFBFBF" Offset="0.0" /><GradientStop Color="#1F050505" Offset="0.28" /><GradientStop Color="#50040404" Offset="0.5" /><GradientStop Color="#1F050505" Offset="0.72" /><GradientStop Color="#58B5B5B5" Offset="1" /></LinearGradientBrush>
+      - Background:=<WindhawkBlur BlurAmount="18" TintColor="{ThemeResource TitlePillGlassBg}" TintSaturation="1.5"/>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0.45,0" EndPoint="0.55,1"><GradientStop Color="{ThemeResource SpecEdgeMidBright}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderCore05Soft}" Offset="0.28" /><GradientStop Color="{ThemeResource BorderCore04Mid}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderCore05Soft}" Offset="0.72" /><GradientStop Color="{ThemeResource SpecEdgeMidSilver}" Offset="1" /></LinearGradientBrush>
       - // "Back" button inside expanded recommended section
   - target: TextBlock#AllListHeadingText
     styles:
@@ -502,8 +502,8 @@ controlStyles:
   - target: Grid#MoreSuggestionsRoot > Grid[1]
     styles:
       - CornerRadius=21.5
-      - Background:=<WindhawkBlur BlurAmount="18" TintColor="#10151515" TintSaturation="1.5"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0.49,0" EndPoint="0.511,1"><GradientStop Color="#5FBFBFBF" Offset="0.0" /><GradientStop Color="#21050505" Offset="0.28" /><GradientStop Color="#59040404" Offset="0.5" /><GradientStop Color="#21050505" Offset="0.72" /><GradientStop Color="#5FBFBFBF" Offset="1" /></LinearGradientBrush>
+      - Background:=<WindhawkBlur BlurAmount="18" TintColor="{ThemeResource TitlePillGlassBg}" TintSaturation="1.5"/>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0.49,0" EndPoint="0.511,1"><GradientStop Color="{ThemeResource SpecEdgePillTop}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderCore05Low}" Offset="0.28" /><GradientStop Color="{ThemeResource BorderCore04Med}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderCore05Low}" Offset="0.72" /><GradientStop Color="{ThemeResource SpecEdgePillTop}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1.2,1,1.2,1
       - HorizontalAlignment=Left
       - Padding={{ -1 * max(44, min(88, MenuHeight * 0.06)) }},{{ max(3, min(6, MenuWidth * 0.004)) }},{{ max(4, min(8, MenuWidth * 0.0055)) }},{{ max(4, min(8, MenuWidth * 0.0055)) }}
@@ -523,14 +523,24 @@ controlStyles:
   - target: Border#ContentBorder@CommonStates > Grid > Border#BackgroundBorder
     styles:
       - BorderThickness=1.5
-      - BorderBrush@PointerOver:=$fluidBorder
-      - BorderBrush@Pressed:=$fluidBorder
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource StartItemHoverBg}" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource StartItemPressedBg}" />
+      - Background@Selected:=<SolidColorBrush Color="{ThemeResource StartItemSelectedBg}" />
+      - Background@PointerOverSelected:=<SolidColorBrush Color="{ThemeResource StartItemSelectedBg}" />
+      - Background@PressedSelected:=<SolidColorBrush Color="{ThemeResource StartItemPressedBg}" />
+      - BorderBrush@PointerOver:=$startItemFluidBorder
+      - BorderBrush@Pressed:=$startItemFluidBorder
       - CornerRadius=18
   - target: ListViewItem > Grid@CommonStates > Border#BorderBackground
     styles:
       - BorderThickness=1
-      - BorderBrush@PointerOver:=$fluidBorder
-      - BorderBrush@Pressed:=$fluidBorder
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource StartItemHoverBg}" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource StartItemPressedBg}" />
+      - Background@Selected:=<SolidColorBrush Color="{ThemeResource StartItemSelectedBg}" />
+      - Background@PointerOverSelected:=<SolidColorBrush Color="{ThemeResource StartItemSelectedBg}" />
+      - Background@PressedSelected:=<SolidColorBrush Color="{ThemeResource StartItemPressedBg}" />
+      - BorderBrush@PointerOver:=$startItemFluidBorder
+      - BorderBrush@Pressed:=$startItemFluidBorder
       - BackgroundSizing=InnerBorderEdge
       - CornerRadius=18
   - target: Border#ContentBorder@CommonStates > Grid#DroppedFlickerWorkaroundWrapper > ContentPresenter#ContentPresenter > ContentControl > Grid#RootGrid > Border#LogoBackgroundPlate > Image#AllAppsItemLogo
@@ -553,7 +563,7 @@ controlStyles:
       - BorderThickness=8,9.5,8,8
       - Background:=Transparent
       - Canvas.ZIndex=-1
-      - BorderBrush:=<WindhawkBlur BlurAmount="50" TintColor="#100F0F0F"/>
+      - BorderBrush:=<WindhawkBlur BlurAmount="50" TintColor="{ThemeResource DropShadowTint}"/>
   - target: Border#TaskbarSearchBackground
     styles:
       - Visibility=1
@@ -562,8 +572,8 @@ controlStyles:
       - CornerRadius=50
   - target: Cortana.UI.Views.CortanaRichSearchBox#SearchTextBox > Grid@CommonStates > Border#BorderElement
     styles:
-      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#6F000000" Offset="0.0" /><GradientStop Color="#40000000" Offset="0.3" /><GradientStop Color="#30000000" Offset="0.41" /><GradientStop Color="#10000000" Offset="0.6" /><GradientStop Color="#00000000" Offset="0.8" /><GradientStop Color="#00000000" Offset="1" /></LinearGradientBrush>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#19101010" Offset="0" /><GradientStop Color="#30101010" Offset="0.2" /><GradientStop Color="#30101010" Offset="0.8" /><GradientStop Color="#19101010" Offset="1" /></LinearGradientBrush>
+      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SearchCavityTop}" Offset="0.0" /><GradientStop Color="{ThemeResource SearchCavityUpperMid}" Offset="0.3" /><GradientStop Color="{ThemeResource SearchCavityMid}" Offset="0.41" /><GradientStop Color="{ThemeResource SearchCavityLowerMid}" Offset="0.6" /><GradientStop Color="#00000000" Offset="0.8" /><GradientStop Color="#00000000" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource InnerBevelEdge}" Offset="0" /><GradientStop Color="{ThemeResource InnerBevelCore}" Offset="0.2" /><GradientStop Color="{ThemeResource InnerBevelCore}" Offset="0.8" /><GradientStop Color="{ThemeResource InnerBevelEdge}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=19
       - Height={{SearchPageHeight * 0.055}}
@@ -571,8 +581,8 @@ controlStyles:
       - // Inner dark bevel for Search Page search box dual border
   - target: Cortana.UI.Views.RichSearchBoxControl#SearchBoxControl > Grid#RootGrid
     styles:
-      - Background:=<WindhawkBlur BlurAmount="18" TintColor="#193A3A3A"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50696969" Offset="0.5" /><GradientStop Color="#653C3C3C" Offset="1" /></LinearGradientBrush>
+      - Background:=<WindhawkBlur BlurAmount="18" TintColor="{ThemeResource SearchPageBoxGlassBg}"/>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeBright}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderMid69}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderMid3C}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1.2,1,1.2,1.2
       - CornerRadius=20
       - Height={{SearchPageHeight * 0.055}}
@@ -629,8 +639,8 @@ controlStyles:
       - Visibility=1
   - target: Border#FolderPlate
     styles:
-      - Background:=<WindhawkBlur BlurAmount="15" TintColor="#103A3A3A" TintSaturation="1.5"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0.3,0" EndPoint="0.7,1"><GradientStop Color="#58BFBFBF" Offset="0.0" /><GradientStop Color="#1F050505" Offset="0.28" /><GradientStop Color="#50040404" Offset="0.5" /><GradientStop Color="#1F050505" Offset="0.72" /><GradientStop Color="#58B5B5B5" Offset="1" /></LinearGradientBrush>
+      - Background:=<WindhawkBlur BlurAmount="15" TintColor="{ThemeResource FolderPlateBg}" TintSaturation="1.5"/>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0.3,0" EndPoint="0.7,1"><GradientStop Color="{ThemeResource SpecEdgeMidBright}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderCore05Soft}" Offset="0.28" /><GradientStop Color="{ThemeResource BorderCore04Mid}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderCore05Soft}" Offset="0.72" /><GradientStop Color="{ThemeResource SpecEdgeMidSilver}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=15
       - MinHeight=52
@@ -655,8 +665,8 @@ controlStyles:
       - Background:=Transparent
   - target: AccountControl.View.AccountControlFlyout > Grid
     styles:
-      - Background:=<WindhawkBlur BlurAmount="6" TintColor="#353A3A3A" TintSaturation="1.5"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#58BFBFBF" Offset="0.0" /><GradientStop Color="#10303030" Offset="0.2" /><GradientStop Color="#10303030" Offset="0.5" /><GradientStop Color="#10303030" Offset="0.8" /><GradientStop Color="#58B5B5B5" Offset="1" /></LinearGradientBrush>
+      - Background:=<WindhawkBlur BlurAmount="6" TintColor="{ThemeResource AccountFlyoutGlassBg}" TintSaturation="1.5"/>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeMidBright}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderMid30Soft}" Offset="0.2" /><GradientStop Color="{ThemeResource BorderMid30Soft}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderMid30Soft}" Offset="0.8" /><GradientStop Color="{ThemeResource SpecEdgeMidSilver}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=40
       - Padding=0
@@ -665,14 +675,14 @@ controlStyles:
       - Margin=10
   - target: AccountControl.View.UserProfileView > Grid
     styles:
-      - Background:=<WindhawkBlur BlurAmount="10" TintColor="#19292929" TintSaturation="1.5" />
+      - Background:=<WindhawkBlur BlurAmount="10" TintColor="{ThemeResource SearchBoxGlassBg}" TintSaturation="1.5" />
       - CornerRadius=40
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#5FBFBFBF" Offset="0.0" /><GradientStop Color="#2F050505" Offset="0.28" /><GradientStop Color="#5F040404" Offset="0.5" /><GradientStop Color="#2F050505" Offset="0.72" /><GradientStop Color="#5FB5B5B5" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgePillTop}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderCore05Med}" Offset="0.28" /><GradientStop Color="{ThemeResource BorderCore04High}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderCore05Med}" Offset="0.72" /><GradientStop Color="{ThemeResource SpecEdgePillBot}" Offset="1" /></LinearGradientBrush>
       - BorderThickness:=1
   - target: AccountControl.View.DeviceOpsView > StackPanel@CommonStates
     styles:
-      - Background:=<SolidColorBrush Color="#49292929"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0.45,0" EndPoint="0.55,1"><GradientStop Color="#5FBFBFBF" Offset="0.0" /><GradientStop Color="#2F050505" Offset="0.28" /><GradientStop Color="#5F040404" Offset="0.5" /><GradientStop Color="#2F050505" Offset="0.72" /><GradientStop Color="#5FB5B5B5" Offset="1" /></LinearGradientBrush>
+      - Background:=<SolidColorBrush Color="{ThemeResource DeviceOpsBg}"/>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0.45,0" EndPoint="0.55,1"><GradientStop Color="{ThemeResource SpecEdgePillTop}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderCore05Med}" Offset="0.28" /><GradientStop Color="{ThemeResource BorderCore04High}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderCore05Med}" Offset="0.72" /><GradientStop Color="{ThemeResource SpecEdgePillBot}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=20
       - Margin=0,10,15,0
@@ -693,7 +703,7 @@ controlStyles:
       - RadiusX=10
       - RadiusY=10
       - Fill:=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.2" />
-      - Stroke:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#49D3D3D3" Offset="0.0" /><GradientStop Color="#50404040" Offset="0.2" /><GradientStop Color="#60191919" Offset="0.5" /><GradientStop Color="#50404040" Offset="0.8" /><GradientStop Color="#49D3D3D3" Offset="1" /></LinearGradientBrush>
+      - Stroke:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeSoft}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderMid40}" Offset="0.2" /><GradientStop Color="{ThemeResource BorderCore19}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderMid40}" Offset="0.8" /><GradientStop Color="{ThemeResource SpecEdgeSoft}" Offset="1" /></LinearGradientBrush>
       - StrokeThickness=1
       - Margin:=20,0,20,0
       - // Thick frosted glass track matching Control Center slider
@@ -703,7 +713,7 @@ controlStyles:
       - RadiusX=10
       - RadiusY=10
       - Margin=20,0,0,0
-      - Fill:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="1" />
+      - Fill:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="1" />
       - // Accent progress fill flowing slightly under the translucent pill thumb
   - target: RunUX.ResultsListView#ResultsList > * > Grid#HorizontalTemplate > Microsoft.UI.Xaml.Controls.Primitives.Thumb#HorizontalThumb
     styles:
@@ -716,8 +726,8 @@ controlStyles:
   - target: RunUX.ResultsListView#ResultsList > * > Grid#HorizontalTemplate > Microsoft.UI.Xaml.Controls.Primitives.Thumb#HorizontalThumb > Border
     styles:
       - CornerRadius=12
-      - Background:=<WindhawkBlur BlurAmount="3" TintColor="#30CCCCCC" TintSaturation="1.5" />
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#90FFFFFF" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#60191919" Offset="0.4" /><GradientStop Color="#60191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#90FFFFFF" Offset="1" /></LinearGradientBrush>
+      - Background:=<WindhawkBlur BlurAmount="3" TintColor="{ThemeResource SliderThumbBg}" TintSaturation="1.5" />
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeWhite}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderCore25}" Offset="0.28" /><GradientStop Color="{ThemeResource BorderCore19}" Offset="0.4" /><GradientStop Color="{ThemeResource BorderCore19}" Offset="0.6" /><GradientStop Color="{ThemeResource BorderCore25}" Offset="0.72" /><GradientStop Color="{ThemeResource SpecEdgeWhite}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - Margin:=-20,0,20,0
       - // LiquidGlass2 pill thumb shell matching Control Center (ScreenBackdrop blur + bright-edge border)
@@ -729,12 +739,12 @@ controlStyles:
     styles:
       - CornerRadius=25
       - BorderThickness=1
-      - Background:=<SolidColorBrush Color="#28FFFFFF" />
-      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.5" />
-      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.7" />
-      - Background@Checked:=<SolidColorBrush Color="#33FFFFFF" />
-      - Background@CheckedPointerOver:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.55" />
-      - Background@CheckedPressed:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.7" />
+      - Background:=<SolidColorBrush Color="{ThemeResource CircleBtnNormalBg}" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.5" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.7" />
+      - Background@Checked:=<SolidColorBrush Color="{ThemeResource ComposerSelectedHoverBg}" />
+      - Background@CheckedPointerOver:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.55" />
+      - Background@CheckedPressed:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.7" />
       - BorderBrush@PointerOver:=$fluidBorder
       - BorderBrush@Pressed:=$fluidBorder
       - BorderBrush@Checked:=$fluidBorder
@@ -749,7 +759,7 @@ controlStyles:
   - target: Microsoft.UI.Xaml.Controls.MenuFlyoutPresenter
     styles:
       - Background:=Transparent
-      - SystemBackdrop:=<WindhawkBlur BackgroundSource="ScreenBackdrop" BlurAmount="5" TintColor="#1A000000" TintSaturation="1.5" FallbackColor="#E6181818" />
+      - SystemBackdrop:=<WindhawkBlur BackgroundSource="ScreenBackdrop" BlurAmount="5" TintColor="{ThemeResource MainGlassBg}" TintSaturation="1.5" FallbackColor="{ThemeResource WinSFallbackBg}" />
       - CornerRadius={{WinSFlyoutHeight==``?33:WinSFlyoutHeight>200?max(45,min(55,WinSFlyoutHeight*0.13)):WinSFlyoutHeight>=80?max(42.5,min(52.5,WinSFlyoutHeight*0.2625)):max(33,min(36,WinSFlyoutHeight*0.45))}}
       - // WinUI 3 right-click menu popup - true 5px ScreenBackdrop blur matching Start Menu
   - target: Microsoft.UI.Xaml.Controls.MenuFlyoutPresenter > Microsoft.UI.Xaml.Controls.Border
@@ -764,7 +774,7 @@ controlStyles:
   - target: Microsoft.UI.Xaml.Controls.ToolTip
     styles:
       - Background:=Transparent
-      - SystemBackdrop:=<WindhawkBlur BackgroundSource="ScreenBackdrop" BlurAmount="5" TintColor="#1A000000" TintSaturation="1.5" FallbackColor="#E6181818" />
+      - SystemBackdrop:=<WindhawkBlur BackgroundSource="ScreenBackdrop" BlurAmount="5" TintColor="{ThemeResource MainGlassBg}" TintSaturation="1.5" FallbackColor="{ThemeResource WinSFallbackBg}" />
       - // WinUI 3 tooltip popup - true 5px ScreenBackdrop blur matching Start Menu
   - target: Microsoft.UI.Xaml.Controls.ToolTip > Microsoft.UI.Xaml.Controls.ContentPresenter#LayoutRoot
     styles:
@@ -790,23 +800,23 @@ controlStyles:
       - CornerRadius:=40
       - Visibility=Visible
       - IsHitTestVisible=False
-      - Background:=<WindhawkBlur BackgroundSource="ScreenBackdrop" BlurAmount="7" TintColor="#20202020" TintSaturation="1.5" />
+      - Background:=<WindhawkBlur BackgroundSource="ScreenBackdrop" BlurAmount="7" TintColor="{ThemeResource WinSGlassBg}" TintSaturation="1.5" />
       - Margin=-6,-4,-6,-6
       - BorderThickness:=0.5
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70C1C1C1" Offset="0" /><GradientStop Color="#60303030" Offset="0.1" /><GradientStop Color="#70101010" Offset="0.3" /><GradientStop Color="#70101010" Offset="0.7" /><GradientStop Color="#60303030" Offset="0.9" /><GradientStop Color="#70C3C3C3" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource WinSBorderTop}" Offset="0" /><GradientStop Color="{ThemeResource BorderMid30High}" Offset="0.1" /><GradientStop Color="{ThemeResource BorderCore10High}" Offset="0.3" /><GradientStop Color="{ThemeResource BorderCore10High}" Offset="0.7" /><GradientStop Color="{ThemeResource BorderMid30High}" Offset="0.9" /><GradientStop Color="{ThemeResource SpecEdgeSilverAlt}" Offset="1" /></LinearGradientBrush>
       - Shadow:=<ThemeShadow />
       - Translation=0,0,48
       - // Inner dark bevel layer - Margin=-7 matches BackPlate Padding=7 so the dual-border bevel sits flush on all 4 sides
   - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Grid#BackPlate > Microsoft.UI.Xaml.IUIElementOverrides#ComposerStatusControl > Grid > Border
     styles:
-      - Background:=<WindhawkBlur BackgroundSource="ScreenBackdrop" BlurAmount="7" TintColor="#20202020" TintSaturation="1.5" />
+      - Background:=<WindhawkBlur BackgroundSource="ScreenBackdrop" BlurAmount="7" TintColor="{ThemeResource WinSGlassBg}" TintSaturation="1.5" />
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70C1C1C1" Offset="0" /><GradientStop Color="#60303030" Offset="0.1" /><GradientStop Color="#70101010" Offset="0.3" /><GradientStop Color="#70101010" Offset="0.7" /><GradientStop Color="#60303030" Offset="0.9" /><GradientStop Color="#70C3C3C3" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource WinSBorderTop}" Offset="0" /><GradientStop Color="{ThemeResource BorderMid30High}" Offset="0.1" /><GradientStop Color="{ThemeResource BorderCore10High}" Offset="0.3" /><GradientStop Color="{ThemeResource BorderCore10High}" Offset="0.7" /><GradientStop Color="{ThemeResource BorderMid30High}" Offset="0.9" /><GradientStop Color="{ThemeResource SpecEdgeSilverAlt}" Offset="1" /></LinearGradientBrush>
       - // "Tip" / status banner wrapper - strips the extra dark box behind the tip text above the search bar
   - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Grid#BackPlate > Grid#Composer
     styles:
-      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#A0000000" Offset="0.0" /><GradientStop Color="#60000000" Offset="0.27" /><GradientStop Color="#40000000" Offset="0.45" /><GradientStop Color="#29000000" Offset="0.62" /><GradientStop Color="#00000000" Offset="0.88" /><GradientStop Color="#00000000" Offset="1" /></LinearGradientBrush>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50696969" Offset="0.5" /><GradientStop Color="#653C3C3C" Offset="1" /></LinearGradientBrush>
+      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ComposerCavityTop}" Offset="0.0" /><GradientStop Color="{ThemeResource ComposerCavityUpperMid}" Offset="0.27" /><GradientStop Color="{ThemeResource SearchCavityUpperMid}" Offset="0.45" /><GradientStop Color="{ThemeResource ComposerCavityLowerMid}" Offset="0.62" /><GradientStop Color="#00000000" Offset="0.88" /><GradientStop Color="#00000000" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeBright}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderMid69}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderMid3C}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=28
       - // Bottom search input container - rounder outer frosted dark pill and gradient rim around the search box
@@ -816,10 +826,10 @@ controlStyles:
       - // Inner search TextBox recessed cavity
   - target: RunUX.SystemComposerControl > Microsoft.UI.Xaml.Controls.Grid#RootGrid > Microsoft.UI.Xaml.Controls.Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Microsoft.UI.Xaml.Controls.Grid#BackPlate > Microsoft.UI.Xaml.Controls.Grid#ComposerCommandBar > Microsoft.UI.Xaml.Controls.StackPanel > Microsoft.UI.Xaml.Controls.Button#PrimaryCommandButton > Microsoft.UI.Xaml.Controls.ContentPresenter#ContentPresenter@CommonStates
     styles:
-      - Background:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.65" />
-      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.5" />
-      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.8" />
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#59606060" Offset="0.17" /><GradientStop Color="#50393939" Offset="0.27" /><GradientStop Color="#60202020" Offset="0.5" /><GradientStop Color="#50393939" Offset="0.71" /><GradientStop Color="#50606060" Offset="0.83" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
+      - Background:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.65" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.5" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.8" />
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeBright}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderMid60High}" Offset="0.17" /><GradientStop Color="{ThemeResource BorderMid39}" Offset="0.27" /><GradientStop Color="{ThemeResource BorderCore20High}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderMid39}" Offset="0.71" /><GradientStop Color="{ThemeResource BorderMid60}" Offset="0.83" /><GradientStop Color="{ThemeResource SpecEdgeSilver}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=16
       - FontWeight=Medium
@@ -842,11 +852,11 @@ controlStyles:
   - target: RunUX.ResultsListView#ResultsList > * > Grid@CommonStates > * > Grid#ItemHeaderGrid
     styles:
       - CornerRadius=20
-      - Background@PointerOver:=<SolidColorBrush Color="#24FFFFFF" />
-      - Background@Pressed:=<SolidColorBrush Color="#18FFFFFF" />
-      - Background@Selected:=<SolidColorBrush Color="#1EFFFFFF" />
-      - Background@PointerOverSelected:=<SolidColorBrush Color="#2CFFFFFF" />
-      - Background@PressedSelected:=<SolidColorBrush Color="#1CFFFFFF" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource RowItemHoverBg}" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource RowItemPressedBg}" />
+      - Background@Selected:=<SolidColorBrush Color="{ThemeResource RowItemSelectedBg}" />
+      - Background@PointerOverSelected:=<SolidColorBrush Color="{ThemeResource RowItemSelectedHoverBg}" />
+      - Background@PressedSelected:=<SolidColorBrush Color="{ThemeResource RowItemSelectedPressedBg}" />
       - // Result row header surface - frosted glass highlight fill matching LiquidGlass2 states
   - target: RunUX.ResultsListView#ResultsList > * > Button#PreviewButton, RunUX.ResultsListView#ResultsList > * > Button#MoreActionsButton, RunUX.ResultsListView#ResultsList > * > Button#ActionButton, RunUX.ResultsListView#ResultsList > * > Button#AttachButton
     styles:
@@ -856,10 +866,10 @@ controlStyles:
     styles:
       - CornerRadius=25
       - BorderThickness=1
-      - Background:=<SolidColorBrush Color="#28FFFFFF"/>
-      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.6"/>
-      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.75"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#60C1C1C1" /><GradientStop Offset="0.25" Color="#60393939" /><GradientStop Offset="0.75" Color="#60393939" /><GradientStop Offset="1" Color="#60C1C1C1" /></LinearGradientBrush>
+      - Background:=<SolidColorBrush Color="{ThemeResource CircleBtnNormalBg}"/>
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.6"/>
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.75"/>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="{ThemeResource SpecEdgeRowBtn}" /><GradientStop Offset="0.25" Color="{ThemeResource BorderMid39High}" /><GradientStop Offset="0.75" Color="{ThemeResource BorderMid39High}" /><GradientStop Offset="1" Color="{ThemeResource SpecEdgeRowBtn}" /></LinearGradientBrush>
       - RenderTransformOrigin=0.5,0.5
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
@@ -867,7 +877,7 @@ controlStyles:
       - // Circular glass highlight + subtle scale on hover/press for each right-side row icon button
   - target: RunUX.ResultsListView#ResultsList > * > Border#CardSurface, RunUX.ResultsListView#ResultsList > * > Border#CardContent
     styles:
-      - Background:=<SolidColorBrush Color="#39151515" />
+      - Background:=<SolidColorBrush Color="{ThemeResource PinnedListBg}" />
       - BorderBrush:=$fluidBorder
       - BorderThickness=1
       - CornerRadius=25
@@ -880,9 +890,9 @@ controlStyles:
     styles:
       - CornerRadius=16
       - BorderThickness=1
-      - Background:=<SolidColorBrush Color="#24FFFFFF" />
-      - Background@PointerOver:=<SolidColorBrush Color="#38FFFFFF" />
-      - Background@Pressed:=<SolidColorBrush Color="#1AFFFFFF" />
+      - Background:=<SolidColorBrush Color="{ThemeResource RowItemHoverBg}" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource CircleBtnHoverBg}" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource CircleBtnPressedBg}" />
       - BorderBrush:=$fluidBorder
       - RenderTransformOrigin=0.5,0.5
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
@@ -897,9 +907,9 @@ controlStyles:
     styles:
       - CornerRadius=16
       - BorderThickness=1
-      - Background:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.32" />
-      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.48" />
-      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.62" />
+      - Background:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.32" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.48" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.62" />
       - BorderBrush:=$fluidBorder
       - RenderTransformOrigin=0.5,0.5
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
@@ -913,7 +923,7 @@ controlStyles:
   - target: RunUX.ResultsListView#ResultsList > * > Grid#CardFrame
     styles:
       - CornerRadius=25
-      - Background:=<SolidColorBrush Color="#16B0B0B0" />
+      - Background:=<SolidColorBrush Color="{ThemeResource CardFrameBg}" />
       - // Replaces CardFrameFill with a properly rounded frosted container around expanded cards
   - target: RunUX.ResultsListView#ResultsList > * > Border#FlatCardSurfaceFill
     styles:
@@ -927,12 +937,12 @@ controlStyles:
     styles:
       - CornerRadius=25
       - BorderThickness=1
-      - Background:=<SolidColorBrush Color="#24FFFFFF" />
-      - Background@PointerOver:=<SolidColorBrush Color="#38FFFFFF" />
-      - Background@Pressed:=<SolidColorBrush Color="#1AFFFFFF" />
-      - Background@Checked:=<SolidColorBrush Color="#38FFFFFF" />
-      - Background@CheckedPointerOver:=<SolidColorBrush Color="#48FFFFFF" />
-      - Background@CheckedPressed:=<SolidColorBrush Color="#24FFFFFF" />
+      - Background:=<SolidColorBrush Color="{ThemeResource RowItemHoverBg}" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource CircleBtnHoverBg}" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource CircleBtnPressedBg}" />
+      - Background@Checked:=<SolidColorBrush Color="{ThemeResource CircleBtnHoverBg}" />
+      - Background@CheckedPointerOver:=<SolidColorBrush Color="{ThemeResource CircleBtnCheckedHoverBg}" />
+      - Background@CheckedPressed:=<SolidColorBrush Color="{ThemeResource RowItemHoverBg}" />
       - BorderBrush:=$fluidBorder
       - RenderTransformOrigin=0.5,0.5
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
@@ -950,9 +960,9 @@ controlStyles:
       - CornerRadius=14
       - BorderThickness=1
       - Padding=10,2,10,3.5
-      - Background:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.45" />
-      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.6" />
-      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.75" />
+      - Background:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.45" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.6" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.75" />
       - BorderBrush:=$fluidBorder
       - Margin:=0,0,4,0
       - RenderTransformOrigin=0.5,0.5
@@ -962,27 +972,292 @@ controlStyles:
       - // Accent glass pill fill and hover/press bounce for clickable file paths inside expanded cards
   
 themeResourceVariables:
+  - AccentColor@Dark={ThemeResource SystemAccentColorLight1}
+  - AccentColor@Light={ThemeResource SystemAccentColorDark1}
+  - HoverGlassTint@Dark={ThemeResource SystemChromeMediumColor}
+  - HoverGlassTint@Light=#1C181E26
+  - SubtleFillColorSecondary@Light=#14181E26
+  - SubtleFillColorTertiary@Light=#22181E26
+  - StartItemHoverBg@Dark={ThemeResource ControlFillColorDefault}
+  - StartItemHoverBg@Light=#32EEF2F8
+  - StartItemPressedBg@Dark={ThemeResource ControlFillColorSecondary}
+  - StartItemPressedBg@Light=#22DCE2EC
+  - StartItemSelectedBg@Dark={ThemeResource ControlFillColorDefault}
+  - StartItemSelectedBg@Light=#3CEEF2F8
+  - ControlFillColorDefault@Light=#32EEF2F8
+  - ControlFillColorSecondary@Light=#28DCE2EC
+  - ControlFillColorTertiary@Light=#1ED0D7E2
+  - WinSBorderTop@Dark=#70C1C1C1
+  - WinSBorderTop@Light=#D9FFFFFF
+  - MainGlassBg@Dark=#1A000000
+  - MainGlassBg@Light=#1CEEF2F6
+  - FolderFlyoutGlassBg@Dark=#0D000000
+  - FolderFlyoutGlassBg@Light=#10EEF2F6
+  - TitlePillGlassBg@Dark=#10151515
+  - TitlePillGlassBg@Light=#24E4E8EE
+  - BottomTrayGlassBg@Dark=#3E4A4A4A
+  - BottomTrayGlassBg@Light=#30DCE2EA
+  - SearchPageGlassBg@Dark=#1F000000
+  - SearchPageGlassBg@Light=#1AEAF0F6
+  - DropShadowTint@Dark=#100F0F0F
+  - DropShadowTint@Light=#18000000
+  - TextBoxGlassBg@Dark=#15151515
+  - TextBoxGlassBg@Light=#28E2E6EC
+  - DropDownGlassBg@Dark=#20151515
+  - DropDownGlassBg@Light=#26DFE4EC
+  - CategoryFlyoutBg@Dark=#50202020
+  - CategoryFlyoutBg@Light=#4CE8ECF2
+  - FolderTileNormalBg@Dark=#10909090
+  - FolderTileNormalBg@Light=#20DFE4EC
+  - FolderTileHoverBg@Dark=#19FFFFFF
+  - FolderTileHoverBg@Light=#38FFFFFF
+  - PinnedListBg@Dark=#39151515
+  - PinnedListBg@Light=#24D8DEE8
+  - SecondaryBtnBg@Dark=#25FFFFFF
+  - SecondaryBtnBg@Light=#2CE4E8EE
+  - SecondaryBtnBorder@Dark=#20FFFFFF
+  - SecondaryBtnBorder@Light=#2E1C2026
+  - SearchBoxGlassBg@Dark=#19292929
+  - SearchBoxGlassBg@Light=#24DFE4EC
+  - SearchPageBoxGlassBg@Dark=#193A3A3A
+  - SearchPageBoxGlassBg@Light=#28DCE2EA
+  - FolderPlateBg@Dark=#103A3A3A
+  - FolderPlateBg@Light=#22DCE2EA
+  - AccountFlyoutGlassBg@Dark=#353A3A3A
+  - AccountFlyoutGlassBg@Light=#3CE4E8EE
+  - DeviceOpsBg@Dark=#49292929
+  - DeviceOpsBg@Light=#2CD8DEE8
+  - SliderThumbBg@Dark=#30CCCCCC
+  - SliderThumbBg@Light=#88F5F7FA
+  - WinSGlassBg@Dark=#20202020
+  - WinSGlassBg@Light=#6BE8EDF5
+  - WinSFallbackBg@Dark=#E6181818
+  - WinSFallbackBg@Light=#D8E8ECF2
+  - CardFrameBg@Dark=#16B0B0B0
+  - CardFrameBg@Light=#1AD8DEE8
+  - FlatCardSurfaceBg@Dark=#2D151515
+  - FlatCardSurfaceBg@Light=#24DCE2EA
+  - FlatCardSurfaceHoverBg@Dark=#40202020
+  - FlatCardSurfaceHoverBg@Light=#34D0D7E2
+  - CardSurfaceBorder@Dark=#35B5B5B5
+  - CardSurfaceBorder@Light=#301E242C
+  - SearchCavityTop@Dark=#6F000000
+  - SearchCavityTop@Light=#24000000
+  - SearchCavityUpperMid@Dark=#40000000
+  - SearchCavityUpperMid@Light=#14000000
+  - SearchCavityMid@Dark=#30000000
+  - SearchCavityMid@Light=#0A000000
+  - SearchCavityLowerMid@Dark=#10000000
+  - SearchCavityLowerMid@Light=#04000000
+  - ComposerCavityTop@Dark=#A0000000
+  - ComposerCavityTop@Light=#18000000
+  - ComposerCavityUpperMid@Dark=#60000000
+  - ComposerCavityUpperMid@Light=#0D000000
+  - ComposerCavityLowerMid@Dark=#29000000
+  - ComposerCavityLowerMid@Light=#04000000
+  - RowItemHoverBg@Dark=#24FFFFFF
+  - RowItemHoverBg@Light=#14181E26
+  - RowItemPressedBg@Dark=#18FFFFFF
+  - RowItemPressedBg@Light=#22181E26
+  - RowItemSelectedBg@Dark=#1EFFFFFF
+  - RowItemSelectedBg@Light=#1C181E26
+  - RowItemSelectedHoverBg@Dark=#2CFFFFFF
+  - RowItemSelectedHoverBg@Light=#26181E26
+  - RowItemSelectedPressedBg@Dark=#1CFFFFFF
+  - RowItemSelectedPressedBg@Light=#2E181E26
+  - ComposerSelectedBg@Dark=#29FFFFFF
+  - ComposerSelectedBg@Light=#1C181E26
+  - ComposerSelectedHoverBg@Dark=#33FFFFFF
+  - ComposerSelectedHoverBg@Light=#26181E26
+  - CircleBtnNormalBg@Dark=#28FFFFFF
+  - CircleBtnNormalBg@Light=#28E2E6EE
+  - CircleBtnHoverBg@Dark=#38FFFFFF
+  - CircleBtnHoverBg@Light=#22181E26
+  - CircleBtnPressedBg@Dark=#1AFFFFFF
+  - CircleBtnPressedBg@Light=#30181E26
+  - CircleBtnCheckedHoverBg@Dark=#48FFFFFF
+  - CircleBtnCheckedHoverBg@Light=#34181E26
+  - PrimaryCmdBg@Dark=#26FFFFFF
+  - PrimaryCmdBg@Light=#2CE2E6EE
+  - PrimaryCmdFg@Dark=#FFFFFFFF
+  - PrimaryCmdFg@Light={ThemeResource TextOnAccentFillColorPrimary}
+  - PrimaryCmdFgPressed@Dark=#D0FFFFFF
+  - PrimaryCmdFgPressed@Light={ThemeResource TextOnAccentFillColorSecondary}
+  - MainBorderEdge@Dark=#70909090
+  - MainBorderEdge@Light=#8CFFFFFF
+  - MainBorderCore@Dark=#10404040
+  - MainBorderCore@Light=#2620242C
+  - BorderBrush2Tint@Dark=#909090
+  - BorderBrush2Tint@Light=#D8DEE8
+  - FluidBorderTop@Dark=#2FFFFFFF
+  - FluidBorderTop@Light=#8CFFFFFF
+  - FluidBorderMid1@Dark=#1AFFFFFF
+  - FluidBorderMid1@Light=#38FFFFFF
+  - FluidBorderMid2@Dark=#1AF0F0F0
+  - FluidBorderMid2@Light=#201E242C
+  - FluidBorderBottom@Dark=#2F707070
+  - FluidBorderBottom@Light=#2C1E242C
+  - FluidBorderSelTop@Dark=#3FFFFFFF
+  - FluidBorderSelTop@Light=#A6FFFFFF
+  - FluidBorderSelBottom@Dark=#3F707070
+  - FluidBorderSelBottom@Light=#381E242C
+  - StartItemBorderTop@Dark=#2FFFFFFF
+  - StartItemBorderTop@Light=#50FFFFFF
+  - StartItemBorderMid1@Dark=#1AFFFFFF
+  - StartItemBorderMid1@Light=#20FFFFFF
+  - StartItemBorderMid2@Dark=#1AF0F0F0
+  - StartItemBorderMid2@Light=#201E242C
+  - StartItemBorderBottom@Dark=#2F707070
+  - StartItemBorderBottom@Light=#201E242C
+  - InnerBevelLightEdge@Dark=#10101010
+  - InnerBevelLightEdge@Light=#16000000
+  - InnerBevelEdge@Dark=#19101010
+  - InnerBevelEdge@Light=#1C000000
+  - InnerBevelCore@Dark=#30101010
+  - InnerBevelCore@Light=#2C000000
+  - InnerBevelDeepCore@Dark=#60101010
+  - InnerBevelDeepCore@Light=#3A000000
+  - SpecEdgeBright@Dark=#70D3D3D3
+  - SpecEdgeBright@Light=#94FFFFFF
+  - SpecEdgeSilver@Dark=#70C1C1C1
+  - SpecEdgeSilver@Light=#85FFFFFF
+  - SpecEdgeSilverAlt@Dark=#70C3C3C3
+  - SpecEdgeSilverAlt@Light=#D9FFFFFF
+  - SpecEdgeSoftSilver@Dark=#70B0B0B0
+  - SpecEdgeSoftSilver@Light=#7AFFFFFF
+  - SpecEdgeWhite@Dark=#90FFFFFF
+  - SpecEdgeWhite@Light=#A6FFFFFF
+  - SpecEdgeFolderTop@Dark=#69B5B5B5
+  - SpecEdgeFolderTop@Light=#8EFFFFFF
+  - SpecEdgePillTop@Dark=#5FBFBFBF
+  - SpecEdgePillTop@Light=#85FFFFFF
+  - SpecEdgePillBot@Dark=#5FB5B5B5
+  - SpecEdgePillBot@Light=#78FFFFFF
+  - SpecEdgeMidBright@Dark=#58BFBFBF
+  - SpecEdgeMidBright@Light=#80FFFFFF
+  - SpecEdgeMidSilver@Dark=#58B5B5B5
+  - SpecEdgeMidSilver@Light=#78FFFFFF
+  - SpecEdgeMidSoft@Dark=#58B1B1B1
+  - SpecEdgeMidSoft@Light=#73FFFFFF
+  - SpecEdgeMidAlt@Dark=#58AFAFAF
+  - SpecEdgeMidAlt@Light=#73FFFFFF
+  - SpecEdgeFlyoutBot@Dark=#55C3C3C3
+  - SpecEdgeFlyoutBot@Light=#75FFFFFF
+  - SpecEdgeSubtleBot@Dark=#50ACACAC
+  - SpecEdgeSubtleBot@Light=#6EFFFFFF
+  - SpecEdgeSoft@Dark=#49D3D3D3
+  - SpecEdgeSoft@Light=#6BFFFFFF
+  - SpecEdgeGentleTop@Dark=#40B5B5B5
+  - SpecEdgeGentleTop@Light=#6BFFFFFF
+  - SpecEdgeGentleMid@Dark=#40B1B1B1
+  - SpecEdgeGentleMid@Light=#66FFFFFF
+  - SpecEdgeGentleBot@Dark=#40ACACAC
+  - SpecEdgeGentleBot@Light=#61FFFFFF
+  - SpecEdgeRowBtn@Dark=#60C1C1C1
+  - SpecEdgeRowBtn@Light=#82FFFFFF
+  - CmdBorderTop@Dark=#55FFFFFF
+  - CmdBorderTop@Light=#85FFFFFF
+  - CmdBorderMid@Dark=#20FFFFFF
+  - CmdBorderMid@Light=#241E242C
+  - CmdBorderBot@Dark=#45B0B0B0
+  - CmdBorderBot@Light=#66FFFFFF
+  - CmdBorderHoverTop@Dark=#75FFFFFF
+  - CmdBorderHoverTop@Light=#A0FFFFFF
+  - CmdBorderHoverMid@Dark=#30FFFFFF
+  - CmdBorderHoverMid@Light=#301E242C
+  - CmdBorderHoverBot@Dark=#60D0D0D0
+  - CmdBorderHoverBot@Light=#80FFFFFF
+  - BorderMid69@Dark=#50696969
+  - BorderMid69@Light=#2E242A32
+  - BorderMid60High@Dark=#59606060
+  - BorderMid60High@Light=#32242A32
+  - BorderMid60@Dark=#50606060
+  - BorderMid60@Light=#2A242A32
+  - BorderMid40High@Dark=#69404040
+  - BorderMid40High@Light=#341C2026
+  - BorderMid40@Dark=#50404040
+  - BorderMid40@Light=#281C2026
+  - BorderMid40Soft@Dark=#40404040
+  - BorderMid40Soft@Light=#221C2026
+  - BorderMid3C@Dark=#653C3C3C
+  - BorderMid3C@Light=#381C2026
+  - BorderMid39High@Dark=#60393939
+  - BorderMid39High@Light=#321C2026
+  - BorderMid39Med@Dark=#59393939
+  - BorderMid39Med@Light=#2E1C2026
+  - BorderMid39@Dark=#50393939
+  - BorderMid39@Light=#2A1C2026
+  - BorderMid30High@Dark=#60303030
+  - BorderMid30High@Light=#85D4DCE8
+  - BorderMid30@Dark=#50303030
+  - BorderMid30@Light=#2A1A1E24
+  - BorderMid30Soft@Dark=#10303030
+  - BorderMid30Soft@Light=#1C1A1E24
+  - BorderMid69Soft@Dark=#10696969
+  - BorderMid69Soft@Light=#1E242A32
+  - BorderCore29@Dark=#60292929
+  - BorderCore29@Light=#36181C22
+  - BorderCore25@Dark=#50252525
+  - BorderCore25@Light=#2C20262E
+  - BorderCore20High@Dark=#60202020
+  - BorderCore20High@Light=#36181C22
+  - BorderCore20@Dark=#50202020
+  - BorderCore20@Light=#30181C22
+  - BorderCore19@Dark=#60191919
+  - BorderCore19@Light=#34181C22
+  - BorderCore10High@Dark=#70101010
+  - BorderCore10High@Light=#5CA6B0BE
+  - BorderCore10@Dark=#50101010
+  - BorderCore10@Light=#3214181E
+  - BorderCore05Deep@Dark=#3F050505
+  - BorderCore05Deep@Light=#2E14181E
+  - BorderCore05Med@Dark=#2F050505
+  - BorderCore05Med@Light=#2814181E
+  - BorderCore05Low@Dark=#21050505
+  - BorderCore05Low@Light=#2414181E
+  - BorderCore05Soft@Dark=#1F050505
+  - BorderCore05Soft@Light=#2214181E
+  - BorderCore05Light@Dark=#1B050505
+  - BorderCore05Light@Light=#2014181E
+  - BorderCore05Subtle@Dark=#15050505
+  - BorderCore05Subtle@Light=#1C14181E
+  - BorderCore05Faint@Dark=#10050505
+  - BorderCore05Faint@Light=#1814181E
+  - BorderCore04Max@Dark=#90040404
+  - BorderCore04Max@Light=#4214181E
+  - BorderCore04Deep@Dark=#6F040404
+  - BorderCore04Deep@Light=#3A14181E
+  - BorderCore04High@Dark=#5F040404
+  - BorderCore04High@Light=#3414181E
+  - BorderCore04Med@Dark=#59040404
+  - BorderCore04Med@Light=#3014181E
+  - BorderCore04Mid@Dark=#50040404
+  - BorderCore04Mid@Light=#2C14181E
+  - BorderCore04Soft@Dark=#40040404
+  - BorderCore04Soft@Light=#2614181E
+  - BorderCore04Faint@Dark=#10040404
+  - BorderCore04Faint@Light=#1C14181E
   - ComposerListViewItemBackground:=<SolidColorBrush Color="Transparent" />
-  - ComposerListViewItemBackgroundPointerOver:=<SolidColorBrush Color="#24FFFFFF" />
-  - ComposerListViewItemBackgroundPressed:=<SolidColorBrush Color="#18FFFFFF" />
-  - ComposerListViewItemBackgroundSelected:=<SolidColorBrush Color="#29FFFFFF" />
-  - ComposerListViewItemBackgroundSelectedPointerOver:=<SolidColorBrush Color="#33FFFFFF" />
+  - ComposerListViewItemBackgroundPointerOver:=<SolidColorBrush Color="{ThemeResource RowItemHoverBg}" />
+  - ComposerListViewItemBackgroundPressed:=<SolidColorBrush Color="{ThemeResource RowItemPressedBg}" />
+  - ComposerListViewItemBackgroundSelected:=<SolidColorBrush Color="{ThemeResource ComposerSelectedBg}" />
+  - ComposerListViewItemBackgroundSelectedPointerOver:=<SolidColorBrush Color="{ThemeResource ComposerSelectedHoverBg}" />
   - ComposerListViewItemBorderBrush:=<SolidColorBrush Color="Transparent" />
-  - ComposerListViewItemBorderBrushPointerOver:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#2FFFFFFF" /><GradientStop Offset="0.2" Color="#1AFFFFFF" /><GradientStop Offset="0.65" Color="#1AF0F0F0" /><GradientStop Offset="1" Color="#2F707070" /></LinearGradientBrush>
-  - ComposerListViewItemBorderBrushSelected:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#3FFFFFFF" /><GradientStop Offset="0.2" Color="#1AFFFFFF" /><GradientStop Offset="0.65" Color="#1AF0F0F0" /><GradientStop Offset="1" Color="#3F707070" /></LinearGradientBrush>
-  - ComposerListViewItemSelectionPillBrush:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" />
-  - ComposerPrimaryCommandBackground:=<SolidColorBrush Color="#26FFFFFF" />
-  - ComposerPrimaryCommandBackgroundPointerOver:=<SolidColorBrush Color="#38FFFFFF" />
-  - ComposerPrimaryCommandBackgroundPressed:=<SolidColorBrush Color="#18FFFFFF" />
-  - ComposerPrimaryCommandBorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#55FFFFFF" /><GradientStop Offset="0.5" Color="#20FFFFFF" /><GradientStop Offset="1" Color="#45B0B0B0" /></LinearGradientBrush>
-  - ComposerPrimaryCommandBorderBrushPointerOver:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#75FFFFFF" /><GradientStop Offset="0.5" Color="#30FFFFFF" /><GradientStop Offset="1" Color="#60D0D0D0" /></LinearGradientBrush>
-  - ComposerPrimaryCommandForeground:=<SolidColorBrush Color="#FFFFFFFF" />
-  - ComposerPrimaryCommandForegroundPointerOver:=<SolidColorBrush Color="#FFFFFFFF" />
-  - ComposerPrimaryCommandForegroundPressed:=<SolidColorBrush Color="#D0FFFFFF" />
-  - ComposerCardSurfaceBrush:=<SolidColorBrush Color="#39151515" />
-  - ComposerFlatCardSurfaceBrush:=<SolidColorBrush Color="#2D151515" />
-  - ComposerFlatCardSurfaceBrushPointerOver:=<SolidColorBrush Color="#40202020" />
-  - ComposerCardSurfaceBorderBrush:=<SolidColorBrush Color="#35B5B5B5" />
+  - ComposerListViewItemBorderBrushPointerOver:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="{ThemeResource FluidBorderTop}" /><GradientStop Offset="0.2" Color="{ThemeResource FluidBorderMid1}" /><GradientStop Offset="0.65" Color="{ThemeResource FluidBorderMid2}" /><GradientStop Offset="1" Color="{ThemeResource FluidBorderBottom}" /></LinearGradientBrush>
+  - ComposerListViewItemBorderBrushSelected:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="{ThemeResource FluidBorderSelTop}" /><GradientStop Offset="0.2" Color="{ThemeResource FluidBorderMid1}" /><GradientStop Offset="0.65" Color="{ThemeResource FluidBorderMid2}" /><GradientStop Offset="1" Color="{ThemeResource FluidBorderSelBottom}" /></LinearGradientBrush>
+  - ComposerListViewItemSelectionPillBrush:=<SolidColorBrush Color="{ThemeResource AccentColor}" />
+  - ComposerPrimaryCommandBackground:=<SolidColorBrush Color="{ThemeResource PrimaryCmdBg}" />
+  - ComposerPrimaryCommandBackgroundPointerOver:=<SolidColorBrush Color="{ThemeResource CircleBtnHoverBg}" />
+  - ComposerPrimaryCommandBackgroundPressed:=<SolidColorBrush Color="{ThemeResource RowItemPressedBg}" />
+  - ComposerPrimaryCommandBorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="{ThemeResource CmdBorderTop}" /><GradientStop Offset="0.5" Color="{ThemeResource CmdBorderMid}" /><GradientStop Offset="1" Color="{ThemeResource CmdBorderBot}" /></LinearGradientBrush>
+  - ComposerPrimaryCommandBorderBrushPointerOver:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="{ThemeResource CmdBorderHoverTop}" /><GradientStop Offset="0.5" Color="{ThemeResource CmdBorderHoverMid}" /><GradientStop Offset="1" Color="{ThemeResource CmdBorderHoverBot}" /></LinearGradientBrush>
+  - ComposerPrimaryCommandForeground:=<SolidColorBrush Color="{ThemeResource PrimaryCmdFg}" />
+  - ComposerPrimaryCommandForegroundPointerOver:=<SolidColorBrush Color="{ThemeResource PrimaryCmdFg}" />
+  - ComposerPrimaryCommandForegroundPressed:=<SolidColorBrush Color="{ThemeResource PrimaryCmdFgPressed}" />
+  - ComposerCardSurfaceBrush:=<SolidColorBrush Color="{ThemeResource PinnedListBg}" />
+  - ComposerFlatCardSurfaceBrush:=<SolidColorBrush Color="{ThemeResource FlatCardSurfaceBg}" />
+  - ComposerFlatCardSurfaceBrushPointerOver:=<SolidColorBrush Color="{ThemeResource FlatCardSurfaceHoverBg}" />
+  - ComposerCardSurfaceBorderBrush:=<SolidColorBrush Color="{ThemeResource CardSurfaceBorder}" />
 webContentStyles:
   - target: '*'
     styles:
@@ -1227,5 +1502,95 @@ webContentStyles:
       - 'background-color: color-mix(in srgb, AccentColor 58%, transparent) !important'
       - 'border: 1px solid color-mix(in srgb, AccentColor 85%, rgba(255, 255, 255, 0.55)) !important'
       - // Deeper accent click state for "Open" and "Options v" buttons
+  # === Light Mode Overrides for Classic Search (webContentStyles) ===
+  - target: .lightTheme .zeroInput19H1 [role="heading"]:not(.groupHeader):not(.groupTitle):not(:has([role="heading"])), .lightTheme .zeroInput19H1 h2, .lightTheme .zeroInput19H1 .headerTitle, .lightTheme .zeroInput19H1 .recentHeader
+    styles:
+      - 'background-color: rgba(226, 231, 238, 0.30) !important'
+      - 'border: 1.5px solid rgba(20, 24, 32, 0.18) !important'
+      - 'color: #16181D !important'
+      - // Light mode macOS 27 clear cool-glass pill for "Recent searches"
+  - target: html.lightTheme body .suggestion:not(.groupHeader):hover, html.lightTheme body .suggestion:not(.groupHeader)[aria-selected="true"], html.lightTheme body .suggestion:not(.groupHeader).selected, html.lightTheme body .suggestion:not(.groupHeader).active, html body.lightTheme .suggestion:not(.groupHeader):hover, html body.lightTheme .suggestion:not(.groupHeader)[aria-selected="true"], html body.lightTheme .suggestion:not(.groupHeader).selected, html body.lightTheme .suggestion:not(.groupHeader).active
+    styles:
+      - 'box-shadow: inset 0 0 0 100px rgba(24, 30, 38, 0.08) !important'
+      - 'background: rgba(24, 30, 38, 0.06) !important'
+      - 'background-color: rgba(24, 30, 38, 0.06) !important'
+      - 'border: 1px solid rgba(24, 30, 38, 0.18) !important'
+      - // Light mode macOS 27 translucent cool-slate hover & selection highlight
+  - target: .lightTheme li.rightHeaderButtons, .lightTheme li.rightHeaderButtons.itemTooltip
+    styles:
+      - 'background-color: rgba(226, 231, 238, 0.28) !important'
+      - 'border: 1px solid rgba(20, 24, 32, 0.18) !important'
+      - // Light mode clear glass top-right account/options & search settings gear buttons
+  - target: .lightTheme li.rightHeaderButtons:hover, .lightTheme li.rightHeaderButtons.itemTooltip:hover
+    styles:
+      - 'background-color: rgba(24, 30, 38, 0.12) !important'
+      - 'border: 1px solid rgba(20, 24, 32, 0.26) !important'
+      - // Light mode hover state for top-right search header buttons
+  - target: '.lightTheme .contextMenu, .lightTheme ul.contextMenu, .lightTheme [role="menu"], .lightTheme #qfPreviewPane [role="menu"], .lightTheme #localPane [role="menu"]'
+    styles:
+      - 'background: rgba(238, 241, 246, 0.56) !important'
+      - 'background-color: rgba(238, 241, 246, 0.62) !important'
+      - 'backdrop-filter: blur(18px) saturate(160%) !important'
+      - 'border: 1px solid rgba(20, 24, 32, 0.18) !important'
+      - 'box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16) !important'
+      - // Light mode macOS 27 translucent Liquid Glass for right-click menus and Options dropdown
+  - target: '.lightTheme .contextMenu li, .lightTheme ul.contextMenu li, .lightTheme .contextMenu [role="menuitem"], .lightTheme .contextMenu button, .lightTheme [role="menu"] li, .lightTheme [role="menu"] [role="menuitem"], .lightTheme [role="menu"] button'
+    styles:
+      - 'color: #16181D !important'
+      - // Light mode dark text inside right-click and Options menus
+  - target: '.lightTheme .contextMenu li:hover, .lightTheme .contextMenu li.selected, .lightTheme ul.contextMenu li:hover, .lightTheme ul.contextMenu li.selected, .lightTheme .contextMenu [role="menuitem"]:hover, .lightTheme .contextMenu button:hover, .lightTheme [role="menu"] li:hover, .lightTheme [role="menu"] [role="menuitem"]:hover, .lightTheme [role="menu"] button:hover'
+    styles:
+      - 'background: rgba(24, 30, 38, 0.10) !important'
+      - 'background-color: rgba(24, 30, 38, 0.10) !important'
+      - 'border: 1px solid rgba(24, 30, 38, 0.16) !important'
+      - // Light mode hover pill inside right-click and Options menus
+  - target: .lightTheme .groupContainer:first-of-type .groupTitle, .lightTheme .groupContainer:nth-of-type(2) .groupTitle, .lightTheme div[data-region="TopApps"] .groupTitle, .lightTheme .groupContainer:nth-of-type(3) .groupTitle
+    styles:
+      - 'background-color: rgba(226, 231, 238, 0.30) !important'
+      - 'border: 1.5px solid rgba(20, 24, 32, 0.18) !important'
+      - 'color: #16181D !important'
+      - // Light mode clear cool-glass group header pills
+  - target: .lightTheme .groupContainer:nth-of-type(2) .suggestion
+    styles:
+      - 'background-color: rgba(220, 226, 234, 0.24) !important'
+      - 'border: 1.2px solid rgba(20, 24, 32, 0.16) !important'
+      - // Light mode translucent glass search results beneath "Settings" section
+  - target: .lightTheme div[data-region="TopApps"] .suggestion, .lightTheme .groupContainer:nth-of-type(3) .suggestion
+    styles:
+      - 'background-color: rgba(220, 226, 234, 0.22) !important'
+      - 'border: 1px solid rgba(20, 24, 32, 0.16) !important'
+      - // Light mode translucent glass search results beneath "Folders" section
+  - target: .lightTheme .groupContainer:nth-of-type(2) .suggsList, .lightTheme div[data-region="QuickActionList"] .suggsList, .lightTheme div[data-region="TrendingWebSearches"] .suggsList
+    styles:
+      - 'background-color: rgba(216, 222, 232, 0.22) !important'
+      - 'border: 1px solid rgba(20, 24, 32, 0.20) !important'
+      - // Light mode clear glass container holding search results beneath "Settings" section
+  - target: '.lightTheme #qfPreviewPane .actionItem__container, .lightTheme #localPane .actionItem__container, .lightTheme #qfPreviewPane .sectionItem, .lightTheme #localPane .sectionItem, .lightTheme #qfPreviewPane li button, .lightTheme #localPane li button, .lightTheme #qfPreviewPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]), .lightTheme #localPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]), .lightTheme #qfPreviewPane button:has(.iconContainer):not(.appButton):not([aria-haspopup]):not([aria-expanded]), .lightTheme #localPane button:has(.iconContainer):not(.appButton):not([aria-haspopup]):not([aria-expanded]), .lightTheme #localPane.previewContainer .expanderContainer button'
+    styles:
+      - 'background-color: rgba(222, 228, 236, 0.26) !important'
+      - 'border: 1px solid rgba(20, 24, 32, 0.16) !important'
+      - 'color: #16181D !important'
+      - // Light mode clear glass for "Actions" / "Pinned" rows and expander circle
+  - target: '.lightTheme #qfPreviewPane .actionItem__container:hover, .lightTheme #localPane .actionItem__container:hover, .lightTheme #qfPreviewPane .sectionItem:hover, .lightTheme #localPane .sectionItem:hover, .lightTheme #qfPreviewPane li button:hover, .lightTheme #localPane li button:hover, .lightTheme #qfPreviewPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, .lightTheme #localPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, .lightTheme #qfPreviewPane button:has(.iconContainer):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, .lightTheme #localPane button:has(.iconContainer):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, .lightTheme #localPane.previewContainer .expanderContainer button:hover'
+    styles:
+      - 'background-color: rgba(24, 30, 38, 0.10) !important'
+      - 'border: 1px solid rgba(20, 24, 32, 0.24) !important'
+      - // Light mode hover for "Actions" / "Pinned" rows and expander circle
+  - target: 'html.lightTheme body #qfPreviewPane .appButton, html.lightTheme body #localPane .appButton, html.lightTheme body #qfPreviewPane button[aria-haspopup], html.lightTheme body #localPane button[aria-haspopup], html.lightTheme body #qfPreviewPane button[aria-expanded], html.lightTheme body #localPane button[aria-expanded], html body.lightTheme #qfPreviewPane .appButton, html body.lightTheme #localPane .appButton, html body.lightTheme #qfPreviewPane button[aria-haspopup], html body.lightTheme #localPane button[aria-haspopup], html body.lightTheme #qfPreviewPane button[aria-expanded], html body.lightTheme #localPane button[aria-expanded], .lightTheme #qfPreviewPane button:not(.expanderButton):not([role="menuitem"]):not(.menuItem):not(:has(img)):not(:has(.iconContainer)), .lightTheme #localPane button:not(.expanderButton):not([role="menuitem"]):not(.menuItem):not(:has(img)):not(:has(.iconContainer))'
+    styles:
+      - 'background-color: color-mix(in srgb, AccentColor 24%, rgba(226, 231, 238, 0.28)) !important'
+      - 'border: 1px solid color-mix(in srgb, AccentColor 55%, rgba(20, 24, 32, 0.18)) !important'
+      - 'color: #16181D !important'
+      - // Light mode accent glass for "Open" and "Options v" buttons
+  - target: 'html.lightTheme body #qfPreviewPane .appButton:hover, html.lightTheme body #localPane .appButton:hover, html.lightTheme body #qfPreviewPane button[aria-haspopup]:hover, html.lightTheme body #localPane button[aria-haspopup]:hover, html.lightTheme body #qfPreviewPane button[aria-expanded]:hover, html.lightTheme body #localPane button[aria-expanded]:hover, html body.lightTheme #qfPreviewPane .appButton:hover, html body.lightTheme #localPane .appButton:hover, html body.lightTheme #qfPreviewPane button[aria-haspopup]:hover, html body.lightTheme #localPane button[aria-haspopup]:hover, html body.lightTheme #qfPreviewPane button[aria-expanded]:hover, html body.lightTheme #localPane button[aria-expanded]:hover, .lightTheme #qfPreviewPane button:not(.expanderButton):not([role="menuitem"]):not(.menuItem):not(:has(img)):not(:has(.iconContainer)):hover, .lightTheme #localPane button:not(.expanderButton):not([role="menuitem"]):not(.menuItem):not(:has(img)):not(:has(.iconContainer)):hover'
+    styles:
+      - 'background-color: color-mix(in srgb, AccentColor 36%, rgba(226, 231, 238, 0.34)) !important'
+      - 'border: 1px solid color-mix(in srgb, AccentColor 70%, rgba(20, 24, 32, 0.22)) !important'
+      - // Light mode hover state for "Open" and "Options v" buttons
+  - target: 'html.lightTheme body #qfPreviewPane .appButton:active, html.lightTheme body #localPane .appButton:active, html.lightTheme body #qfPreviewPane button[aria-haspopup]:active, html.lightTheme body #localPane button[aria-haspopup]:active, html.lightTheme body #qfPreviewPane button[aria-expanded]:active, html.lightTheme body #localPane button[aria-expanded]:active, html body.lightTheme #qfPreviewPane .appButton:active, html body.lightTheme #localPane .appButton:active, html body.lightTheme #qfPreviewPane button[aria-haspopup]:active, html body.lightTheme #localPane button[aria-haspopup]:active, html body.lightTheme #qfPreviewPane button[aria-expanded]:active, html body.lightTheme #localPane button[aria-expanded]:active, .lightTheme #qfPreviewPane button:not(.expanderButton):not([role="menuitem"]):not(.menuItem):not(:has(img)):not(:has(.iconContainer)):active, .lightTheme #localPane button:not(.expanderButton):not([role="menuitem"]):not(.menuItem):not(:has(img)):not(:has(.iconContainer)):active'
+    styles:
+      - 'background-color: color-mix(in srgb, AccentColor 50%, rgba(226, 231, 238, 0.36)) !important'
+      - 'border: 1px solid color-mix(in srgb, AccentColor 85%, rgba(20, 24, 32, 0.26)) !important'
+      - // Light mode active state for "Open" and "Options v" buttons
 ```
 </details>
