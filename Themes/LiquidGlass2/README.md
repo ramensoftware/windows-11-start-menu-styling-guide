@@ -3,10 +3,15 @@
 **Author**: [MohsinHasanPc](https://github.com/mohsinhasanpc)
 
 ![Screenshot](screenshot.png)
+![Screenshot](screenshotwhite.png)
 ![Screenshot](searchscreenshot.png)
+![Screenshot](searchscreenshotwhite.png)
+![Screenshot](searchscreenshotnewer.png)
+![Screenshot](searchscreenshotnewerwhite.png)
+
 
 > [!IMPORTANT]
-> Tested on Windows build 26300.10075, the latest version at the time of writing.
+> Tested on Windows build 26300.10253, the latest version at the time of writing.
 > This theme is designed for the [redesigned Windows 11 Start menu](https://microsoft.design/articles/start-fresh-redesigning-windows-start-menu/) that is available on version 24H2 and later.
 
 > [!NOTE]
