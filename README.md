@@ -176,7 +176,7 @@ imported manually. For details, see their respective README files.
 | ---- | ----------
 | [ModernStartMenu](Themes/ModernStartMenu/README.md) | [![ModernStartMenu](Themes/ModernStartMenu/screenshot-small.png)](Themes/ModernStartMenu/screenshot.png)
 | [Hybrid](Themes/Hybrid/README.md) | [![Hybrid](Themes/Hybrid/screenshot-small.png)](Themes/Hybrid/screenshot.png)
-| [FluentStartMenu](Themes/FlyoutStartMenu%20%26%20FluentStartMenu/README.md) | [![FluentStartMenu](Themes/FlyoutStartMenu%20%26%20FluentStartMenu/screenshot-small1.png)](Themes/FlyoutStartMenu%20%26%20FluentStartMenu/screenshot1.png)
+| [FluentStartMenu](Themes/FlyoutStartMenu%20%26%20FluentStartMenu/README.md) | [![FluentStartMenu](Themes/FlyoutStartMenu%20%26%20FluentStartMenu/screenshot-small2.png)](Themes/FlyoutStartMenu%20%26%20FluentStartMenu/screenshot2.png)
 
 ## Troubleshooting
 
