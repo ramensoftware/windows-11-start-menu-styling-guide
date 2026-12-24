@@ -3501,9 +3501,6 @@ webContentCustomJs: ''
 ## Credits
 
 Credits for all the people that inspired me & helped me make this theme:
-
-<details>
-<summary>Full credit list (click to expand)</summary>
   - [m417z](https://github.com/m417z) - for creating the mod & SideBySide layout.
   - [Nimai-HK](https://github.com/Nimai-HK) - helped me improved the theme.
   - [Lockframe](https://github.com/Lockframe) - helped me improved the theme.
@@ -3516,4 +3513,3 @@ Credits for all the people that inspired me & helped me make this theme:
   - [ndrew6075](https://github.com/ndrew6075) - for the inspiration & helping me make the win 10 start menu.
   - [MohsinHasanPc](https://github.com/mohsinhasanpc) - for helping me get more targets.
   - [AromaKitsune](https://github.com/AromaKitsune) - for helping me get more targets.
-</details>
