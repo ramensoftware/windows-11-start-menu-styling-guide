@@ -3497,3 +3497,22 @@ webContentStyles:
 webContentCustomJs: ''
 ```
 </details>
+
+## Credits
+
+Credits for all the people that inspired me & helped me make this theme:
+
+<details>
+<summary>Full credit list (click to expand)</summary>
+  - [m417z](https://github.com/m417z) - for creating the mod & SideBySide layout.
+  - [Nimai-HK](https://github.com/Nimai-HK) - helped me improved the theme.
+  - [Lockframe](https://github.com/Lockframe) - helped me improved the theme.
+  - [PhantomNimbi](https://github.com/PhantomNimbi) - for the fluid animations.
+  - [WasiXGamer](https://github.com/wasixgamer) - helped me improved the theme.
+  - [kaoshipaws](https://k4oshi.top/) (classic Start menu) - for helping me get more targets & get winui themeresources.
+  - [Nathaniel4JC](https://github.com/Nathaniel4JC) - for the inspiration.
+  - [OsamaJT](https://github.com/OsamaHJT) - for helping me get more targets & understand how the mod works.
+  - [Sand216](https://github.com/Sand216) - for the fluid animations.
+  - [ndrew6075](https://github.com/ndrew6075) - for the inspiration & helping me make the win 10 start menu.
+  - [MohsinHasanPc](https://github.com/mohsinhasanpc) - for helping me get more targets.
+</details>
