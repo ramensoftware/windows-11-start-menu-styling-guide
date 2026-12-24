@@ -1279,7 +1279,7 @@ webContentStyles:
       - 'margin-right: auto !important'
       - 'color: white !important'
       - // Pill styling for "Recent searches" (hugs text without pulling right buttons left)
-  - target: li:has(> .suggestion), li:has(> .suggContainer), .suggContainer, .suggestion:not(.groupHeader) > *:not(button), .suggestion:not(.groupHeader) > [role="button"]:has(img), .suggestion:not(.groupHeader) > [role="button"]:has(button), .suggestion:not(.groupHeader) > [role="button"]:has([role="button"]), .suggestion::before, .suggestion::after, .suggContainer::before, .suggContainer::after
+  - target: li:has(> .suggestion), li:has(> .suggContainer), .suggContainer, .suggDetailsContainer, .suggestion:not(.groupHeader) > *:not(button), .suggestion:not(.groupHeader) > [role="button"]:has(img), .suggestion:not(.groupHeader) > [role="button"]:has(button), .suggestion:not(.groupHeader) > [role="button"]:has([role="button"]), .suggestion::before, .suggestion::after, .suggContainer::before, .suggContainer::after
     styles:
       - 'background-color: transparent !important'
       - 'background: transparent !important'
