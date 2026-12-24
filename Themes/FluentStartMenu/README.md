@@ -25,7 +25,7 @@ If you're already using the Windows 10 Start menu, you can skip this step.
 
 * Install [ExplorerPatcher](https://github.com/valinet/ExplorerPatcher).
 * Once installed, open **Properties (ExplorerPatcher)** via the Start menu or right-click the taskbar > **Properties**.
-* Go to **Start menu** > **Start menu style** > **Windows 10** > **Restart File Explorer**.
+* Go to **Start menu** > **Start menu style** > **Windows 10**, then press **Restart File Explorer** in the bottom left corner of the ExplorerPatcher Properties window.
 
 
 ## Notes
