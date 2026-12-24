@@ -848,7 +848,7 @@ controlStyles:
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.9" ScaleY="0.9" />
       - // Bottom-right primary action button ("Open" / "Apply") - accent glass pill with hover/press scale
-  - target: RunUX.ResultsListView#ResultsList > * > ListViewItem > Grid@CommonStates > ContentPresenter
+  - target: RunUX.ResultsListView#ResultsList > * > Grid@CommonStates > ContentPresenter#ContentPresenter
     styles:
       - CornerRadius=20
       - BorderThickness=1
@@ -961,11 +961,11 @@ controlStyles:
       - RenderTransform@CheckedPointerOver:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
       - RenderTransform@CheckedPressed:=<ScaleTransform ScaleX="0.9" ScaleY="0.9" />
       - // Circular neutral glass highlight and hover/press bounce for Like / Dislike feedback buttons
-  - target: RunUX.ResultsListView#ResultsList > * > ContentPresenter#RenderedCard > * > Button
+  - target: RunUX.ResultsListView#ResultsList > * > ContentPresenter#RenderedCard > * > Button, RunUX.ResultsListView#ResultsList > * > ContentPresenter#RenderedCardVisual > * > Button
     styles:
       - CornerRadius=14
       - // Clickable path / action button inside expanded Adaptive Cards - pill radius
-  - target: RunUX.ResultsListView#ResultsList > * > ContentPresenter#RenderedCard > * > Button > ContentPresenter#ContentPresenter@CommonStates
+  - target: RunUX.ResultsListView#ResultsList > * > ContentPresenter#RenderedCard > * > Button > ContentPresenter#ContentPresenter@CommonStates, RunUX.ResultsListView#ResultsList > * > ContentPresenter#RenderedCardVisual > * > Button > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - CornerRadius=14
       - BorderThickness=1
