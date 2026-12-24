@@ -1408,6 +1408,10 @@ webContentStyles:
       - 'border: 1px solid transparent !important'
       - 'color: white !important'
       - // Neutral transparent items inside right-click and Options menus (zero accent)
+  - target: '[role="menu"] .actionMenu__overflowItem'
+    styles:
+      - 'width: 100% !important'
+      - // Makes up for the side margins removed above, which the default width leaves room for
   - target: '.contextMenu li:hover, .contextMenu li.selected, ul.contextMenu li:hover, ul.contextMenu li.selected, .contextMenu [role="menuitem"]:hover, .contextMenu button:hover, [role="menu"] li:hover, [role="menu"] [role="menuitem"]:hover, [role="menu"] button:hover'
     styles:
       - 'background: rgba(255, 255, 255, 0.14) !important'
@@ -1472,7 +1476,7 @@ webContentStyles:
       - 'padding: 16px 15px 5px 20px !important'
       - 'margin: 0px 10px 15px 5px !important'
       - // Controls bg, border, etc of container holding search results beneath "Settings" section
-  - target: '#qfPreviewPane .actionItem__container, #localPane .actionItem__container, #qfPreviewPane .sectionItem, #localPane .sectionItem, #qfPreviewPane li button, #localPane li button, #qfPreviewPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]), #localPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]), #qfPreviewPane button:has(.iconContainer):not(.appButton):not([aria-haspopup]):not([aria-expanded]), #localPane button:has(.iconContainer):not(.appButton):not([aria-haspopup]):not([aria-expanded]), #localPane.previewContainer .expanderContainer button'
+  - target: '#qfPreviewPane .actionItem__container, #localPane .actionItem__container, #qfPreviewPane .sectionItem, #localPane .sectionItem, #qfPreviewPane li button, #localPane li button, #qfPreviewPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]), #localPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]), #qfPreviewPane button:has(.iconContainer):not(.appButton):not([role="menuitem"]):not([aria-haspopup]):not([aria-expanded]), #localPane button:has(.iconContainer):not(.appButton):not([role="menuitem"]):not([aria-haspopup]):not([aria-expanded]), #localPane.previewContainer .expanderContainer button'
     styles:
       - 'background-color: rgba(255, 255, 255, 0.08) !important'
       - 'border: 1px solid rgba(220, 220, 220, 0.22) !important'
@@ -1480,7 +1484,7 @@ webContentStyles:
       - 'color: white !important'
       - 'transition: background-color 0.083s ease-in-out, border-color 0.083s ease-in-out !important'
       - // Neutral whitish frosted glass for "Actions" / "Pinned" rows and the bottom expander circle (zero accent)
-  - target: '#qfPreviewPane .actionItem__container:hover, #localPane .actionItem__container:hover, #qfPreviewPane .sectionItem:hover, #localPane .sectionItem:hover, #qfPreviewPane li button:hover, #localPane li button:hover, #qfPreviewPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, #localPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, #qfPreviewPane button:has(.iconContainer):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, #localPane button:has(.iconContainer):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, #localPane.previewContainer .expanderContainer button:hover'
+  - target: '#qfPreviewPane .actionItem__container:hover, #localPane .actionItem__container:hover, #qfPreviewPane .sectionItem:hover, #localPane .sectionItem:hover, #qfPreviewPane li button:hover, #localPane li button:hover, #qfPreviewPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, #localPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, #qfPreviewPane button:has(.iconContainer):not(.appButton):not([role="menuitem"]):not([aria-haspopup]):not([aria-expanded]):hover, #localPane button:has(.iconContainer):not(.appButton):not([role="menuitem"]):not([aria-haspopup]):not([aria-expanded]):hover, #localPane.previewContainer .expanderContainer button:hover'
     styles:
       - 'background-color: rgba(255, 255, 255, 0.16) !important'
       - 'border: 1px solid rgba(230, 230, 230, 0.35) !important'
@@ -1570,13 +1574,13 @@ webContentStyles:
       - 'background-color: rgba(216, 222, 232, 0.22) !important'
       - 'border: 1px solid rgba(20, 24, 32, 0.20) !important'
       - // Light mode clear glass container holding search results beneath "Settings" section
-  - target: '.lightTheme #qfPreviewPane .actionItem__container, .lightTheme #localPane .actionItem__container, .lightTheme #qfPreviewPane .sectionItem, .lightTheme #localPane .sectionItem, .lightTheme #qfPreviewPane li button, .lightTheme #localPane li button, .lightTheme #qfPreviewPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]), .lightTheme #localPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]), .lightTheme #qfPreviewPane button:has(.iconContainer):not(.appButton):not([aria-haspopup]):not([aria-expanded]), .lightTheme #localPane button:has(.iconContainer):not(.appButton):not([aria-haspopup]):not([aria-expanded]), .lightTheme #localPane.previewContainer .expanderContainer button'
+  - target: '.lightTheme #qfPreviewPane .actionItem__container, .lightTheme #localPane .actionItem__container, .lightTheme #qfPreviewPane .sectionItem, .lightTheme #localPane .sectionItem, .lightTheme #qfPreviewPane li button, .lightTheme #localPane li button, .lightTheme #qfPreviewPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]), .lightTheme #localPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]), .lightTheme #qfPreviewPane button:has(.iconContainer):not(.appButton):not([role="menuitem"]):not([aria-haspopup]):not([aria-expanded]), .lightTheme #localPane button:has(.iconContainer):not(.appButton):not([role="menuitem"]):not([aria-haspopup]):not([aria-expanded]), .lightTheme #localPane.previewContainer .expanderContainer button'
     styles:
       - 'background-color: rgba(222, 228, 236, 0.26) !important'
       - 'border: 1px solid rgba(20, 24, 32, 0.16) !important'
       - 'color: #16181D !important'
       - // Light mode clear glass for "Actions" / "Pinned" rows and expander circle
-  - target: '.lightTheme #qfPreviewPane .actionItem__container:hover, .lightTheme #localPane .actionItem__container:hover, .lightTheme #qfPreviewPane .sectionItem:hover, .lightTheme #localPane .sectionItem:hover, .lightTheme #qfPreviewPane li button:hover, .lightTheme #localPane li button:hover, .lightTheme #qfPreviewPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, .lightTheme #localPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, .lightTheme #qfPreviewPane button:has(.iconContainer):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, .lightTheme #localPane button:has(.iconContainer):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, .lightTheme #localPane.previewContainer .expanderContainer button:hover'
+  - target: '.lightTheme #qfPreviewPane .actionItem__container:hover, .lightTheme #localPane .actionItem__container:hover, .lightTheme #qfPreviewPane .sectionItem:hover, .lightTheme #localPane .sectionItem:hover, .lightTheme #qfPreviewPane li button:hover, .lightTheme #localPane li button:hover, .lightTheme #qfPreviewPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, .lightTheme #localPane button:has(img):not(.appButton):not([aria-haspopup]):not([aria-expanded]):hover, .lightTheme #qfPreviewPane button:has(.iconContainer):not(.appButton):not([role="menuitem"]):not([aria-haspopup]):not([aria-expanded]):hover, .lightTheme #localPane button:has(.iconContainer):not(.appButton):not([role="menuitem"]):not([aria-haspopup]):not([aria-expanded]):hover, .lightTheme #localPane.previewContainer .expanderContainer button:hover'
     styles:
       - 'background-color: rgba(24, 30, 38, 0.10) !important'
       - 'border: 1px solid rgba(20, 24, 32, 0.24) !important'
