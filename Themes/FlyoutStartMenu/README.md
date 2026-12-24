@@ -1392,6 +1392,29 @@ controlStyles:
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > Grid#TopLevelSuggestionsContainerParent > Grid#TopLevelSuggestionsContainer > * > GridView#RecommendedList > * > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid > GridViewItem > Border#ContentBorder
     styles:
       - Margin=4
+  - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > StartMenu.NET.TopLevelRecommendedView#Root
+    styles:
+      - Margin=0
+  - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > StartMenu.NET.TopLevelRecommendedView#Root > Grid
+    styles:
+      - Padding=4
+      - Background:=<SolidColorBrush Color="{ThemeResource SystemChromeAutoOverlayColor}" />
+      - BorderBrush:=#19000000
+      - BorderThickness=0,1,0,0
+  - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > StartMenu.NET.TopLevelRecommendedView#Root > * > ItemsWrapGrid#RecommendedItemsPanel
+    styles:
+      - ActualWidth=>RecommendedSectionItemsWrapGridWidth
+      - ItemWidth={{RecommendedSectionItemsWrapGridWidth}}
+  - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > StartMenu.NET.TopLevelRecommendedView#Root > * > ItemsWrapGrid#RecommendedItemsPanel > GridViewItem
+    styles:
+      - Margin=0
+      - Padding=6
+      - MinHeight=0
+      - MaxHeight=Infinity
+      - Width={{RecommendedSectionItemsWrapGridWidth}}
+  - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > StartMenu.NET.TopLevelRecommendedView#Root > * > ItemsWrapGrid#RecommendedItemsPanel > GridViewItem > Border#ContentBorder
+    styles:
+      - Margin=4
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#AllListHeading
     styles:
       - Margin=0,12,0,{{0 - AllAppsListHeight}}
@@ -1598,6 +1621,18 @@ controlStyles:
       - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
       - BackgroundSizing=InnerBorderEdge
       - CornerRadius=4
+  - target: StartMenu.StartHome > Grid#PageRoot > Grid#MoreSuggestionsRoot > StartMenu.NET.AllRecommendedView > Grid
+    styles:
+      - Background:=<SolidColorBrush Color="{ThemeResource SystemChromeAutoOverlayColor}" />
+      - BorderBrush:=#19000000
+      - BorderThickness=0,1,0,0
+  - target: StartMenu.StartHome > Grid#PageRoot > Grid#MoreSuggestionsRoot > StartMenu.NET.AllRecommendedView > * > ItemsStackPanel
+    styles:
+      - Margin=8,8,8,0
+  - target: StartMenu.StartHome > Grid#PageRoot > Grid#MoreSuggestionsRoot > StartMenu.NET.AllRecommendedView > * > ItemsStackPanel > ListViewItem
+    styles:
+      - Margin=0,0,0,8
+      - MinHeight=44
   - target: StartMenu.StartHome > Grid#PageRoot > Grid#MoreSuggestionsRoot > Grid#MoreSuggestionsContainer > ContentControl > ContentPresenter > ExperienceExtensions.ReactNativeExperienceViewControl > Grid#RootViewContainer > Microsoft.ReactNative.ReactRootView > Panel > Panel > ListView#RecommendedList > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsStackPanel > ListViewItem > Grid#ContentBorder > ContentPresenter#ContentPresenter > Grid > Grid#ContentContainerL2
     styles:
       - Margin=0
