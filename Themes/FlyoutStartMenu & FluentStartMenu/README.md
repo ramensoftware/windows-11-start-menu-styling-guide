@@ -2,7 +2,7 @@
 
 **Author**: [TheGamer1445891](https://github.com/TheGamer1445891)
 
-This theme is part of **Reimagined 11 Themes**. It redesigns the Start menu into a flyout-style Start menu along with a Win11-fied Win 10 Start Menu (inspired by [ModernStartMenu](https://github.com/ramensoftware/windows-11-start-menu-styling-guide/blob/main/Themes/ModernStartMenu/README.md)).
+This theme is part of **Reimagined 11 Themes**. It redesigns the Start menu into a flyout-style Start menu along with a Win11-fied Win 10 Start Menu (inspired by [ModernStartMenu](https://github.com/ramensoftware/windows-11-start-menu-styling-guide/blob/main/Themes/ModernStartMenu/README.md)), and (Optionally) a Restyled Lock Screen.
 
 This theme includes some UI tweaks, and they are:
 * 3D-like WinUI 3 borders and background transitions on elements that usually lack them, inspired by the [Fluid theme](https://github.com/ramensoftware/windows-11-start-menu-styling-guide/tree/main/Themes/Fluid).
@@ -11,6 +11,7 @@ This theme includes some UI tweaks, and they are:
 * Pinned List Show More/Less functionality is turned into a Show/Hide pinned list function.
 * Pinned List items are resized to match taskbar icon size for a much more compact look (folder items included).
 * All Apps becomes the only one scrollable via SideBySide layout.
+* Lock Screen Restyled to look like it has a status bar & a big clock.
 
 
 ## Previews
@@ -37,6 +38,12 @@ Windows 10 Start Menu Win11-fied (inspired by [ModernStartMenu](https://github.c
 
 <a href="FluentStartMenu.png">
   <img src="FluentStartMenu.png" alt="FluentStartMenu" width="50%">
+</a>
+
+Optional Styled Lockscreen:
+
+<a href="Optional-Lockscreen.png">
+  <img src="Optional-Lockscreen.png" alt="New Search Native-fied" width="50%">
 </a>
 
 > [!IMPORTANT]
@@ -3088,12 +3095,14 @@ controlStyles:
       - //
   - target: LockApp.MainPage > * > StackPanel#TimeAndDatePanel > TextBlock#Date
     styles:
+      - Margin=0,32,0,-32
       - FontSize=60
       - FontFamily=Segoe UI
       - FontWeight=SemiBold
       - Foreground:=<WindhawkBlur BlurAmount="20" TintColor="{ThemeResource SystemBaseHighColor}" TintOpacity="0" TintLuminosityOpacity="0.5" />
   - target: LockApp.MainPage > * > StackPanel#TimeAndDatePanel > StackPanel#TimePanel > TextBlock#Time
     styles:
+      - Margin=0,32,0,-32
       - FontSize=400
       - FontFamily=Segoe UI
       - FontWeight=SemiBold
@@ -3462,9 +3471,6 @@ webContentStyles:
   - target: '#temporaryMessage:has(> .indexingMessage)'
     styles:
       - 'display: none !important'
-  - target: //
-    styles:
-      - //
 webContentCustomJs: ''
 ```
 </details>
