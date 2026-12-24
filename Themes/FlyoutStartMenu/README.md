@@ -1,4 +1,4 @@
-# FlyoutStartMenu & FluentStartMenu theme for Windows 11 Start Menu Styler
+# FlyoutStartMenu theme for Windows 11 Start Menu Styler
 
 **Author**: [TheGamer1445891](https://github.com/TheGamer1445891)
 
