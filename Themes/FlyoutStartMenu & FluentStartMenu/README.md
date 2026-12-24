@@ -47,7 +47,7 @@ Optional Styled Lockscreen:
 </a>
 
 > [!IMPORTANT]
-> This theme is designed for the [new Windows 11 Start menu](https://microsoft.design/articles/start-fresh-redesigning-windows-start-menu/) that is available on version 24H2 and later.
+> This theme's Windows 11 Start Menu is designed for the [new Windows 11 Start menu](https://microsoft.design/articles/start-fresh-redesigning-windows-start-menu/) that is available on version 24H2 and later, and the Windows 10 Start Menu theme needs [ExplorerPatcher](https://github.com/valinet/ExplorerPatcher)'s Windows 10 Start Menu to work as intended.
 
 > [!NOTE]
 > If you want to change the New Search Menu's position & size, or youre using [Compact Start Menu](https://windhawk.net/mods/compact-start-menu) mod, look at the **Additional steps** below.
@@ -174,7 +174,7 @@ settings:
 
 ## Unsupported configurations/settings
 
-* Using FluentStartMenu in Windows 10 (unless using ExplorerPatcher's Win 10 Start Menu).
+* Using FluentStartMenu in Windows 10 (unless using [ExplorerPatcher](https://github.com/valinet/ExplorerPatcher)'s Win 10 Start Menu).
 - Category View layout in Win 11 Start Menu (FlyoutStartMenu).
 * *"Show accent color on Start and taskbar"* enabled.
 * High Contrast mode.
