@@ -288,9 +288,6 @@ controlStyles:
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter > Grid > ContentPresenter#ZoomedInPresenter > GridView#AllAppsGrid > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > Grid > Windows.UI.Xaml.Controls.Primitives.ScrollBar#VerticalScrollBar
     styles:
       - Visibility=1
-  - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot > Grid#AnimationRoot > Grid#MainMenu
-    styles:
-      - ActualWidth=>StartMenuWidth
   - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot > Grid#AnimationRoot > Grid#MainMenu > Grid#MainContent
     styles:
       - RowDefinitions:=<RowDefinitionCollection><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></RowDefinitionCollection>
@@ -489,7 +486,6 @@ controlStyles:
       - Visibility=0
   - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot > Grid#AnimationRoot > Grid#MainMenu > Grid#MainContent > Grid#NavPanePlaceholder > StartDocked.NavigationPaneView#UserControl > Grid#RootPanel > StartDocked.UserTileView#UserTile > StartDocked.NavigationPaneButton#UserTileButton > Grid > ContentPresenter#ContentPresenter > Grid > TextBlock#UserTileNameText
     styles:
-      - Margin=0
       - Padding=0
       - Height=Auto
       - Width=Auto
@@ -737,6 +733,7 @@ controlStyles:
       - Grid.ColumnSpan=1
       - Grid.Row=0
       - Grid.RowSpan=1
+      - ActualWidth=>StartMenuWidth
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter > Grid > ContentPresenter#ZoomedInPresenter > GridView#AllAppsGrid > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ContentControl > ContentPresenter > Grid#TopLevelHeader
     styles:
       - ColumnDefinitions:=<ColumnDefinitionCollection><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></ColumnDefinitionCollection>
@@ -891,7 +888,6 @@ controlStyles:
       - BackgroundSizing=InnerBorderEdge
       - CornerRadius=4
       - Padding=0
-      - Margin=0
       - Margin=0
   - target: StartMenu.FolderModal#StartFolderModal > Grid#Root > ContentControl#ContentControl
     styles:
@@ -1771,6 +1767,7 @@ controlStyles:
       - Padding=0
       - Grid.Row=0
       - Grid.RowSpan=1
+      - Grid.Column=0
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter > Grid > ContentPresenter#ZoomedInPresenter > GridView#AllAppsGrid > Border > Grid#SideBySidePinnedWrapper > ScrollViewer#ScrollViewer
     styles:
       - Margin=0,12,0,12
@@ -1789,9 +1786,6 @@ controlStyles:
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter > Grid > ContentPresenter#ZoomedInPresenter > GridView#AllAppsGrid > Border > Grid#SideBySidePinnedWrapper > ScrollViewer#ScrollViewer > Border#Root > Grid > Grid > Windows.UI.Xaml.Controls.Primitives.ScrollBar#VerticalScrollBar
     styles:
       - Visibility=1
-  - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter > Grid > ContentPresenter#ZoomedInPresenter > GridView#AllAppsGrid > Border > Grid#SideBySidePinnedWrapper > ScrollViewer#SideBySidePinnedScrollViewer
-    styles:
-      - Grid.Column=0
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter > Grid > ContentPresenter#ZoomedInPresenter > GridView#AllAppsGrid > Border > Grid#SideBySidePinnedWrapper > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter
     styles:
       - Background:=$NativeAcrylic2
@@ -1993,16 +1987,6 @@ controlStyles:
       - HorizontalAlignment=$NewSearchHorizontalPlacement
       - VerticalAlignment=$NewSearchVerticalPlacement
       - CornerRadius=0
-  - target: Microsoft.UI.Xaml.Controls.Border#SearchStylerOutline
-    styles:
-      - BorderBrush:=$TaskbarBorderStrokeAlt
-      - BorderThickness=1
-      - CornerRadius=8
-      - BackgroundSizing=1
-      - Width=Auto
-      - Height=Auto
-      - HorizontalAlignment=3
-      - VerticalAlignment=3
   - target: Microsoft.UI.Xaml.Controls.Grid#AcrylicAnchor
     styles:
       - CornerRadius=8
@@ -2033,6 +2017,9 @@ controlStyles:
       - Background:=transparent
       - RowDefinitions:=<RowDefinitionCollection><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></RowDefinitionCollection>
       - CornerRadius=8
+  - target: Microsoft.UI.Xaml.Controls.Border#HighContrastBackgroundFix
+    styles:
+      - CornerRadius=8
   - target: Microsoft.UI.Xaml.Controls.Grid#Composer
     styles:
       - Height=Auto
@@ -2042,7 +2029,7 @@ controlStyles:
       - Background:=transparent
       - BorderBrush:=transparent
       - BorderThickness=0
-      - CornerRadius=0
+      - CornerRadius=4
       - MinHeight=0
       - Padding=0
       - Margin=0,0,0,-50
@@ -2061,6 +2048,7 @@ controlStyles:
       - Padding=34,4,38,4
       - Margin=0
       - VerticalContentAlignment=1
+      - CornerRadius=4
   - target: Microsoft.UI.Xaml.Controls.FontIcon#CompactSearchGlyph
     styles:
       - Visibility=0
@@ -2078,8 +2066,6 @@ controlStyles:
       - MinHeight=32
       - Padding=0
       - Margin=0
-      - Height=Auto
-      - Width=Auto
   - target: Microsoft.UI.Xaml.Controls.Grid#Composer > * > Microsoft.UI.Xaml.Controls.Grid@CommonStates
     styles:
       - Background@Normal:=transparent
@@ -2274,24 +2260,6 @@ controlStyles:
       - Grid.Row=3
       - Grid.RowSpan=2
       - Visibility=1
-  - target: Grid#ItemHeaderGrid
-    styles:
-      - CornerRadius=4
-  - target: Grid#Composer
-    styles:
-      - CornerRadius=4
-  - target: RunUX.ContainingTextBox#Entry
-    styles:
-      - CornerRadius=4
-  - target: Grid#BackPlate
-    styles:
-      - CornerRadius=8
-  - target: Border#HighContrastBackgroundFix
-    styles:
-      - CornerRadius=8
-  - target: Grid#AcrylicAnchor
-    styles:
-      - CornerRadius=8
   - target: // ------------------------------ Windows 10 Start Menu ------------------------------
     styles:
       - //
@@ -2913,6 +2881,7 @@ controlStyles:
     styles:
       - FontFamily=Segoe UI Variable
       - FontSize=14
+      - FontWeight=Normal
   - target: JumpViewUI.ItemNotFoundFlyoutControl > * > TextBlock
     styles:
       - FontFamily=Segoe UI Variable
@@ -3176,11 +3145,6 @@ controlStyles:
       - CornerRadius=8
       - Padding=-1
       - Margin=0
-  - target: JumpViewUI.ItemNotFoundFlyoutControl > StackPanel > TextBlock
-    styles:
-      - FontFamily=Segoe UI Variable
-      - FontSize=14
-      - FontWeight=Normal
   - target: JumpViewUI.ItemNotFoundFlyoutControl > * > StackPanel[2]
     styles:
       - Background:=<SolidColorBrush Color="{ThemeResource SystemChromeAutoOverlayColor}" />
