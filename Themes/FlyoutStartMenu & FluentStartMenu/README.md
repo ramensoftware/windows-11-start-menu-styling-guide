@@ -22,11 +22,13 @@ Windows 11 Start Menu with SideBySide layout:
   <img src="WithSideBySide.png" alt="With SideBySide Layout (Default for theme)" width="50%">
 </a>
 
+
 Windows 11 Start Menu without SideBySide layout (Windows Default layout):
 
 <a href="WithoutSideBySide.png">
   <img src="WithoutSideBySide.png" alt="With SideBySide Layout (Windows 11 Native Default)" width="50%">
 </a>
+
 
 Windows 11 New Search Native-fied:
 
@@ -34,17 +36,20 @@ Windows 11 New Search Native-fied:
   <img src="NewSearch.png" alt="New Search Native-fied" width="50%">
 </a>
 
+
 Windows 10 Start Menu Win11-fied (inspired by [ModernStartMenu](https://github.com/ramensoftware/windows-11-start-menu-styling-guide/blob/main/Themes/ModernStartMenu/README.md)):
 
 <a href="FluentStartMenu.png">
   <img src="FluentStartMenu.png" alt="FluentStartMenu" width="50%">
 </a>
 
-Optional Styled Lockscreen:
+
+Optional Restyled Lockscreen:
 
 <a href="Optional-Lockscreen.png">
-  <img src="Optional-Lockscreen.png" alt="New Search Native-fied" width="50%">
+  <img src="Optional-Lockscreen.png" alt="Optional Restyled Lock Screen" width="50%">
 </a>
+
 
 > [!IMPORTANT]
 > This theme's Windows 11 Start Menu is designed for the [new Windows 11 Start menu](https://microsoft.design/articles/start-fresh-redesigning-windows-start-menu/) that is available on version 24H2 and later, and the Windows 10 Start Menu theme needs [ExplorerPatcher](https://github.com/valinet/ExplorerPatcher)'s Windows 10 Start Menu to work as intended.
@@ -102,6 +107,17 @@ Style Constant to add [Compact Start Menu](https://windhawk.net/mods/compact-sta
 
 
 ## Optional configuration
+
+To enable Restyled Lockscreen, look inside for a tutorial:
+
+<details>
+<summary>How to enable Restyled Lockscreen (click to expand)</summary>
+
+  <a href="TutorialToEnableRestyledLockScreen.gif">
+    <img src="TutorialToEnableRestyledLockScreen.gif" alt="Tutorial to enable Restyled Lock Screen" width="96%">
+  </a>
+</details>
+
 
 A style to make Start Menu appear from the left/right:
 
