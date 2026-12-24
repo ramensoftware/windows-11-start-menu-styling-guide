@@ -842,6 +842,7 @@ controlStyles:
       - BorderThickness=1
       - CornerRadius=16
       - FontWeight=Medium
+      - Foreground=White
       - RenderTransformOrigin=0.5,0.5
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
