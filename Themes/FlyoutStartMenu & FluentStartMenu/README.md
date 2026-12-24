@@ -15,21 +15,29 @@ This theme includes some UI tweaks, and they are:
 
 ## Previews
 
-Windows 11 Start Menu With SideBySide Layout:
+Windows 11 Start Menu with SideBySide layout:
 
-![WithSideBySideDark](Dark-mode1.png) ![WithSideBySideLight](Light-mode1.png)
+<a href="WithSideBySide.png">
+  <img src="WithSideBySide.png" alt="With SideBySide Layout (Default for theme)" width="50%">
+</a>
 
-Windows 11 Start Menu Without SideBySide Layout (Native):
+Windows 11 Start Menu without SideBySide layout (Windows Default layout):
 
-![WithoutSideBySideDark](Dark-mode2.png) ![WithoutSideBySideLight](Light-mode2.png)
+<a href="WithoutSideBySide.png">
+  <img src="WithoutSideBySide.png" alt="With SideBySide Layout (Windows 11 Native Default)" width="50%">
+</a>
 
 Windows 11 New Search Native-fied:
 
-![NewSearchDark](NewSearch-dark.png) ![NewSearchLight](NewSearch-light.png)
+<a href="NewSearch.png">
+  <img src="NewSearch.png" alt="New Search Native-fied" width="50%">
+</a>
 
 Windows 10 Start Menu Win11-fied (inspired by [ModernStartMenu](https://github.com/ramensoftware/windows-11-start-menu-styling-guide/blob/main/Themes/ModernStartMenu/README.md)):
 
-![FluentStartMenuDark](FluentStartMenu-dark.png) ![FluentStartMenuLight](FluentStartMenu-light.png)
+<a href="FluentStartMenu.png">
+  <img src="FluentStartMenu.png" alt="FluentStartMenu" width="50%">
+</a>
 
 > [!IMPORTANT]
 > This theme is designed for the [new Windows 11 Start menu](https://microsoft.design/articles/start-fresh-redesigning-windows-start-menu/) that is available on version 24H2 and later.
