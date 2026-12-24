@@ -201,30 +201,23 @@ The theme styles can also be imported manually. To do that, follow these steps:
 <summary>Content to import (click to expand)</summary>
 
 ```yaml
-theme: ''
 disableNewStartMenuLayout: newLayoutSideBySide
 styleConstants:
   - // Backgrounds
-  - NativeAcrylic1=<WindhawkBlur BlurAmount="20" BackgroundSource="HostBackdrop" TintColor="{ThemeResource SystemChromeAutoColor}"   TintOpacity="0.5"   TintLuminosityOpacity="0.93"/>
-  - NativeAcrylic2=<AcrylicBrush x:Key="AcrylicBackgroundFillColorBaseBrush"   TintColor="{ThemeResource SystemChromeAutoColor}"   TintOpacity="{ThemeResource NativeAcrylicOpacity}"   TintLuminosityOpacity="0.93"   FallbackColor="{ThemeResource SystemChromeMediumColor}"/>
-  - NativeAcrylic3=<AcrylicBrush x:Key="AcrylicBackgroundFillColorBaseBrush"   TintColor="{ThemeResource SystemChromeAutoColor}"   TintOpacity="0"   TintLuminosityOpacity="0.93"   FallbackColor="{ThemeResource SystemChromeMediumColor}"/>
-  - TaskbarBorderStroke=<AcrylicBrush x:Key="AcrylicBackgroundFillColorBaseBrush"   TintColor="#434343"   TintOpacity="0"   TintLuminosityOpacity="0.5"   FallbackColor="#AA434343"/>
-  - TaskbarBorderStrokeAlt=<WindhawkBlur BlurAmount="20" TintColor="#FFFFFF"  TintOpacity="0.15"   TintLuminosityOpacity="0.5" />
-  - FloatBorder=<SolidColorBrush Color="{ThemeResource SurfaceStrokeColorDefault}" />
+  - NativeAcrylic1=<WindhawkBlur BlurAmount="20" BackgroundSource="HostBackdrop" TintColor="{ThemeResource SystemChromeAutoColor}" TintOpacity="0.5" TintLuminosityOpacity="0.93"/>
+  - NativeAcrylic2=<AcrylicBrush TintColor="{ThemeResource SystemChromeAutoColor}" TintOpacity="{ThemeResource NativeAcrylicOpacity}" TintLuminosityOpacity="0.93" FallbackColor="{ThemeResource SystemChromeMediumColor}"/>
+  - NativeAcrylic3=<AcrylicBrush TintColor="{ThemeResource SystemChromeAutoColor}" TintOpacity="0" TintLuminosityOpacity="0.93" FallbackColor="{ThemeResource SystemChromeMediumColor}"/>
+  - TaskbarBorderStroke=<AcrylicBrush TintColor="#434343" TintOpacity="0" TintLuminosityOpacity="0.5" FallbackColor="#AA434343"/>
   - FloatBorderAlt=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" Opacity="0.15" />
-  - FlyoutBorderStroke=<AcrylicBrush x:Key="AcrylicBackgroundFillColorBaseBrush"   TintColor="{ThemeResource FlyoutBorderStroke}"   TintOpacity="{ThemeResource FlyoutBorderStrokeOpacity}"   TintLuminosityOpacity="0.5"   FallbackColor="{ThemeResource FlyoutBorderStrokeFallback}"/>
+  - FlyoutBorderStroke=<AcrylicBrush TintColor="{ThemeResource FlyoutBorderStroke}" TintOpacity="{ThemeResource FlyoutBorderStrokeOpacity}" TintLuminosityOpacity="0.5" FallbackColor="{ThemeResource FlyoutBorderStrokeFallback}"/>
   - FlyoutBorderStrokeAlt=<WindhawkBlur BlurAmount="20" TintColor="{ThemeResource FlyoutBorderStroke}" TintOpacity="0.5" TintLuminosityOpacity="0.5"/>
   - FlyoutBackground=<AcrylicBrush TintColor="{ThemeResource MFPBackground}" TintOpacity="0" TintLuminosityOpacity="0.87" FallbackColor="{ThemeResource MFPFallbackBackground}" />
   - FlyoutBackgroundAlt=<WindhawkBlur BlurAmount="20" TintColor="{ThemeResource MFPBackground}" TintOpacity="0" TintLuminosityOpacity="0.87" />
   - // Buttons
-  - ButtonBorder=<LinearGradientBrush x:Key="ShellTaskbarItemGradientStrokeColorSecondaryBrush" MappingMode="{ThemeResource GradientMappingMode}" StartPoint="0,0" EndPoint="0,3"><LinearGradientBrush.GradientStops><GradientStop Offset="0.33" Color="{ThemeResource ControlFillColorDefault}" /><GradientStop Offset="1" Color="{ThemeResource ControlFillColorTertiary}" /></LinearGradientBrush.GradientStops></LinearGradientBrush>
-  - ButtonBorderAlt=<LinearGradientBrush x:Key="ControlElevationBorderBrush" MappingMode="{ThemeResource GradientMappingMode}" StartPoint="0,0" EndPoint="0,3"><GradientStop Offset="{ThemeResource ButtonBorderStopOffset1}" Color="{ThemeResource ControlStrokeColorSecondary}" /><GradientStop Offset="{ThemeResource ButtonBorderStopOffset2}" Color="{ThemeResource ControlStrokeColorDefault}" /></LinearGradientBrush>
+  - ButtonBorderAlt=<LinearGradientBrush MappingMode="{ThemeResource GradientMappingMode}" StartPoint="0,0" EndPoint="0,3"><GradientStop Offset="{ThemeResource ButtonBorderStopOffset1}" Color="{ThemeResource ControlStrokeColorSecondary}" /><GradientStop Offset="{ThemeResource ButtonBorderStopOffset2}" Color="{ThemeResource ControlStrokeColorDefault}" /></LinearGradientBrush>
   - NormalBtn=<SolidColorBrush Color="{ThemeResource ControlFillColorDefault}" />
   - PointerOverBtn=<SolidColorBrush Color="{ThemeResource ControlFillColorSecondary}" />
   - PressedBtn=<SolidColorBrush Color="{ThemeResource ControlFillColorTertiary}" />
-  - NormalBtnAlt=<SolidColorBrush Color="{ThemeResource ControlFillColorDefault}" Opacity="0.75" />
-  - PointerOverBtnAlt=<SolidColorBrush Color="{ThemeResource ControlFillColorSecondary}" Opacity="0.75" />
-  - PressedBtnAlt=<SolidColorBrush Color="{ThemeResource ControlFillColorTertiary}" Opacity="0.75" />
   - Chrome=<SolidColorBrush Color="{ThemeResource Chrome}" />
   - AccentColor1=<SolidColorBrush Color="{ThemeResource AccentColor1}" />
   - AccentColor2=<SolidColorBrush Color="{ThemeResource AccentColor2}" />
@@ -3539,45 +3532,23 @@ themeResourceVariables:
   - ControlFillColorSecondary@Light=#80F9F9F9
   - ControlFillColorTertiary@Dark=#08FFFFFF
   - ControlFillColorTertiary@Light=#4DF9F9F9
-  - ControlFillColorDisabled@Dark=#0BFFFFFF
-  - ControlFillColorDisabled@Light=#4DCCCCCC
-  - ControlFillColorInputActive@Dark=#1EFFFFFF
-  - ControlFillColorInputActive@Light=#FFFFFF
   - // ControlStroke (Buttons Stroke)
   - ControlStrokeColorDefault@Dark=#14FFFFFF
   - ControlStrokeColorDefault@Light=#0F000000
   - ControlStrokeColorSecondary@Dark=#1AFFFFFF
   - ControlStrokeColorSecondary@Light=#29000000
-  - ControlStrokeColorOnAccentDefault@Dark=#14000000
-  - ControlStrokeColorOnAccentDefault@Light=#14FFFFFF
-  - ControlStrokeColorOnAccentSecondary@Dark=#29000000
-  - ControlStrokeColorOnAccentSecondary@Light=#66000000
-  - ControlStrokeColorDisabled@Dark=#1AFFFFFF
-  - ControlStrokeColorDisabled@Light=#33000000
-  - ControlStrokeColorForStrongFillWhenOnPresentAccent@Dark=#42000000
-  - ControlStrokeColorForStrongFillWhenOnPresentAccent@Light=#59FFFFFF
   - // Context Menu Background
   - MFPBackground@Dark=#EF2C2C2C
   - MFPBackground@Light=#E6FFFFFF
   - MFPFallbackBackground@Dark=#2C2C2C
   - MFPFallbackBackground@Light=#F3F3F3
-  - MFPTintLuminosity@Dark=0.92
-  - MFPTintLuminosity@Light=0.85
   - // -#- Custom ThemeResources -#-
   - GradientMappingMode@Dark=Absolute
   - GradientMappingMode@Light=RelativeToBoundingBox
-  - ButtonBorderStartPoint@Dark=0,0
-  - ButtonBorderStartPoint@Light=0,0
-  - ButtonBorderEndPoint@Dark=0,3
-  - ButtonBorderEndPoint@Light=0,3
   - ButtonBorderStopOffset1@Dark=0.33
   - ButtonBorderStopOffset1@Light=0.33
   - ButtonBorderStopOffset2@Dark=1
   - ButtonBorderStopOffset2@Light=0.3
-  - ButtonBorderAltTop@Dark=#1DFFFFFF
-  - ButtonBorderAltTop@Light=#13000000
-  - ButtonBorderAltBottom@Dark=#13FFFFFF
-  - ButtonBorderAltBottom@Light=#8E000000
   - AccentColor1@Dark={ThemeResource SystemAccentColorLight2}
   - AccentColor1@Light={ThemeResource SystemAccentColorDark1}
   - AccentColor2@Dark={ThemeResource SystemAccentColorLight1}
@@ -3586,29 +3557,18 @@ themeResourceVariables:
   - AccentColor3@Light={ThemeResource SystemAccentColorDark3}
   - Chrome@Dark=#1F1F1F
   - Chrome@Light=#F2F2F2
-  - SystemChromeAutoAcrylicOverlayColor@Dark=#262626
-  - SystemChromeAutoAcrylicOverlayColor@Light=#F4F4F4
   - SystemChromeAutoColor@Dark=#1F1F1F
   - SystemChromeAutoColor@Light=#F2F2F2
-  - //SystemChromeAutoColor@Light=#EEEEEE
   - SystemChromeAutoOverlayColor@Dark=#09FFFFFF
   - SystemChromeAutoOverlayColor@Light=#40FFFFFF
   - NativeAcrylicOpacity@Dark=0.5
   - NativeAcrylicOpacity@Light=0
-  - NativeAcrylicLuminosity@Dark=0.96
-  - NativeAcrylicLuminosity@Light=0.9
-  - OtherButtonBorder@Dark=#20FFFFFF
-  - OtherButtonBorder@Light=#30000000
-  - InactiveFontColor@Dark=#9FFFFFFF
-  - InactiveFontColor@Light=#9F000000
   - FlyoutBorderStroke@Dark=#434343
   - FlyoutBorderStroke@Light=#FAFAFA
   - FlyoutBorderStrokeFallback@Dark=#AA434343
   - FlyoutBorderStrokeFallback@Light=#AAFAFAFA
   - FlyoutBorderStrokeOpacity@Dark=0
   - FlyoutBorderStrokeOpacity@Light=1
-  - FlyoutBorderStrokeLuminosity@Dark=0.5
-  - FlyoutBorderStrokeLuminosity@Light=1
 webContentStyles:
   - target: // ------------------------------ Windows 11 Search Menu (webview part) ------------------------------
     styles:
@@ -3622,7 +3582,6 @@ webContentStyles:
   - target: '#temporaryMessage:has(> .indexingMessage)'
     styles:
       - 'display: none !important'
-webContentCustomJs: ''
 ```
 </details>
 
