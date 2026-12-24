@@ -3662,12 +3662,12 @@ themeResourceVariables:
   - AccentColor2@Light={ThemeResource SystemAccentColorDark2}
   - AccentColor3@Dark={ThemeResource SystemAccentColorLight3}
   - AccentColor3@Light={ThemeResource SystemAccentColorDark3}
-  - Chrome@Dark={ThemeResource SystemChromeMediumColor}
-  - Chrome@Light={ThemeResource SystemChromeLowColor}
+  - Chrome@Dark=#1F1F1F
+  - Chrome@Light=#F2F2F2
   - SystemChromeAutoAcrylicOverlayColor@Dark=#262626
   - SystemChromeAutoAcrylicOverlayColor@Light=#F4F4F4
-  - SystemChromeAutoColor@Dark={ThemeResource SystemChromeMediumColor}
-  - SystemChromeAutoColor@Light={ThemeResource SystemChromeLowColor}
+  - SystemChromeAutoColor@Dark=#1F1F1F
+  - SystemChromeAutoColor@Light=#F2F2F2
   - //SystemChromeAutoColor@Light=#EEEEEE
   - SystemChromeAutoOverlayColor@Dark=#09FFFFFF
   - SystemChromeAutoOverlayColor@Light=#40FFFFFF
