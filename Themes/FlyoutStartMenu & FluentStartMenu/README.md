@@ -56,7 +56,7 @@ Optional Restyled Lockscreen:
 > This theme's Windows 11 Start Menu is designed for the [new Windows 11 Start menu](https://microsoft.design/articles/start-fresh-redesigning-windows-start-menu/) that is available on version 24H2 and later, and the Windows 10 Start Menu theme needs [ExplorerPatcher](https://github.com/valinet/ExplorerPatcher)'s Windows 10 Start Menu to work as intended.
 
 > [!NOTE]
-> If you want to change the New Search Menu's position & size, or youre using [Compact Start Menu](https://windhawk.net/mods/compact-start-menu) mod, look at the **Additional steps** below.
+> If you want to change the New Search Menu's position & size, or youre using [Compact Start Menu](https://windhawk.net/mods/compact-start-menu) mod, look at the **Additional steps** below, and if you want to get the Restyled Lock Screen, look at the **Optional configuration** below.
 
 
 ## Additional steps
