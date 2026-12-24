@@ -1823,8 +1823,8 @@ controlStyles:
       - CornerRadius=4
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter > Grid > ContentPresenter#ZoomedInPresenter > GridView#AllAppsGrid > Border > Grid#SideBySidePinnedWrapper > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid
     styles:
-      - Margin=0,0,0,-72
-      - 'GroupPadding=8,{{$IsAllAppsCompacted == 1 ? 0 : 4}},8,{{$IsAllAppsCompacted == 1 ? 72 : 64}}'
+      - Margin=0,0,0,-10
+      - 'GroupPadding=8,{{$IsAllAppsCompacted == 1 ? 0 : 4}},8,{{$IsAllAppsCompacted == 1 ? 8 : 0}}'
       - MaximumRowsOrColumns=9999
       - ActualHeight=>AllAppsListHeight
       - Background:=<SolidColorBrush Color="{ThemeResource SystemChromeAutoOverlayColor}" />
