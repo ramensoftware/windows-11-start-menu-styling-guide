@@ -3507,6 +3507,7 @@ Credits for all the people that inspired me & helped me make this theme:
   - [PhantomNimbi](https://github.com/PhantomNimbi) - for the fluid animations.
   - [WasiXGamer](https://github.com/wasixgamer) - helped me improved the theme.
   - [kaoshipaws](https://k4oshi.top/) (classic Start menu) - for helping me get more targets & get winui themeresources.
+  - [Tails](https://github.com/milestprower92) - for helping me get more targets
   - [Nathaniel4JC](https://github.com/Nathaniel4JC) - for the inspiration.
   - [OsamaJT](https://github.com/OsamaHJT) - for helping me get more targets & understand how the mod works.
   - [Sand216](https://github.com/Sand216) - for the fluid animations.
