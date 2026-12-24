@@ -38,7 +38,7 @@ Windows 10 Start Menu Win11-fied (inspired by [ModernStartMenu](https://github.c
 > If you want to change the New Search Menu's position & size, or youre using [Compact Start Menu](https://windhawk.net/mods/compact-start-menu) mod, look at the **Additional steps** below.
 
 
-## Additional steps for the theme & configs
+## Additional steps
 
 The **Start Menu Size** mod is required to change the width and height of the search menu. Use these settings:
 
@@ -84,6 +84,9 @@ Style Constant to add [Compact Start Menu](https://windhawk.net/mods/compact-sta
   - // ^^^ all apps fix for "Compact Start Menu" mod
   ```
 </details>
+
+
+## Optional configuration
 
 A style to make Start Menu appear from the left/right:
 
