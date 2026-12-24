@@ -96,8 +96,10 @@ settings:
 * Select the theme and save the settings.
 * Optionally use "Windows Default" layout for a scrollable full height variant.
 
-## Unsupported configurations/settings for both Win 11 & Win 10 Start Menu
-* Using FluentStartMenu in Windows 10 (unless using ExplorerPatcher).
+## Unsupported configurations/settings
+
+* Using FluentStartMenu in Windows 10 (unless using ExplorerPatcher's Win 10 Start Menu).
+- Category View layout in Win 11 Start Menu (FlyoutStartMenu).
 * *"Show accent color on Start and taskbar"* enabled.
 * High Contrast mode.
 
