@@ -763,6 +763,7 @@ controlStyles:
       - FontSize=14
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#ShowMorePinnedGrid
     styles:
+      - Visibility={{PinnedListVisibility}}
       - Margin=0,12,0,0
       - Padding=8
       - Height=48
