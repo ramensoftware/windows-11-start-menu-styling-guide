@@ -76,7 +76,7 @@ Style Constants to change the position/size of the new search:
 Style Constant to add [Compact Start Menu](https://windhawk.net/mods/compact-start-menu) mod support:
 
 <details>
-<summary>Start Menu Size (click to expand)</summary>
+<summary>Compact Start Menu Support Option Style Constant (click to expand)</summary>
 
   ```yaml
   - //// Config
@@ -85,6 +85,64 @@ Style Constant to add [Compact Start Menu](https://windhawk.net/mods/compact-sta
   ```
 </details>
 
+A style to make Start Menu appear from the left/right:
+
+<details>
+<summary>Start Left Appearing Animation - Bottom Taskbar (click to expand)</summary>
+
+  ```yaml
+  - target: StartMenu.StartBlendedFlexFrame
+    styles:
+      - RenderTransform:=<RotateTransform Angle="90"/>
+      - RenderTransformOrigin=0,1
+  - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot
+    styles:
+      - RenderTransform:=<RotateTransform Angle="-90"/>
+      - RenderTransformOrigin=0,1
+  ```
+</details>
+<details>
+<summary>Start Right Appearing Animation - Bottom Taskbar (click to expand)</summary>
+
+  ```yaml
+  - target: StartMenu.StartBlendedFlexFrame
+    styles:
+      - RenderTransform:=<RotateTransform Angle="-90"/>
+      - RenderTransformOrigin=0,1
+  - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot
+    styles:
+      - RenderTransform:=<RotateTransform Angle="90"/>
+      - RenderTransformOrigin=0,1
+  ```
+</details>
+<details>
+<summary>Start Left Appearing Animation - Top Taskbar (click to expand)</summary>
+
+  ```yaml
+  - target: StartMenu.StartBlendedFlexFrame
+    styles:
+      - RenderTransform:=<RotateTransform Angle="-90"/>
+      - RenderTransformOrigin=0,0
+  - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot
+    styles:
+      - RenderTransform:=<RotateTransform Angle="90"/>
+      - RenderTransformOrigin=0,0
+  ```
+</details>
+<details>
+<summary>Start Right Appearing Animation - Top Taskbar (click to expand)</summary>
+
+  ```yaml
+  - target: StartMenu.StartBlendedFlexFrame
+    styles:
+      - RenderTransform:=<RotateTransform Angle="90"/>
+      - RenderTransformOrigin=0,0
+  - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot
+    styles:
+      - RenderTransform:=<RotateTransform Angle="-90"/>
+      - RenderTransformOrigin=0,0
+  ```
+</details>
 
 ## Theme selection
 
@@ -168,6 +226,16 @@ controlStyles:
     styles:
       - RenderTransform:=<RotateTransform Angle="-90"/>
       - RenderTransformOrigin=0,1
+      - // Left Appearing Animation (Bottom Taskbar)
+  - target: //StartMenu.StartBlendedFlexFrame
+    styles:
+      - RenderTransform:=<RotateTransform Angle="-90"/>
+      - RenderTransformOrigin=0,0
+  - target: //StartMenu.StartBlendedFlexFrame > Grid#FrameRoot
+    styles:
+      - RenderTransform:=<RotateTransform Angle="90"/>
+      - RenderTransformOrigin=0,0
+      - // Left Appearing Animation (Top Taskbar)
   - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot
     styles:
       - Height=Auto
@@ -1061,7 +1129,7 @@ controlStyles:
     styles:
       - Margin=0
       - Padding=8
-      - Height=Auto
+      - Height=48
       - Visibility=>RecommendedSectionVisibility
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > Grid#TopLevelSuggestionsListHeader > TextBlock#TopLevelSuggestionsListHeaderText
     styles:
@@ -1379,6 +1447,99 @@ controlStyles:
     styles:
       - Margin=8,8,8,0
       - ActualHeight=>EmptyStartOpenSettingsButtonHeight
+  - target: AccountControl.View.AccountControlFlyout
+    styles:
+      - Background:=Transparent
+  - target: AccountControl.View.AccountControlFlyout > Grid
+    styles:
+      - Margin=0
+      - Padding=0
+      - Background:=$NativeAcrylic3
+      - BorderBrush:=$TaskbarBorderStroke
+      - BorderThickness=1
+      - CornerRadius=8
+  - target: AccountControl.View.UserProfileView
+    styles:
+      - Margin=0
+  - target: AccountControl.View.UserProfileView > Grid
+    styles:
+      - Margin=0
+      - Padding=0
+      - Background:=<SolidColorBrush Color="{ThemeResource SystemChromeAutoOverlayColor}" />
+      - BorderBrush:=#19000000
+      - BorderThickness=0,0,0,1
+      - CornerRadius=0
+  - target: AccountControl.View.DeviceOpsView > StackPanel@CommonStates
+    styles:
+      - Margin=0
+      - Padding=0,8,8,8
+      - Background:=transparent
+      - BorderBrush:=transparent
+      - BorderThickness=0
+      - Height=48
+      - Spacing=0
+  - target: AccountControl.View.DeviceOpsView > StackPanel@CommonStates > Button
+    styles:
+      - Margin=8,0,0,0
+      - Padding=8,0
+      - Height=32
+      - MinHeight=0
+      - MaxHeight=Infinity
+      - Width=Auto
+      - MinWidth=0
+      - MaxWidth=Infinity
+      - HorizontalAlignment=1
+      - VerticalAlignment=1
+  - target: AccountControl.View.DeviceOpsView > StackPanel > Button > ContentPresenter@CommonStates
+    styles:
+      - Background:=transparent
+      - Background@Normal:=$NormalBtn
+      - Background@PointerOver:=$PointerOverBtn
+      - Background@Pressed:=$PressedBtn
+      - BorderBrush:=$ButtonBorderAlt
+      - BorderBrush@Disabled:=transparent
+      - BorderThickness=1
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=4
+  - target: AccountControl.View.AccountControlFlyout > Grid > StackPanel[4]
+    styles:
+      - Visibility=1
+  - target: AccountControl.View.ViewBenefitsView#ViewBenefitsView
+    styles:
+      - //
+  - target: AccountControl.View.ViewBenefitsView#ViewBenefitsView > Grid > HyperlinkButton > ContentPresenter@CommonStates
+    styles:
+      - Background:=transparent
+      - Background@Normal:=$NormalBtn
+      - Background@PointerOver:=$PointerOverBtn
+      - Background@Pressed:=$PressedBtn
+      - BorderBrush:=$ButtonBorderAlt
+      - BorderBrush@Disabled:=transparent
+      - BorderThickness=1
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=4
+      - FontSize=14
+      - FontWeight=Normal
+      - Foreground:=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" />
+  - target: //AccountControl.View.XboxSubscriptionView#XboxSubscriptionViewDefault
+    styles:
+      - Visibility=0
+  - target: //StackPanel#BadgeCardPanel
+    styles:
+      - Visibility=0
+  - target: //AccountControl.View.MicrosoftCopilotSubscriptionView#MicrosoftCopilotViewBadge
+    styles:
+      - Visibility=0
+  - target: //AccountControl.View.MicrosoftCopilotSubscriptionView#MicrosoftCopilotViewBadge > Button
+    styles:
+      - Visibility=0
+      - DataContext=>Text
+      - Text={{Text}}
+  - target: //
+    styles:
+      - //
   - target: // ------------------------------ Windows 11 Start Menu SideBySide Layout ------------------------------
     styles:
       - //
@@ -2911,6 +3072,293 @@ controlStyles:
       - TextWrapping=2
       - HorizontalAlignment=1
       - Margin=4,0,4,4
+  - target: // ------------------------------ Windows 11 Lock Screen ------------------------------
+    styles:
+      - //
+  - target: LockApp.MainPage > * > StackPanel#TimeAndDatePanel > TextBlock#Date
+    styles:
+      - FontSize=60
+      - FontFamily=Segoe UI
+      - FontWeight=SemiBold
+      - Foreground:=<WindhawkBlur BlurAmount="20" TintColor="{ThemeResource SystemBaseHighColor}" TintOpacity="0" TintLuminosityOpacity="0.5" />
+  - target: LockApp.MainPage > * > StackPanel#TimeAndDatePanel > StackPanel#TimePanel > TextBlock#Time
+    styles:
+      - FontSize=400
+      - FontFamily=Segoe UI
+      - FontWeight=SemiBold
+      - Foreground:=<WindhawkBlur BlurAmount="20" TintColor="{ThemeResource SystemBaseHighColor}" TintOpacity="0" TintLuminosityOpacity="0.5" />
+  - target: LockApp.MainPage > * > TextBlock#SpeedBumpText
+    styles:
+      - TextAlignment=Left
+  - target: LockApp.MainPage > * > TextBlock#SecureGestureIcon
+    styles:
+      - Visibility=Collapsed
+  - target: LockApp.MainPage > * > TextBlock#SecureGestureText
+    styles:
+      - TextAlignment=Left
+  - target: LockApp.MainPage > * > Grid#HotspotContainer
+    styles:
+      - Visibility=Collapsed
+  - target: LockApp.MainPage > * > Grid#LockScreenTextContent > Grid
+    styles:
+      - VerticalAlignment:=
+      - RowDefinitions:=
+  - target: LockApp.MainPage > * > Grid#WidgetCanvasPanel
+    styles:
+      - Margin=32
+  - target: LockApp.MainPage > * > StackPanel#WidgetsContainer
+    styles:
+      - HorizontalAlignment=Left
+  - target: LockApp.MainPage > * > StackPanel#WidgetGroupPanel
+    styles:
+      - Margin=0
+  - target: LockApp.MainPage > * > Grid#WidgetFrameGrid
+    styles:
+      - Background:=$NativeAcrylic2
+      - BorderBrush=$TaskbarBorderStroke
+      - BorderThickness=1
+      - CornerRadius=8
+  - target: LockApp.MainPage > * > ContentPresenter#WidgetContent
+    styles:
+      - Background=Transparent
+  - target: LockApp.MainPage > * > Border#WidgetBorder
+    styles:
+      - BorderThickness=0
+  - target: LockApp.MainPage > * > StackPanel#WidgetGroupPanel > ContentPresenter > LockCanvas.LockCanvasWidgetFrame > Grid > Border
+    styles:
+      - BorderThickness=0
+  - target: LockApp.MainPage > * > Grid#MediaControlsContainer
+    styles:
+      - Height=Auto
+      - Width=Auto
+      - HorizontalAlignment=0
+      - VerticalAlignment=0
+      - Margin=0,0,0,0
+      - MaxWidth=Infinity
+      - MaxHeight=Infinity
+      - MinWidth=0
+      - MinHeight=0
+      - Canvas.ZIndex=99
+  - target: LockApp.MainPage > * > Grid#MediaTransportControls
+    styles:
+      - Background:=transparent
+      - BorderBrush=transparent
+      - BorderThickness=0
+      - CornerRadius=0
+      - MaxWidth=Infinity
+      - MaxHeight=Infinity
+      - MinWidth=0
+      - MinHeight=0
+      - HorizontalAlignment=0
+      - VerticalAlignment=0
+      - Width=Auto
+      - Height=32
+      - Padding=4,0
+  - target: LockApp.MainPage > * > Grid#ThumbnailImageArea
+    styles:
+      - Width=Auto
+      - Height=Auto
+      - MinWidth=24
+      - MinHeight=24
+      - MaxWidth=48
+      - MaxHeight=24
+      - Margin=0,0,8,0
+      - CornerRadius=4
+  - target: LockApp.MainPage > * > Grid#ThumbnailImageArea > Border
+    styles:
+      - CornerRadius=4
+  - target: LockApp.MainPage > * > Grid#MediaTransportControls > StackPanel
+    styles:
+      - VerticalAlignment=1
+      - Margin=0,0,4,0
+      - Orientation=Horizontal
+      - Spacing=0
+  - target: LockApp.MainPage > * > Grid#MediaTransportControls > StackPanel > TextBlock
+    styles:
+      - TextAlignment=Left
+      - FontSize=14
+      - FontWeight=Normal
+      - FontFamily=Segoe UI Variable
+  - target: LockApp.MainPage > * > Grid#MediaTransportControls > StackPanel > TextBlock[1]
+    styles:
+      - Margin=0,0,0,0
+      - Foreground=#FFFFFF
+      - TextWrapping=2
+      - MaxLines=1
+  - target: LockApp.MainPage > * > Grid#MediaTransportControls > StackPanel > TextBlock[2]
+    styles:
+      - Margin=4,0,0,0
+      - Foreground=#BBFFFFFF
+      - TextWrapping=2
+      - MaxLines=1
+  - target: LockApp.MainPage > * > Grid#MediaTransportControls > ListView
+    styles:
+      - HorizontalAlignment=3
+      - VerticalAlignment=1
+      - Grid.Column=3
+      - Height=Auto
+      - Width=Auto
+      - Margin=0,0,0,0
+  - target: LockApp.MainPage > * > Grid#MediaTransportControls > ListView > * > StackPanel
+    styles:
+      - Margin=0,0,0,0
+      - Spacing=4
+  - target: LockApp.MainPage > * > Windows.UI.Xaml.Controls.Primitives.RepeatButton#PreviousButton
+    styles:
+      - Margin=0,0,0,0
+  - target: LockApp.MainPage > * > Windows.UI.Xaml.Controls.Primitives.RepeatButton#PreviousButton > ContentPresenter#ContentPresenter@CommonStates > TextBlock
+    styles:
+      - Foreground@Normal=#FFFFFF
+      - Foreground@PointerOver=#FFFFFF
+      - Text=
+      - FontSize=14
+  - target: LockApp.MainPage > * > Button#PlayPauseButton
+    styles:
+      - Margin=0,0,0,0
+  - target: LockApp.MainPage > * > Button#PlayPauseButton > ContentPresenter#ContentPresenter@CommonStates > TextBlock
+    styles:
+      - Foreground@Normal=#FFFFFF
+      - Foreground@PointerOver=#FFFFFF
+      - FontSize=14
+  - target: LockApp.MainPage > * > Windows.UI.Xaml.Controls.Primitives.RepeatButton#NextButton
+    styles:
+      - Margin=0,0,0,0
+  - target: LockApp.MainPage > * > Windows.UI.Xaml.Controls.Primitives.RepeatButton#NextButton > ContentPresenter#ContentPresenter@CommonStates > TextBlock
+    styles:
+      - Foreground@Normal=#FFFFFF
+      - Foreground@PointerOver=#FFFFFF
+      - Text=
+      - FontSize=14
+  - target: LockApp.MainPage > * > Windows.UI.Xaml.Controls.Primitives.RepeatButton#PreviousButton > ContentPresenter#ContentPresenter@CommonStates
+    styles:
+      - Background@Disabled:=transparent
+      - Background@Normal:=transparent
+      - Background@PointerOver:=$NormalBtn
+      - Background@Pressed:=$PressedBtn
+      - BorderBrush@Disabled:=transparent
+      - BorderBrush@Normal:=transparent
+      - BorderBrush@PointerOver:=$ButtonBorderAlt
+      - BorderBrush@Pressed:=$ButtonBorderAlt
+      - BorderThickness=1
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=4
+      - Width=24
+      - Height=24
+      - Padding=0
+  - target: LockApp.MainPage > * > Button#PlayPauseButton > ContentPresenter#ContentPresenter@CommonStates
+    styles:
+      - Background@Disabled:=transparent
+      - Background@Normal:=transparent
+      - Background@PointerOver:=$NormalBtn
+      - Background@Pressed:=$PressedBtn
+      - BorderBrush@Disabled:=transparent
+      - BorderBrush@Normal:=transparent
+      - BorderBrush@PointerOver:=$ButtonBorderAlt
+      - BorderBrush@Pressed:=$ButtonBorderAlt
+      - BorderThickness=1
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=4
+      - Width=24
+      - Height=24
+      - Padding=0
+  - target: LockApp.MainPage > * > Windows.UI.Xaml.Controls.Primitives.RepeatButton#NextButton > ContentPresenter#ContentPresenter@CommonStates
+    styles:
+      - Background@Disabled:=transparent
+      - Background@Normal:=transparent
+      - Background@PointerOver:=$NormalBtn
+      - Background@Pressed:=$PressedBtn
+      - BorderBrush@Disabled:=transparent
+      - BorderBrush@Normal:=transparent
+      - BorderBrush@PointerOver:=$ButtonBorderAlt
+      - BorderBrush@Pressed:=$ButtonBorderAlt
+      - BorderThickness=1
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=4
+      - Width=24
+      - Height=24
+      - Padding=0
+  - target: LockApp.MainPage > * > Grid#AlarmsIconPanelPadding
+    styles:
+      - Visibility=Collapsed
+  - target: LockApp.MainPage > * > Grid#AlarmsIconPanel
+    styles:
+      - Visibility=Collapsed
+  - target: LockApp.MainPage > * > Grid#NetWorkAndBatteryIcon
+    styles:
+      - Margin=0,0,0,0
+      - Padding=0
+      - Height=32
+      - Width=Auto
+      - HorizontalAlignment=3
+      - VerticalAlignment=0
+  - target: LockApp.MainPage > * > Border#BackplateBorder
+    styles:
+      - Margin=0,0,0,0
+      - Padding=0,0,0,-1
+      - Height=Auto
+      - Width=Auto
+      - HorizontalAlignment=3
+      - VerticalAlignment=0
+      - Background:=$NativeAcrylic2
+      - BorderBrush:=$TaskbarBorderStroke
+      - BorderThickness=0,0,0,1
+      - CornerRadius=0
+      - BackgroundSizing=0
+  - target: LockApp.MainPage > * > Grid#StatusProviderPanelV2
+    styles:
+      - ColumnDefinitions:=<ColumnDefinitionCollection><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></ColumnDefinitionCollection>
+  - target: LockApp.MainPage > * > Grid#StatusProviderPanelV2 > Grid[1]
+    styles:
+      - Margin=0
+      - Padding=0
+      - Height=Auto
+      - Width=Auto
+      - HorizontalAlignment=1
+      - VerticalAlignment=1
+      - Grid.Column=1
+  - target: LockApp.MainPage > * > Grid#StatusProviderPanelV2 > Grid[1] > TextBlock
+    styles:
+      - Margin=0
+      - HorizontalAlignment=1
+      - VerticalAlignment=1
+      - FontSize=16
+      - FontWeight=Normal
+      - FontFamily=Segoe Fluent Icons
+  - target: LockApp.MainPage > * > Grid#StatusProviderPanelV2 > Grid[2]
+    styles:
+      - Margin=12,0,0,0
+      - Padding=0
+      - Height=Auto
+      - Width=Auto
+      - HorizontalAlignment=1
+      - VerticalAlignment=1
+      - Grid.Column=2
+  - target: LockApp.MainPage > * > Grid#StatusProviderPanelV2 > Grid[2] > Grid
+    styles:
+      - Margin=0
+      - Padding=0
+      - Height=Auto
+      - Width=Auto
+      - HorizontalAlignment=1
+      - VerticalAlignment=1
+  - target: LockApp.MainPage > * > Grid#StatusProviderPanelV2 > Grid[2] > Grid > TextBlock
+    styles:
+      - Margin=0
+      - HorizontalAlignment=1
+      - VerticalAlignment=1
+      - FontSize=16
+      - FontWeight=Normal
+  - target: LockApp.MainPage > * > Grid#StatusProviderPanelV2 > Grid[2] > TextBlock#BatteryPercentageTextBlock
+    styles:
+      - Margin=4,0,0,0
+      - HorizontalAlignment=1
+      - VerticalAlignment=1
+      - FontSize=12
+      - FontWeight=Normal
+      - FontFamily=Segoe UI Variable
 themeResourceVariables:
   - // -#- Actual Windows 11 WinUI3 & Modern UWP ThemeResource Values -#-
   - // ControlFill (Buttons Fill)
