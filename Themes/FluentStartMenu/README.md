@@ -10,6 +10,15 @@ This theme includes some UI tweaks, and they are:
 * Better navigation pane in fullscreen Windows 10 Start Menu.
 
 
+## Enabling Windows 10 Start menu on Windows 11
+
+If you're already using the Windows 10 Start menu, you can skip this step.
+
+* Install [ExplorerPatcher](https://github.com/valinet/ExplorerPatcher).
+* Once installed, open **Properties (ExplorerPatcher)** via the Start menu or right-click the taskbar > **Properties**.
+* Go to **Start menu** > **Start menu style** > **Windows 10** > **Restart File Explorer**.
+
+
 ## Previews
 
 Windows 10 Start Menu Win11-fied (inspired by [ModernStartMenu](https://github.com/ramensoftware/windows-11-start-menu-styling-guide/blob/main/Themes/ModernStartMenu/README.md)):
