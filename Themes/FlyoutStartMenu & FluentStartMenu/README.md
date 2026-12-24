@@ -50,6 +50,7 @@ Optional Restyled Lockscreen:
   <img src="Optional-Lockscreen.png" alt="Optional Restyled Lock Screen" width="50%">
 </a>
 
+## Notes
 
 > [!IMPORTANT]
 > This theme's Windows 11 Start Menu is designed for the [new Windows 11 Start menu](https://microsoft.design/articles/start-fresh-redesigning-windows-start-menu/) that is available on version 24H2 and later, and the Windows 10 Start Menu theme needs [ExplorerPatcher](https://github.com/valinet/ExplorerPatcher)'s Windows 10 Start Menu to work as intended.
