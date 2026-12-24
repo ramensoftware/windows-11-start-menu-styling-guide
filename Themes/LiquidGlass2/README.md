@@ -274,6 +274,9 @@ controlStyles:
   - target: ScrollViewer#ContentScrollViewer > Border
     styles:
       - Background=Transparent
+  - target: ScrollViewer#ContentScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > Grid
+    styles:
+      - Background=Transparent
   - target: ContentControl#Title
     styles:
       - Background=Transparent
@@ -305,6 +308,7 @@ controlStyles:
       - BorderThickness=1
       - CornerRadius=16
       - FontWeight=Medium
+      - Foreground:=<SolidColorBrush Color="{ThemeResource DialogButtonText}" />
   - target: Grid#RightCompanionContainerGrid
     styles:
       - Height=Auto
@@ -1018,6 +1022,8 @@ themeResourceVariables:
   - FolderTileHoverBg@Light=#38FFFFFF
   - PinnedListBg@Dark=#39151515
   - PinnedListBg@Light=#24D8DEE8
+  - DialogButtonText@Dark=#FFFFFFFF
+  - DialogButtonText@Light=#E4000000
   - SecondaryBtnBg@Dark=#25FFFFFF
   - SecondaryBtnBg@Light=#2CE4E8EE
   - SecondaryBtnBorder@Dark=#20FFFFFF
