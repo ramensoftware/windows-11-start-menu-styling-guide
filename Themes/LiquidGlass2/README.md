@@ -9,13 +9,11 @@
 ![Screenshot](searchscreenshotnewer.png)
 ![Screenshot](searchscreenshotnewerwhite.png)
 
-
 > [!IMPORTANT]
 > Tested on Windows build 26300.10253, the latest version at the time of writing.
 > This theme is designed for the [redesigned Windows 11 Start menu](https://microsoft.design/articles/start-fresh-redesigning-windows-start-menu/) that is available on version 24H2 and later.
 
 > [!NOTE]
-> This theme is made for dark mode only.
 > This theme might require at least an 8th or 10th generation Intel CPU.
 
 ## Theme selection
@@ -804,7 +802,7 @@ controlStyles:
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource WinSBorderTop}" Offset="0" /><GradientStop Color="{ThemeResource BorderMid30High}" Offset="0.1" /><GradientStop Color="{ThemeResource BorderCore10High}" Offset="0.3" /><GradientStop Color="{ThemeResource BorderCore10High}" Offset="0.7" /><GradientStop Color="{ThemeResource BorderMid30High}" Offset="0.9" /><GradientStop Color="{ThemeResource SpecEdgeSilverAlt}" Offset="1" /></LinearGradientBrush>
       - Shadow:=<ThemeShadow />
       - Translation=0,0,48
-      - // Inner dark bevel layer - Margin=-7 matches BackPlate Padding=7 so the dual-border bevel sits flush on all 4 sides
+      - // Inner dark bevel layer - negative Margin covers the Padding of BackPlate
   - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Grid#BackPlate > Microsoft.UI.Xaml.IUIElementOverrides#ComposerStatusControl > Grid > Border
     styles:
       - Background:=<WindhawkBlur BackgroundSource="ScreenBackdrop" BlurAmount="7" TintColor="{ThemeResource WinSGlassBg}" TintSaturation="1.5" />
@@ -969,7 +967,6 @@ controlStyles:
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.05" ScaleY="1.05" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
       - // Accent glass pill fill and hover/press bounce for clickable file paths inside expanded cards
-  
 themeResourceVariables:
   - AccentColor@Dark={ThemeResource SystemAccentColorLight1}
   - AccentColor@Light={ThemeResource SystemAccentColorDark1}
