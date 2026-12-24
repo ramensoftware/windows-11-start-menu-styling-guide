@@ -3514,3 +3514,4 @@ Credits for all the people that inspired me & helped me make this theme:
   - [ndrew6075](https://github.com/ndrew6075) - for the inspiration & helping me make the win 10 start menu.
   - [MohsinHasanPc](https://github.com/mohsinhasanpc) - for helping me get more targets.
   - [AromaKitsune](https://github.com/AromaKitsune) - for helping me get more targets.
+  - [Ivirius](https://github.com/IviriusMain) - for helping me get more targets.
