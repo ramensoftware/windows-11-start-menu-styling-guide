@@ -514,7 +514,6 @@ controlStyles:
   - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot > Grid#AnimationRoot > Grid#MainMenu > Grid#MainContent > Grid#NavPanePlaceholder > StartDocked.NavigationPaneView#UserControl > Grid#RootPanel > StartDocked.UserTileView#UserTile > StartDocked.NavigationPaneButton#UserTileButton > Grid > ContentPresenter#ContentPresenter > Grid > Grid#UserTileIcon > Windows.UI.Xaml.Shapes.Ellipse
     styles:
       - Margin=0
-      - Padding=0
       - Height=Auto
       - Width=Auto
       - VerticalAlignment=3
@@ -832,14 +831,6 @@ controlStyles:
       - VerticalAlignment=3
       - Width=Auto
       - Height=Auto
-  - target: StartMenu.FolderModal#StartFolderModal > Grid#Root > Rectangle#LightDismissLayer
-    styles:
-      - Margin=0
-      - Padding=0
-      - HorizontalAlignment=3
-      - VerticalAlignment=3
-      - Width=Auto
-      - Height=Auto
   - target: StartMenu.FolderModal#StartFolderModal > Grid#Root > Border
     styles:
       - Background:=$NativeAcrylic3
@@ -879,7 +870,7 @@ controlStyles:
       - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
       - BackgroundSizing=InnerBorderEdge
       - CornerRadius=4
-      - Padding@Normal=0,0,0,0,-1
+      - Padding@Normal=0,0,0,-1
       - Padding@PointerOver=0,0,0,-2
       - Padding@Pressed=0,0,0,-2
       - Padding@Focused=0,0,0,-2
@@ -986,7 +977,7 @@ controlStyles:
       - Padding=0
   - target: StartMenu.FolderModal#StartFolderModal > Grid#Root > ContentControl#ContentControl > ContentPresenter > StartMenu.UniversalTileContainer#UniversalTileContainer > Grid#GridViewContainer > Grid > GridView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid > GridViewItem > Border#ContentBorder > Grid#DroppedFlickerWorkaroundWrapper > ContentPresenter#ContentPresenter
     styles:
-      - HorizontalContentAligment=1
+      - HorizontalContentAlignment=1
       - VerticalContentAlignment=1
   - target: StartMenu.FolderModal#StartFolderModal > Grid#Root > ContentControl#ContentControl > ContentPresenter > StartMenu.UniversalTileContainer#UniversalTileContainer > Grid#GridViewContainer > Grid > GridView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid > GridViewItem > Border#ContentBorder > Grid#DroppedFlickerWorkaroundWrapper > ContentPresenter#ContentPresenter > Grid
     styles:
@@ -1021,19 +1012,6 @@ controlStyles:
   - target: StartMenu.FolderModal#StartFolderModal > * > Grid#DroppedFlickerWorkaroundWrapper > ContentPresenter#ContentPresenter > Grid > TextBlock
     styles:
       - Visibility=1
-  - target: StartMenu.FolderModal#StartFolderModal > Grid#Root > ContentControl#ContentControl > ContentPresenter > StartMenu.UniversalTileContainer#UniversalTileContainer > Grid#GridViewContainer > Grid > GridView > ItemsWrapGrid > GridViewItem > Border#ContentBorder > Grid#DroppedFlickerWorkaroundWrapper > ContentPresenter#ContentPresenter
-    styles:
-      - HorizontalContentAlignment=1
-      - VerticalContentAlignment=1
-  - target: StartMenu.FolderModal#StartFolderModal > Grid#Root > ContentControl#ContentControl > ContentPresenter > StartMenu.UniversalTileContainer#UniversalTileContainer > Grid#GridViewContainer > Grid > GridView > ItemsWrapGrid > GridViewItem > Border#ContentBorder > Grid#DroppedFlickerWorkaroundWrapper > ContentPresenter#ContentPresenter > Grid
-    styles:
-      - Margin=0
-      - Padding=0,0,0,0
-      - RowDefinitions:=<ColumnDefinitionCollection><ColumnDefinition Width="*"/></ColumnDefinitionCollection>
-      - HorizontalAlignment=3
-      - VerticalAlignment=3
-      - Width=Auto
-      - Height=Auto
   - target: StartMenu.FolderModal#StartFolderModal > Grid#Root > ContentControl#ContentControl > ContentPresenter > StartMenu.UniversalTileContainer#UniversalTileContainer > Grid#GridViewContainer > Grid > GridView > * > Grid#LogoContainer
     styles:
       - Margin=0
@@ -1086,7 +1064,7 @@ controlStyles:
       - CornerRadius=4
   - target: StartMenu.PinnedList#StartMenuPinnedList > Grid#Root > GridView#PinnedList > * > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid > GridViewItem > Border#ContentBorder > Grid#DroppedFlickerWorkaroundWrapper > ContentPresenter#ContentPresenter
     styles:
-      - HorizontalContentAligment=1
+      - HorizontalContentAlignment=1
       - VerticalContentAlignment=1
   - target: StartMenu.PinnedList#StartMenuPinnedList > Grid#Root > GridView#PinnedList > * > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid > GridViewItem > Border#ContentBorder > Grid#DroppedFlickerWorkaroundWrapper > ContentPresenter#ContentPresenter > Grid
     styles:
@@ -2381,22 +2359,6 @@ controlStyles:
       - RevealBackground:=transparent
       - RevealBackgroundShowsAboveContent=False
       - RevealBorderThickness=0
-  - target: Grid
-    styles:
-      - PointerOverBackground:=transparent
-      - PressedBackground:=transparent
-      - RevealBorderBrush:=Transparent
-      - RevealBackground:=transparent
-      - RevealBackgroundShowsAboveContent=False
-      - RevealBorderThickness=0
-  - target: Button
-    styles:
-      - PointerOverBackground:=transparent
-      - PressedBackground:=transparent
-      - RevealBorderBrush:=Transparent
-      - RevealBackground:=transparent
-      - RevealBackgroundShowsAboveContent=False
-      - RevealBorderThickness=0
   - target: StartUI.AllAppsGridListViewItem > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter
     styles:
       - Width=Auto
@@ -2953,7 +2915,7 @@ controlStyles:
       - FontSize=14
   - target: JumpViewUI.ItemNotFoundFlyoutControl > * > TextBlock
     styles:
-      - FontFamily=$fontFamily
+      - FontFamily=Segoe UI Variable
   - target: JumpViewUI.JumpListCategoryHeaderControl > Grid > TextBlock#HeadingTextBlock
     styles:
       - Margin=0,0,0,0
@@ -3139,7 +3101,7 @@ controlStyles:
   - target: Canvas > StartUI.StartSizingFrame > StartUI.StartSizingFramePanel@ScreenPosition > * > TextBox > Grid > Button#DeleteButton > Grid > Border > TextBlock#GlyphElement
     styles:
       - Foreground:=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" />
-  - target: Canvas > StartUI.StartSizingFrame > StartUI.StartSizingFramePanel@ScreenPosition > * > TextBox > Grid > Button#DeleteButton > Grid@CommonStates > Border
+  - target: Canvas > StartUI.StartSizingFrame > StartUI.StartSizingFramePanel > * > TextBox > Grid > Button#DeleteButton > Grid@CommonStates > Border
     styles:
       - Background:=transparent
       - Background@PointerOver:=$NormalBtn
