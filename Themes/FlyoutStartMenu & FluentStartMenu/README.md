@@ -3142,17 +3142,22 @@ controlStyles:
       - RowDefinitions:=
   - target: LockApp.MainPage > * > Grid#WidgetCanvasPanel
     styles:
-      - Margin=32
+      - Margin=36,0,-36,12
+      - Padding=0
   - target: LockApp.MainPage > * > StackPanel#WidgetsContainer
     styles:
-      - HorizontalAlignment=Left
+      - HorizontalAlignment=1
+      - VerticalAlignment=2
+      - Margin=0
+      - Padding=0
   - target: LockApp.MainPage > * > StackPanel#WidgetGroupPanel
     styles:
       - Margin=0
+      - Padding=0
   - target: LockApp.MainPage > * > Grid#WidgetFrameGrid
     styles:
-      - Background:=$NativeAcrylic2
-      - BorderBrush=$TaskbarBorderStroke
+      - Background:=$FlyoutBackground
+      - BorderBrush=$FlyoutBorderStroke
       - BorderThickness=1
       - CornerRadius=8
   - target: LockApp.MainPage > * > ContentPresenter#WidgetContent
@@ -3160,7 +3165,8 @@ controlStyles:
       - Background=Transparent
   - target: LockApp.MainPage > * > Border#WidgetBorder
     styles:
-      - BorderThickness=0
+      - BorderBrush=$FlyoutBorderStroke
+      - BorderThickness=10
   - target: LockApp.MainPage > * > StackPanel#WidgetGroupPanel > ContentPresenter > LockCanvas.LockCanvasWidgetFrame > Grid > Border
     styles:
       - BorderThickness=0
