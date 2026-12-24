@@ -10,10 +10,9 @@ This theme includes some UI tweaks, and they are:
 * Search restyled to match [Fluent 2 UI Design Guidelines](https://www.figma.com/design/u2XrqhNyfN1xvOgnhuIcuC/Windows-UI-kit--Community-?node-id=72491-280391&p=f&t=d2STytHwsq3CWnMD-0).
 * Pinned List Show More/Less functionality is turned into a Show/Hide pinned list function.
 * Pinned List items are resized to match taskbar icon size for a much more compact look (folder items included).
-* All Apps becomes the only one scrollable via SideBySide layout.
+* All Apps gets its own scrollable area via SideBySide layout.
 * All Copilot UI elements are restyled to match Fluent 2 UI Design Guidelines.
 * Lock Screen Restyled to look like it has a status bar & a big clock.
-
 
 ## Previews
 
@@ -23,20 +22,17 @@ Windows 11 Start Menu with SideBySide layout:
   <img src="WithSideBySide.png" alt="With SideBySide Layout (Default for theme)" width="50%">
 </a>
 
-
 Windows 11 Start Menu without SideBySide layout (Windows Default layout):
 
 <a href="WithoutSideBySide.png">
-  <img src="WithoutSideBySide.png" alt="With SideBySide Layout (Windows 11 Native Default)" width="50%">
+  <img src="WithoutSideBySide.png" alt="Without SideBySide Layout (Windows 11 Native Default)" width="50%">
 </a>
-
 
 Windows 11 New Search Native-fied:
 
 <a href="NewSearch.png">
   <img src="NewSearch.png" alt="New Search Native-fied" width="50%">
 </a>
-
 
 Optional Restyled Lockscreen:
 
@@ -50,8 +46,7 @@ Optional Restyled Lockscreen:
 > This theme's Windows 11 Start Menu is designed for the [new Windows 11 Start menu](https://microsoft.design/articles/start-fresh-redesigning-windows-start-menu/) that is available on version 24H2 and later.
 
 > [!NOTE]
-> If you want to change the New Search Menu's position & size, or youre using [Compact Start Menu](https://windhawk.net/mods/compact-start-menu) mod, look at the **Additional steps** below, and if you want to get the Restyled Lock Screen, look at the **Optional configuration** below.
-
+> If you want to change the New Search Menu's position & size, or you're using [Compact Start Menu](https://windhawk.net/mods/compact-start-menu) mod, look at the **Additional steps** below, and if you want to get the Restyled Lock Screen, look at the **Optional configuration** below.
 
 ## Additional steps
 
@@ -75,7 +70,7 @@ The **Start Menu Size** mod is required to change the width and height of the se
 Style Constants to change the position/size of the new search:
 
 <details>
-<summary>Start Menu Size (click to expand)</summary>
+<summary>New Search Position & Size Style Constants (click to expand)</summary>
 
   ```yaml
   - //// Config
@@ -100,7 +95,6 @@ Style Constant to add [Compact Start Menu](https://windhawk.net/mods/compact-sta
   ```
 </details>
 
-
 ## Optional configuration
 
 To enable Restyled Lockscreen, look inside for a tutorial:
@@ -113,8 +107,7 @@ To enable Restyled Lockscreen, look inside for a tutorial:
   </a>
 </details>
 
-
-A style to make Start Menu appear from the left/right:
+A style to make Start Menu appear from the left/right. It requires a left-aligned taskbar, otherwise the Start Menu opens in the wrong place:
 
 <details>
 <summary>Start Left Appearing Animation - Bottom Taskbar (click to expand)</summary>
@@ -3589,10 +3582,10 @@ webContentStyles:
 
 Credits for all the people that inspired me & helped me make this theme:
   - [m417z](https://github.com/m417z) - for creating the mod & SideBySide layout.
-  - [Nimai-HK](https://github.com/Nimai-HK) - helped me improved the theme.
-  - [Lockframe](https://github.com/Lockframe) - helped me improved the theme.
+  - [Nimai-HK](https://github.com/Nimai-HK) - helped me improve the theme.
+  - [Lockframe](https://github.com/Lockframe) - helped me improve the theme.
   - [PhantomNimbi](https://github.com/PhantomNimbi) - for the fluid animations.
-  - [WasiXGamer](https://github.com/wasixgamer) - helped me improved the theme.
+  - [WasiXGamer](https://github.com/wasixgamer) - helped me improve the theme.
   - [kaoshipaws](https://k4oshi.top/) (classic Start menu) - for helping me get more targets & get winui themeresources.
   - [Tails](https://github.com/milestprower92) - for helping me get more targets
   - [Nathaniel4JC](https://github.com/Nathaniel4JC) - for the inspiration.
