@@ -159,7 +159,7 @@ following themes are available:
 | [Command Center](Themes/Command%20Center/README.md) | [![Command Center](Themes/Command%20Center/screenshot-small.png)](Themes/Command%20Center/screenshot.png)
 | [FullScreen](Themes/FullScreen/README.md) | [![FullScreen](Themes/FullScreen/screenshot-small.png)](Themes/FullScreen/screenshot.png)
 | [FrostyGlass](Themes/FrostyGlass/README.md) | [![FrostyGlass](Themes/FrostyGlass/screenshot-small.png)](Themes/FrostyGlass/screenshot.png)
-| [FlyoutStartMenu](Themes/FlyoutStartMenu/README.md) | [![FlyoutStartMenu](Themes/FlyoutStartMenu/screenshot-small1.png)](Themes/FlyoutStartMenu/screenshot1.png)
+| [FlyoutStartMenu](Themes/FlyoutStartMenu/README.md) | [![FlyoutStartMenu](Themes/FlyoutStartMenu/screenshot-small.png)](Themes/FlyoutStartMenu/screenshot.png)
 | [OS26 Tahoe App Launcher](Themes/OS26%20Tahoe%20App%20Launcher/README.md) | [![OS26 Tahoe App Launcher](Themes/OS26%20Tahoe%20App%20Launcher/screenshot-small.png)](Themes/OS26%20Tahoe%20App%20Launcher/screenshot.png)
 | [Raycast](Themes/Raycast/README.md) | [![Raycast](Themes/Raycast/screenshot-small.png)](Themes/Raycast/screenshot.png)
 | [LumiPill](Themes/LumiPill/README.md) | [![LumiPill](Themes/LumiPill/screenshot-small.png)](Themes/LumiPill/screenshot.png)
@@ -176,7 +176,7 @@ imported manually. For details, see their respective README files.
 | ---- | ----------
 | [ModernStartMenu](Themes/ModernStartMenu/README.md) | [![ModernStartMenu](Themes/ModernStartMenu/screenshot-small.png)](Themes/ModernStartMenu/screenshot.png)
 | [Hybrid](Themes/Hybrid/README.md) | [![Hybrid](Themes/Hybrid/screenshot-small.png)](Themes/Hybrid/screenshot.png)
-| [FluentStartMenu](Themes/FluentStartMenu/README.md) | [![FluentStartMenu](Themes/FluentStartMenu/screenshot-small2.png)](Themes/FluentStartMenu/screenshot2.png)
+| [FluentStartMenu](Themes/FluentStartMenu/README.md) | [![FluentStartMenu](Themes/FluentStartMenu/screenshot-small.png)](Themes/FluentStartMenu/screenshot.png)
 
 ## Troubleshooting
 
