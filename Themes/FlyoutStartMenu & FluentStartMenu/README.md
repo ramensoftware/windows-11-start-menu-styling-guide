@@ -3511,7 +3511,7 @@ Credits for all the people that inspired me & helped me make this theme:
   - [Nathaniel4JC](https://github.com/Nathaniel4JC) - for the inspiration.
   - [OsamaJT](https://github.com/OsamaHJT) - for helping me get more targets & understand how the mod works.
   - [Sand216](https://github.com/Sand216) - for the fluid animations.
-  - [ndrew6075](https://github.com/ndrew6075) - for the inspiration & helping me make the win 10 start menu.
+  - [ndrew6075](https://github.com/ndrew6075) - for the inspiration, helping me get more targets, telling me the correct fluent 2 ui design guidelines, & helping me make the win 10 start menu.
   - [MohsinHasanPc](https://github.com/mohsinhasanpc) - for helping me get more targets.
   - [AromaKitsune](https://github.com/AromaKitsune) - for helping me get more targets.
-  - [Ivirius](https://github.com/IviriusMain) - for helping me get more targets.
+  - [Ivirius](https://github.com/IviriusMain) - for the inspiration & concepts.
