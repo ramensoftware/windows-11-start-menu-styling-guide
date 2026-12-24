@@ -3331,10 +3331,6 @@ controlStyles:
   - target: LockApp.MainPage > * > ContentPresenter#WidgetContent
     styles:
       - Background=Transparent
-  - target: LockApp.MainPage > * > Border#WidgetBorder
-    styles:
-      - BorderBrush=$FlyoutBorderStroke
-      - BorderThickness=10
   - target: LockApp.MainPage > * > StackPanel#WidgetGroupPanel > ContentPresenter > LockCanvas.LockCanvasWidgetFrame > Grid > Border
     styles:
       - BorderThickness=0
