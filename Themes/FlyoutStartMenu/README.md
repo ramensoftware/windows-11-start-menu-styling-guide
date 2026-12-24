@@ -2193,7 +2193,6 @@ controlStyles:
       - BorderThickness=0,1,0,0
       - CornerRadius=0
       - Margin=-8,8,-7,-16
-      - Padding=0,1,-1,8
   - target: RunUX.ResultsHeightPresenter#ResultsHeightPresenter
     styles:
       - Grid.Row=2
