@@ -42,19 +42,13 @@ The theme styles can also be imported manually. To do that, follow these steps:
 styleConstants:
   - Glass=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource HoverGlassTint}" TintOpacity="0.1" />
   - BorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource MainBorderEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource MainBorderCore}" Offset="0.25" /><GradientStop Color="{ThemeResource MainBorderCore}" Offset="0.75" /><GradientStop Color="{ThemeResource MainBorderEdge}" Offset="1" /></LinearGradientBrush>
-  - BorderBrush2=<WindhawkBlur BlurAmount="10" TintColor="{ThemeResource BorderBrush2Tint}" TintOpacity="0.3"/>
   - BorderThickness=0.3,1,0.3,1
   - CornerRadius=25
   - GlassDark=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource MainGlassBg}" TintSaturation="1.3" />
   - GlassDark2=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource FolderFlyoutGlassBg}" TintSaturation="1.3" />
-  - GlassDarkTitles=<WindhawkBlur BlurAmount="7" TintColor="{ThemeResource TitlePillGlassBg}"/>
   - GlassDarkBottomTray=<WindhawkBlur BlurAmount="14" TintColor="{ThemeResource BottomTrayGlassBg}"/>
   - fluidBorder=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="{ThemeResource FluidBorderTop}" /><GradientStop Offset="0.2" Color="{ThemeResource FluidBorderMid1}" /><GradientStop Offset="0.65" Color="{ThemeResource FluidBorderMid2}" /><GradientStop Offset="1" Color="{ThemeResource FluidBorderBottom}" /></LinearGradientBrush>
   - startItemFluidBorder=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="{ThemeResource StartItemBorderTop}" /><GradientStop Offset="0.2" Color="{ThemeResource StartItemBorderMid1}" /><GradientStop Offset="0.65" Color="{ThemeResource StartItemBorderMid2}" /><GradientStop Offset="1" Color="{ThemeResource StartItemBorderBottom}" /></LinearGradientBrush>
-  - fluidNormal=<SolidColorBrush Color="{ThemeResource ControlFillColorDefault}" />
-  - fluidHover=<SolidColorBrush Color="{ThemeResource ControlFillColorSecondary}" />
-  - fluidPressed=<SolidColorBrush Color="{ThemeResource ControlFillColorTertiary}" />
-  - GlassDarkSearchPage=<WindhawkBlur BlurAmount="4" TintColor="{ThemeResource SearchPageGlassBg}"/>
 controlStyles:
   - target: Border#AcrylicOverlay
     styles:
@@ -118,11 +112,6 @@ controlStyles:
     styles:
       - Visibility=Visible
       - Background:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.7" />
-  - target: Grid#DroppedFlickerWorkaroundWrapper > Border#BackgroundBorder
-    styles:
-      - Background@PointerOver:=$Glass
-      - Background@Pressed:=$Glass
-      - Background@Selected:=$Glass
   - target: Border#StartDropShadow
     styles:
       - CornerRadius=58
@@ -885,7 +874,7 @@ controlStyles:
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.9" ScaleY="0.9" />
       - // Circular glass highlight + subtle scale on hover/press for each right-side row icon button
-  - target: RunUX.ResultsListView#ResultsList > * > Border#CardSurface, RunUX.ResultsListView#ResultsList > * > Border#CardContent
+  - target: RunUX.ResultsListView#ResultsList > * > Border#CardSurface
     styles:
       - Background:=<SolidColorBrush Color="{ThemeResource PinnedListBg}" />
       - BorderBrush:=$fluidBorder
@@ -986,17 +975,12 @@ themeResourceVariables:
   - AccentColor@Light={ThemeResource SystemAccentColorDark1}
   - HoverGlassTint@Dark={ThemeResource SystemChromeMediumColor}
   - HoverGlassTint@Light=#1C181E26
-  - SubtleFillColorSecondary@Light=#14181E26
-  - SubtleFillColorTertiary@Light=#22181E26
   - StartItemHoverBg@Dark={ThemeResource ControlFillColorDefault}
   - StartItemHoverBg@Light=#32EEF2F8
   - StartItemPressedBg@Dark={ThemeResource ControlFillColorSecondary}
   - StartItemPressedBg@Light=#22DCE2EC
   - StartItemSelectedBg@Dark={ThemeResource ControlFillColorDefault}
   - StartItemSelectedBg@Light=#3CEEF2F8
-  - ControlFillColorDefault@Light=#32EEF2F8
-  - ControlFillColorSecondary@Light=#28DCE2EC
-  - ControlFillColorTertiary@Light=#1ED0D7E2
   - WinSBorderTop@Dark=#70C1C1C1
   - WinSBorderTop@Light=#D9FFFFFF
   - MainGlassBg@Dark=#1A000000
@@ -1047,12 +1031,6 @@ themeResourceVariables:
   - WinSFallbackBg@Light=#D8E8ECF2
   - CardFrameBg@Dark=#16B0B0B0
   - CardFrameBg@Light=#1AD8DEE8
-  - FlatCardSurfaceBg@Dark=#2D151515
-  - FlatCardSurfaceBg@Light=#24DCE2EA
-  - FlatCardSurfaceHoverBg@Dark=#40202020
-  - FlatCardSurfaceHoverBg@Light=#34D0D7E2
-  - CardSurfaceBorder@Dark=#35B5B5B5
-  - CardSurfaceBorder@Light=#301E242C
   - SearchCavityTop@Dark=#6F000000
   - SearchCavityTop@Light=#24000000
   - SearchCavityUpperMid@Dark=#40000000
@@ -1077,8 +1055,6 @@ themeResourceVariables:
   - RowItemSelectedHoverBg@Light=#26181E26
   - RowItemSelectedPressedBg@Dark=#1CFFFFFF
   - RowItemSelectedPressedBg@Light=#2E181E26
-  - ComposerSelectedBg@Dark=#29FFFFFF
-  - ComposerSelectedBg@Light=#1C181E26
   - ComposerSelectedHoverBg@Dark=#33FFFFFF
   - ComposerSelectedHoverBg@Light=#26181E26
   - CircleBtnNormalBg@Dark=#28FFFFFF
@@ -1089,18 +1065,10 @@ themeResourceVariables:
   - CircleBtnPressedBg@Light=#30181E26
   - CircleBtnCheckedHoverBg@Dark=#48FFFFFF
   - CircleBtnCheckedHoverBg@Light=#34181E26
-  - PrimaryCmdBg@Dark=#26FFFFFF
-  - PrimaryCmdBg@Light=#2CE2E6EE
-  - PrimaryCmdFg@Dark=#FFFFFFFF
-  - PrimaryCmdFg@Light={ThemeResource TextOnAccentFillColorPrimary}
-  - PrimaryCmdFgPressed@Dark=#D0FFFFFF
-  - PrimaryCmdFgPressed@Light={ThemeResource TextOnAccentFillColorSecondary}
   - MainBorderEdge@Dark=#70909090
   - MainBorderEdge@Light=#8CFFFFFF
   - MainBorderCore@Dark=#10404040
   - MainBorderCore@Light=#2620242C
-  - BorderBrush2Tint@Dark=#909090
-  - BorderBrush2Tint@Light=#D8DEE8
   - FluidBorderTop@Dark=#2FFFFFFF
   - FluidBorderTop@Light=#8CFFFFFF
   - FluidBorderMid1@Dark=#1AFFFFFF
@@ -1109,10 +1077,6 @@ themeResourceVariables:
   - FluidBorderMid2@Light=#201E242C
   - FluidBorderBottom@Dark=#2F707070
   - FluidBorderBottom@Light=#2C1E242C
-  - FluidBorderSelTop@Dark=#3FFFFFFF
-  - FluidBorderSelTop@Light=#A6FFFFFF
-  - FluidBorderSelBottom@Dark=#3F707070
-  - FluidBorderSelBottom@Light=#381E242C
   - StartItemBorderTop@Dark=#2FFFFFFF
   - StartItemBorderTop@Light=#50FFFFFF
   - StartItemBorderMid1@Dark=#1AFFFFFF
@@ -1167,18 +1131,6 @@ themeResourceVariables:
   - SpecEdgeGentleBot@Light=#61FFFFFF
   - SpecEdgeRowBtn@Dark=#60C1C1C1
   - SpecEdgeRowBtn@Light=#82FFFFFF
-  - CmdBorderTop@Dark=#55FFFFFF
-  - CmdBorderTop@Light=#85FFFFFF
-  - CmdBorderMid@Dark=#20FFFFFF
-  - CmdBorderMid@Light=#241E242C
-  - CmdBorderBot@Dark=#45B0B0B0
-  - CmdBorderBot@Light=#66FFFFFF
-  - CmdBorderHoverTop@Dark=#75FFFFFF
-  - CmdBorderHoverTop@Light=#A0FFFFFF
-  - CmdBorderHoverMid@Dark=#30FFFFFF
-  - CmdBorderHoverMid@Light=#301E242C
-  - CmdBorderHoverBot@Dark=#60D0D0D0
-  - CmdBorderHoverBot@Light=#80FFFFFF
   - BorderMid69@Dark=#50696969
   - BorderMid69@Light=#2E242A32
   - BorderMid60High@Dark=#59606060
@@ -1249,27 +1201,6 @@ themeResourceVariables:
   - BorderCore04Soft@Light=#2614181E
   - BorderCore04Faint@Dark=#10040404
   - BorderCore04Faint@Light=#1C14181E
-  - ComposerListViewItemBackground:=<SolidColorBrush Color="Transparent" />
-  - ComposerListViewItemBackgroundPointerOver:=<SolidColorBrush Color="{ThemeResource RowItemHoverBg}" />
-  - ComposerListViewItemBackgroundPressed:=<SolidColorBrush Color="{ThemeResource RowItemPressedBg}" />
-  - ComposerListViewItemBackgroundSelected:=<SolidColorBrush Color="{ThemeResource ComposerSelectedBg}" />
-  - ComposerListViewItemBackgroundSelectedPointerOver:=<SolidColorBrush Color="{ThemeResource ComposerSelectedHoverBg}" />
-  - ComposerListViewItemBorderBrush:=<SolidColorBrush Color="Transparent" />
-  - ComposerListViewItemBorderBrushPointerOver:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="{ThemeResource FluidBorderTop}" /><GradientStop Offset="0.2" Color="{ThemeResource FluidBorderMid1}" /><GradientStop Offset="0.65" Color="{ThemeResource FluidBorderMid2}" /><GradientStop Offset="1" Color="{ThemeResource FluidBorderBottom}" /></LinearGradientBrush>
-  - ComposerListViewItemBorderBrushSelected:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="{ThemeResource FluidBorderSelTop}" /><GradientStop Offset="0.2" Color="{ThemeResource FluidBorderMid1}" /><GradientStop Offset="0.65" Color="{ThemeResource FluidBorderMid2}" /><GradientStop Offset="1" Color="{ThemeResource FluidBorderSelBottom}" /></LinearGradientBrush>
-  - ComposerListViewItemSelectionPillBrush:=<SolidColorBrush Color="{ThemeResource AccentColor}" />
-  - ComposerPrimaryCommandBackground:=<SolidColorBrush Color="{ThemeResource PrimaryCmdBg}" />
-  - ComposerPrimaryCommandBackgroundPointerOver:=<SolidColorBrush Color="{ThemeResource CircleBtnHoverBg}" />
-  - ComposerPrimaryCommandBackgroundPressed:=<SolidColorBrush Color="{ThemeResource RowItemPressedBg}" />
-  - ComposerPrimaryCommandBorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="{ThemeResource CmdBorderTop}" /><GradientStop Offset="0.5" Color="{ThemeResource CmdBorderMid}" /><GradientStop Offset="1" Color="{ThemeResource CmdBorderBot}" /></LinearGradientBrush>
-  - ComposerPrimaryCommandBorderBrushPointerOver:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="{ThemeResource CmdBorderHoverTop}" /><GradientStop Offset="0.5" Color="{ThemeResource CmdBorderHoverMid}" /><GradientStop Offset="1" Color="{ThemeResource CmdBorderHoverBot}" /></LinearGradientBrush>
-  - ComposerPrimaryCommandForeground:=<SolidColorBrush Color="{ThemeResource PrimaryCmdFg}" />
-  - ComposerPrimaryCommandForegroundPointerOver:=<SolidColorBrush Color="{ThemeResource PrimaryCmdFg}" />
-  - ComposerPrimaryCommandForegroundPressed:=<SolidColorBrush Color="{ThemeResource PrimaryCmdFgPressed}" />
-  - ComposerCardSurfaceBrush:=<SolidColorBrush Color="{ThemeResource PinnedListBg}" />
-  - ComposerFlatCardSurfaceBrush:=<SolidColorBrush Color="{ThemeResource FlatCardSurfaceBg}" />
-  - ComposerFlatCardSurfaceBrushPointerOver:=<SolidColorBrush Color="{ThemeResource FlatCardSurfaceHoverBg}" />
-  - ComposerCardSurfaceBorderBrush:=<SolidColorBrush Color="{ThemeResource CardSurfaceBorder}" />
 webContentStyles:
   - target: '*'
     styles:
