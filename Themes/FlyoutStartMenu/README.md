@@ -46,7 +46,7 @@ Optional Restyled Lockscreen:
 > This theme's Windows 11 Start Menu is designed for the [new Windows 11 Start menu](https://microsoft.design/articles/start-fresh-redesigning-windows-start-menu/) that is available on version 24H2 and later.
 
 > [!NOTE]
-> If you want to change the New Search Menu's position & size, or you're using [Compact Start Menu](https://windhawk.net/mods/compact-start-menu) mod, look at the **Additional steps** below, and if you want to get the Restyled Lock Screen, look at the **Optional configuration** below.
+> If you want to change the New Search Menu's position or width, or you're using [Compact Start Menu](https://windhawk.net/mods/compact-start-menu) mod, look at the **Additional steps** below, and if you want to get the Restyled Lock Screen, look at the **Optional configuration** below.
 
 ## Additional steps
 
@@ -67,17 +67,15 @@ The **Start Menu Size** mod is required to change the width and height of the se
   ```
 </details>
 
-Style Constants to change the position/size of the new search:
+To change the position of the new search, use the **New Windows Search experience** settings of the [Shell Flyout Positions](https://windhawk.net/mods/shell-flyout-positions) mod.
+
+Style Constant to change the width of the new search:
 
 <details>
-<summary>New Search Position & Size Style Constants (click to expand)</summary>
+<summary>New Search Width Style Constant (click to expand)</summary>
 
   ```yaml
   - //// Config
-  - NewSearchHorizontalPlacement=Left
-  - NewSearchVerticalPlacement=Bottom
-  - NewSearchPositionMargin=0,0,0,0
-  - // ^^^ usually to add spacing for top taskbars
   - NewSearchWidth=471
   - // ^^^ Set a number to use a fixed size, set "Auto" to get a cursed sometimes thin search
   ```
@@ -218,10 +216,6 @@ styleConstants:
   - //// Config
   - IsAllAppsCompacted=0
   - // ^^^ all apps fix for "Compact Start Menu" mod
-  - NewSearchHorizontalPlacement=Left
-  - NewSearchVerticalPlacement=Bottom
-  - NewSearchPositionMargin=0,0,0,0
-  - // ^^^ usually to add spacing for top taskbars
   - NewSearchWidth=471
   - // ^^^ Set a number to use a fixed size, set "Auto" to get a cursed sometimes thin search
 controlStyles:
@@ -1967,11 +1961,8 @@ controlStyles:
   - target: ScrollViewer > ScrollContentPresenter > Border > RunUX.SystemComposerControl > Microsoft.UI.Xaml.Controls.Grid#RootGrid > Microsoft.UI.Xaml.Controls.Grid#ClippingAnchor
     styles:
       - Padding=12
-      - Margin=$NewSearchPositionMargin
       - Width=$NewSearchWidth
       - Height=Auto
-      - HorizontalAlignment=$NewSearchHorizontalPlacement
-      - VerticalAlignment=$NewSearchVerticalPlacement
       - CornerRadius=0
   - target: Microsoft.UI.Xaml.Controls.Grid#AcrylicAnchor
     styles:
