@@ -56,12 +56,12 @@ The **Start Menu Size** mod is required to change the width and height of the se
 <summary>Start Menu Size (click to expand)</summary>
 
   ```yaml
-  width: 448
-  height: 648
   searchWidth: 472
-  searchHeight: 0
-  # DO NOT USE NEW SEARCH WIDTH & HEIGHT BECAUSE
+  searchHeight: 648
+  # DO NOT USE START MENU & NEW SEARCH WIDTH & HEIGHT BECAUSE
   # THE THEME HAS ALREADY HANDLED IT IN ITS STYLES
+  width: 0
+  height: 0
   newSearchWidth: 0
   newSearchHeight: 0
   ```
@@ -707,6 +707,9 @@ controlStyles:
     styles:
       - Margin=0
       - Padding=0
+      - Width=448
+      - MinWidth=448
+      - MaxWidth=448
       - Height=Auto
       - VerticalAlignment=3
       - Grid.Column=1
