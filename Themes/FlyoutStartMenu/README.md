@@ -442,7 +442,6 @@ controlStyles:
       - Grid.ColumnSpan=4
       - Grid.Row=0
       - Grid.RowSpan=1
-      - Opacity=0
   - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot > Grid#AnimationRoot > Grid#MainMenu > Grid#MainContent > Grid#NavPanePlaceholder > StartDocked.NavigationPaneView#UserControl > Grid#RootPanel > StartDocked.UserTileView#UserTile > StartDocked.NavigationPaneButton#UserTileButton
     styles:
       - Margin=0
@@ -452,6 +451,11 @@ controlStyles:
       - VerticalAlignment=3
       - HorizontalAlignment=3
       - ToolTipService.ToolTip=
+  - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot > Grid#AnimationRoot > Grid#MainMenu > Grid#MainContent > Grid#NavPanePlaceholder > StartDocked.NavigationPaneView#UserControl > Grid#RootPanel > StartDocked.UserTileView#UserTile > StartDocked.NavigationPaneButton#UserTileButton > Grid@CommonStates
+    styles:
+      - Opacity=0
+      - Opacity@PointerOver=1
+      - Opacity@Pressed=1
   - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot > Grid#AnimationRoot > Grid#MainMenu > Grid#MainContent > Grid#NavPanePlaceholder > StartDocked.NavigationPaneView#UserControl > Grid#RootPanel > StartDocked.UserTileView#UserTile > StartDocked.NavigationPaneButton#UserTileButton > Grid@CommonStates > Border#BackgroundBorder
     styles:
       - Background:=<SolidColorBrush Color="{ThemeResource SystemChromeAutoOverlayColor}" />
