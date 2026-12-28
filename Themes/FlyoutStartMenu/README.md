@@ -227,11 +227,11 @@ controlStyles:
     styles:
       - IsTaskbarCenteredProperty=0
       - 'IsTooNarrowForCompanion={{StartMaxHeightValue < 580 ? 1 : 0}}'
-  - target: StartMenu.StartBlendedFlexFrame
+  - target: //StartMenu.StartBlendedFlexFrame
     styles:
       - RenderTransform:=<RotateTransform Angle="90"/>
       - RenderTransformOrigin=0,1
-  - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot
+  - target: //StartMenu.StartBlendedFlexFrame > Grid#FrameRoot
     styles:
       - RenderTransform:=<RotateTransform Angle="-90"/>
       - RenderTransformOrigin=0,1
