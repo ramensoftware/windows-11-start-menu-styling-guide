@@ -165,6 +165,7 @@ following themes are available:
 | [LumiPill](Themes/LumiPill/README.md) | [![LumiPill](Themes/LumiPill/screenshot-small.png)](Themes/LumiPill/screenshot.png)
 | [Luminosity](Themes/Luminosity/README.md) | [![Luminosity](Themes/Luminosity/screenshot-small.png)](Themes/Luminosity/screenshot.png)
 | [LiquidMinimal](Themes/LiquidMinimal/README.md) | [![LiquidMinimal](Themes/LiquidMinimal/screenshot-small.png)](Themes/LiquidMinimal/screenshot.png)
+| [ChristmasEve](Themes/ChristmasEve/README.md) | [![ChristmasEve](Themes/ChristmasEve/screenshot-small.png)](Themes/ChristmasEve/screenshot.png)
 
 ### Windows 10 Start menu themes
 
@@ -176,7 +177,6 @@ imported manually. For details, see their respective README files.
 | ---- | ----------
 | [ModernStartMenu](Themes/ModernStartMenu/README.md) | [![ModernStartMenu](Themes/ModernStartMenu/screenshot-small.png)](Themes/ModernStartMenu/screenshot.png)
 | [Hybrid](Themes/Hybrid/README.md) | [![Hybrid](Themes/Hybrid/screenshot-small.png)](Themes/Hybrid/screenshot.png)
-| [ChristmasEve](Themes/ChristmasEve/README.md) | [![ChristmasEve](Themes/ChristmasEve/screenshot-small.png)](Themes/ChristmasEve/screenshot.png)
 
 ## Troubleshooting
 
