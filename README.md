@@ -176,6 +176,7 @@ imported manually. For details, see their respective README files.
 | ---- | ----------
 | [ModernStartMenu](Themes/ModernStartMenu/README.md) | [![ModernStartMenu](Themes/ModernStartMenu/screenshot-small.png)](Themes/ModernStartMenu/screenshot.png)
 | [Hybrid](Themes/Hybrid/README.md) | [![Hybrid](Themes/Hybrid/screenshot-small.png)](Themes/Hybrid/screenshot.png)
+| [ChristmasEve](Themes/ChristmasEve/README.md) | [![ChristmasEve](Themes/ChristmasEve/screenshot-small.png)](Themes/ChristmasEve/screenshot.png)
 
 ## Troubleshooting
 
