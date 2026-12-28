@@ -37,6 +37,10 @@ styleConstants:
   - 'Panel=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#FA0B3528"/><GradientStop Offset="0.55" Color="#FA0A2230"/><GradientStop Offset="1" Color="#FA0C1B38"/></LinearGradientBrush>'
   - 'Ribbon=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Offset="0" Color="#FFE23B4E"/><GradientStop Offset="0.5" Color="#FFF6CF73"/><GradientStop Offset="1" Color="#FF2FA567"/></LinearGradientBrush>'
 controlStyles:
+  - target: 'Grid#MainMenu'
+    styles:
+      - 'Background:=$Panel'
+      - 'CornerRadius=18'
   - target: 'Border#AcrylicBorder'
     styles:
       - 'Background:=<ImageBrush Stretch="UniformToFill" AlignmentY="Top" ImageSource="https://raw.githubusercontent.com/ramensoftware/windows-11-start-menu-styling-guide/refs/heads/main/Themes/ChristmasEve/Assets/start-bg.jpg"/>'
