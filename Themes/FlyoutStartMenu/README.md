@@ -192,6 +192,7 @@ The theme styles can also be imported manually. To do that, follow these steps:
 <summary>Content to import (click to expand)</summary>
 
 ```yaml
+theme: ''
 disableNewStartMenuLayout: newLayoutSideBySide
 styleConstants:
   - // Backgrounds
@@ -226,11 +227,11 @@ controlStyles:
     styles:
       - IsTaskbarCenteredProperty=0
       - 'IsTooNarrowForCompanion={{StartMaxHeightValue < 580 ? 1 : 0}}'
-  - target: //StartMenu.StartBlendedFlexFrame
+  - target: StartMenu.StartBlendedFlexFrame
     styles:
       - RenderTransform:=<RotateTransform Angle="90"/>
       - RenderTransformOrigin=0,1
-  - target: //StartMenu.StartBlendedFlexFrame > Grid#FrameRoot
+  - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot
     styles:
       - RenderTransform:=<RotateTransform Angle="-90"/>
       - RenderTransformOrigin=0,1
@@ -264,6 +265,8 @@ controlStyles:
       - Visibility=1
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter > Grid > ContentPresenter#ZoomedInPresenter > GridView#AllAppsGrid > Border > ScrollViewer#ScrollViewer
     styles:
+      - Margin=0,0,0,0
+      - Padding=0,0,0,0
       - 'ScrollViewer.VerticalScrollMode={{StartHeight == StartMaxHeightValue ? `{{AllAppsVisibility == 1 ? 0 : skip()}}` : skip()}}'
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter > Grid > ContentPresenter#ZoomedInPresenter > GridView#AllAppsGrid > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > Grid > Windows.UI.Xaml.Controls.Primitives.ScrollBar#VerticalScrollBar
     styles:
@@ -442,6 +445,7 @@ controlStyles:
       - Grid.ColumnSpan=4
       - Grid.Row=0
       - Grid.RowSpan=1
+      - Opacity=1
   - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot > Grid#AnimationRoot > Grid#MainMenu > Grid#MainContent > Grid#NavPanePlaceholder > StartDocked.NavigationPaneView#UserControl > Grid#RootPanel > StartDocked.UserTileView#UserTile > StartDocked.NavigationPaneButton#UserTileButton
     styles:
       - Margin=0
@@ -451,25 +455,26 @@ controlStyles:
       - VerticalAlignment=3
       - HorizontalAlignment=3
       - ToolTipService.ToolTip=
-  - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot > Grid#AnimationRoot > Grid#MainMenu > Grid#MainContent > Grid#NavPanePlaceholder > StartDocked.NavigationPaneView#UserControl > Grid#RootPanel > StartDocked.UserTileView#UserTile > StartDocked.NavigationPaneButton#UserTileButton > Grid@CommonStates
-    styles:
-      - Opacity=0
-      - Opacity@PointerOver=1
-      - Opacity@Pressed=1
   - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot > Grid#AnimationRoot > Grid#MainMenu > Grid#MainContent > Grid#NavPanePlaceholder > StartDocked.NavigationPaneView#UserControl > Grid#RootPanel > StartDocked.UserTileView#UserTile > StartDocked.NavigationPaneButton#UserTileButton > Grid@CommonStates > Border#BackgroundBorder
     styles:
-      - Background:=<SolidColorBrush Color="{ThemeResource SystemChromeAutoOverlayColor}" />
+      - Background:=transparent
       - Background@PointerOver:=$NormalBtn
       - Background@Pressed:=$PressedBtn
       - Background@Disabled:=transparent
-      - BorderBrush:=$ButtonBorderAlt
-      - BorderBrush@Normal:=#19000000
-      - BorderBrush@Disabled:=transparent
-      - BorderThickness=1
+      - BorderBrush:=transparent
+      - BorderThickness=0
       - BackgroundSizing=0
       - Visibility=0
-  - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot > Grid#AnimationRoot > Grid#MainMenu > Grid#MainContent > Grid#NavPanePlaceholder > StartDocked.NavigationPaneView#UserControl > Grid#RootPanel > StartDocked.UserTileView#UserTile > StartDocked.NavigationPaneButton#UserTileButton > Grid > ContentPresenter#ContentPresenter > Grid > TextBlock#UserTileNameText
+      - Opacity=0
+  - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot > Grid#AnimationRoot > Grid#MainMenu > Grid#MainContent > Grid#NavPanePlaceholder > StartDocked.NavigationPaneView#UserControl > Grid#RootPanel > StartDocked.UserTileView#UserTile > StartDocked.NavigationPaneButton#UserTileButton > Grid > ContentPresenter#ContentPresenter
     styles:
+      - Margin=0
+      - Padding=8,8,48,8
+      - VerticalAlignment=1
+      - HorizontalAlignment=2
+  - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot > Grid#AnimationRoot > Grid#MainMenu > Grid#MainContent > Grid#NavPanePlaceholder > StartDocked.NavigationPaneView#UserControl > Grid#RootPanel > StartDocked.UserTileView#UserTile > StartDocked.NavigationPaneButton#UserTileButton > Grid@CommonStates > ContentPresenter#ContentPresenter > Grid > TextBlock#UserTileNameText
+    styles:
+      - Margin=0
       - Padding=0
       - Height=Auto
       - Width=Auto
@@ -480,6 +485,10 @@ controlStyles:
       - Visibility=0
       - Grid.Column=1
       - Grid.ColumnSpan=1
+      - Opacity=1
+      - Foreground@Normal:=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" Opacity="0" />
+      - Foreground@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" Opacity="0.25" />
+      - Foreground@Pressed:=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" Opacity="0.125" />
   - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot > Grid#AnimationRoot > Grid#MainMenu > Grid#MainContent > Grid#NavPanePlaceholder > StartDocked.NavigationPaneView#UserControl > Grid#RootPanel > StartDocked.UserTileView#UserTile > StartDocked.NavigationPaneButton#UserTileButton > Grid > ContentPresenter#ContentPresenter > Grid > Grid#UserTileIcon
     styles:
       - Margin=0,0,4,0
@@ -488,7 +497,7 @@ controlStyles:
       - Width=24
       - VerticalAlignment=1
       - HorizontalAlignment=1
-      - Visibility=0
+      - Visibility=1
       - Grid.Column=0
       - Grid.ColumnSpan=1
   - target: StartMenu.StartBlendedFlexFrame > Grid#FrameRoot > Grid#AnimationRoot > Grid#MainMenu > Grid#MainContent > Grid#NavPanePlaceholder > StartDocked.NavigationPaneView#UserControl > Grid#RootPanel > StartDocked.UserTileView#UserTile > StartDocked.NavigationPaneButton#UserTileButton > Grid > ContentPresenter#ContentPresenter > Grid > Grid#UserTileIcon > Windows.UI.Xaml.Shapes.Ellipse
@@ -726,7 +735,7 @@ controlStyles:
       - ColumnDefinitions:=<ColumnDefinitionCollection><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></ColumnDefinitionCollection>
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#PinnedListHeaderGrid
     styles:
-      - Margin=0,12,0,0
+      - Margin=0,10,0,0
       - Padding=8
       - Height=48
       - Background:=$NativeAcrylic2
@@ -747,7 +756,7 @@ controlStyles:
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#ShowMorePinnedGrid
     styles:
       - Visibility={{PinnedListVisibility}}
-      - Margin=0,12,0,0
+      - Margin=0,10,0,0
       - Padding=8
       - Height=48
       - Width=Auto
@@ -787,7 +796,7 @@ controlStyles:
       - Margin=0,0,0,0
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > StartMenu.PinnedList#StartMenuPinnedList > Grid#Root
     styles:
-      - Margin=0,0,0,0
+      - Margin=0,0,0,2
       - Padding=0,0,-24,0
       - HorizontalAlignment=3
       - Background:=$NativeAcrylic2
@@ -823,14 +832,14 @@ controlStyles:
       - CornerRadius=8
   - target: StartMenu.FolderModal#StartFolderModal > Grid#Root > ContentControl#ContentControl > ContentPresenter > StartMenu.UniversalTileContainer#UniversalTileContainer > Grid#GridViewContainer > Grid#FolderLabels > TextBlock#FolderNameTextBlock
     styles:
-      - FontSize=16
+      - FontSize=14
       - FontWeight=Normal
       - FontFamily=Segoe UI Variable
   - target: StartMenu.FolderModal#StartFolderModal > Grid#Root > ContentControl#ContentControl > ContentPresenter > StartMenu.UniversalTileContainer#UniversalTileContainer > Grid#GridViewContainer > Grid#FolderLabels > TextBox#MutableFolderNameTextBox
     styles:
       - Margin=6
       - Padding=4
-      - FontSize=16
+      - FontSize=14
       - FontWeight=Normal
       - FontFamily=Segoe UI Variable
       - HorizontalAlignment=3
@@ -1047,7 +1056,7 @@ controlStyles:
       - CornerRadius=4
   - target: StartMenu.PinnedList#StartMenuPinnedList > Grid#Root > GridView#PinnedList > * > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid > GridViewItem > Border#ContentBorder > Grid#DroppedFlickerWorkaroundWrapper > ContentPresenter#ContentPresenter
     styles:
-      - HorizontalContentAlignment=1
+      - HorizontalContentAligment=1
       - VerticalContentAlignment=1
   - target: StartMenu.PinnedList#StartMenuPinnedList > Grid#Root > GridView#PinnedList > * > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid > GridViewItem > Border#ContentBorder > Grid#DroppedFlickerWorkaroundWrapper > ContentPresenter#ContentPresenter > Grid
     styles:
@@ -1119,7 +1128,7 @@ controlStyles:
       - HorizontalAlignment=3
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > StackPanel#WH_WidgetSection > Grid
     styles:
-      - 'Margin={{-8 + {{RecommendedSectionVisibility == 0 ? -9 : {{IsSideBySideLayoutEnabled == `` ? {{AllAppsVisibility == 0 ? -9 : 0}} : 0}}}}}},{{12 + {{IsNothingShowed == `` ? `0` : (12 + EmptyStartContainerHeight) * ((IsNothingShowed - 1) * -1)}}}},{{-8 + {{RecommendedSectionVisibility == 0 ? -9 : {{IsSideBySideLayoutEnabled == `` ? {{AllAppsVisibility == 0 ? -9 : 0}} : 0}}}}}},{{-20 - WidgetsScrollViewerHeight}}'
+      - 'Margin={{-8 + {{RecommendedSectionVisibility == 0 ? -9 : {{IsSideBySideLayoutEnabled == `` ? {{AllAppsVisibility == 0 ? -9 : 0}} : 0}}}}}},{{10 + {{IsNothingShowed == `` ? `0` : (10 + EmptyStartContainerHeight) * ((IsNothingShowed - 1) * -1)}}}},{{-8 + {{RecommendedSectionVisibility == 0 ? -9 : {{IsSideBySideLayoutEnabled == `` ? {{AllAppsVisibility == 0 ? -9 : 0}} : 0}}}}}},{{-18 - WidgetsScrollViewerHeight}}'
       - Padding=8,8,8,{{8 + WidgetsScrollViewerHeight}}
       - Background:=$NativeAcrylic2
       - BorderBrush:=$TaskbarBorderStroke
@@ -1157,7 +1166,7 @@ controlStyles:
       - Opacity@CollapsedWithoutAnimation=0
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > StackPanel#WH_WidgetSection > ScrollViewer
     styles:
-      - 'Margin={{-7 + {{RecommendedSectionVisibility == 0 ? -9 : {{IsSideBySideLayoutEnabled == `` ? {{AllAppsVisibility == 0 ? -9 : 0}} : 0}}}}}},19,{{-7 + {{RecommendedSectionVisibility == 0 ? -9 : {{IsSideBySideLayoutEnabled == `` ? {{AllAppsVisibility == 0 ? -9 : 0}} : 0}}}}}},0'
+      - 'Margin={{-7 + {{RecommendedSectionVisibility == 0 ? -9 : {{IsSideBySideLayoutEnabled == `` ? {{AllAppsVisibility == 0 ? -9 : 0}} : 0}}}}}},17,{{-7 + {{RecommendedSectionVisibility == 0 ? -9 : {{IsSideBySideLayoutEnabled == `` ? {{AllAppsVisibility == 0 ? -9 : 0}} : 0}}}}}},2'
       - Background:=<SolidColorBrush Color="{ThemeResource SystemChromeAutoOverlayColor}" />
       - BorderBrush:=#19000000
       - BorderThickness=0,1,0,0
@@ -1181,14 +1190,14 @@ controlStyles:
       - Margin=8,0,0,0
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Canvas#WH_WidgetEditor > Grid > Grid[2]
     styles:
-      - Margin=0,12,0,12
+      - Margin=0,10,0,14
       - Padding=8,8,8,6
       - Height=Auto
       - Grid.Row=0
       - Grid.RowSpan=2
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Canvas#WH_WidgetEditor > Grid > Grid[1]
     styles:
-      - Margin=0,12,0,12
+      - Margin=0,10,0,14
       - Padding=0,0,0,0
       - Background:=$NativeAcrylic2
       - BorderBrush:=$TaskbarBorderStroke
@@ -1260,19 +1269,9 @@ controlStyles:
       - FontSize=16
       - HorizontalAlignment=1
       - VerticalAlignment=1
-  - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Button#ZoomOutButton
-    styles:
-      - Visibility=0
-      - Opacity=1
-      - IsHitTestVisible=1
-      - Canvas.ZIndex=99
-      - Width=32
-      - Height=32
-      - HorizontalAlignment=1
-      - VerticalAlignment=1
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot
     styles:
-      - Margin=0,12,0,0
+      - Margin=0,10,0,2
       - Padding=0,0,0,0
       - Background:=$NativeAcrylic2
       - BorderBrush:=$TaskbarBorderStroke
@@ -1334,10 +1333,10 @@ controlStyles:
       - BorderThickness=0,1,0,0
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > Grid#TopLevelSuggestionsContainerParent > Grid#TopLevelSuggestionsContainer > * > GridView#RecommendedList
     styles:
-      - Margin=0
+      - Margin=0,0,0,0
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > Grid#TopLevelSuggestionsContainerParent > Grid#TopLevelSuggestionsContainer > * > GridView#RecommendedList > * > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid
     styles:
-      - Margin=0
+      - Margin=0,0,0,0
       - ActualWidth=>RecommendedSectionItemsWrapGridWidth
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > Grid#TopLevelSuggestionsContainerParent > Grid#TopLevelSuggestionsContainer > * > GridView#RecommendedList > * > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid > GridViewItem
     styles:
@@ -1347,39 +1346,16 @@ controlStyles:
       - MinWidth=0
       - MaxHeight=Infinity
       - MaxWidth=Infinity
-      - Height=Auto
+      - Height=56
       - Width={{RecommendedSectionItemsWrapGridWidth}}
       - VerticalAlignment=3
       - HorizontalAlignment=3
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > Grid#TopLevelSuggestionsContainerParent > Grid#TopLevelSuggestionsContainer > * > GridView#RecommendedList > * > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid > GridViewItem > Border#ContentBorder
     styles:
       - Margin=4
-  - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > StartMenu.NET.TopLevelRecommendedView#Root
-    styles:
-      - Margin=0
-  - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > StartMenu.NET.TopLevelRecommendedView#Root > Grid
-    styles:
-      - Padding=4
-      - Background:=<SolidColorBrush Color="{ThemeResource SystemChromeAutoOverlayColor}" />
-      - BorderBrush:=#19000000
-      - BorderThickness=0,1,0,0
-  - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > StartMenu.NET.TopLevelRecommendedView#Root > * > ItemsWrapGrid#RecommendedItemsPanel
-    styles:
-      - ActualWidth=>RecommendedSectionItemsWrapGridWidth
-      - ItemWidth={{RecommendedSectionItemsWrapGridWidth}}
-  - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > StartMenu.NET.TopLevelRecommendedView#Root > * > ItemsWrapGrid#RecommendedItemsPanel > GridViewItem
-    styles:
-      - Margin=0
-      - Padding=6
-      - MinHeight=0
-      - MaxHeight=Infinity
-      - Width={{RecommendedSectionItemsWrapGridWidth}}
-  - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > StartMenu.NET.TopLevelRecommendedView#Root > * > ItemsWrapGrid#RecommendedItemsPanel > GridViewItem > Border#ContentBorder
-    styles:
-      - Margin=4
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#AllListHeading
     styles:
-      - Margin=0,12,0,{{0 - AllAppsListHeight}}
+      - Margin=0,10,0,{{2 - AllAppsListHeight}}
       - Padding=8,8,8,{{8 + AllAppsListHeight}}
       - Background:=$NativeAcrylic2
       - BorderBrush:=$TaskbarBorderStroke
@@ -1412,7 +1388,7 @@ controlStyles:
       - CornerRadius=4
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter > Grid > ContentPresenter#ZoomedInPresenter > GridView#AllAppsGrid > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid
     styles:
-      - Margin=1,0,1,1
+      - Margin=0,0,0,-10
       - 'GroupPadding=8,{{$IsAllAppsCompacted == 1 ? 0 : 4}},8,{{$IsAllAppsCompacted == 1 ? 8 : 0}}'
       - MaximumRowsOrColumns=9999
       - ActualHeight=>AllAppsListHeight
@@ -1443,7 +1419,7 @@ controlStyles:
       - CornerRadius=4
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > ContentPresenter#ZoomedOutPresenter
     styles:
-      - Margin=0,12
+      - Margin=0,10,0,14
       - Padding=0,48,0,0
       - Background:=$NativeAcrylic2
       - BorderBrush:=$TaskbarBorderStroke
@@ -1564,7 +1540,7 @@ controlStyles:
       - MaxWidth=Infinity
       - MaxHeight=Infinity
       - MinWidth=0
-      - MinHeight=44
+      - MinHeight=48
       - Width=Auto
       - Height=Auto
       - HorizontalAlignment=3
@@ -1583,18 +1559,6 @@ controlStyles:
       - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
       - BackgroundSizing=InnerBorderEdge
       - CornerRadius=4
-  - target: StartMenu.StartHome > Grid#PageRoot > Grid#MoreSuggestionsRoot > StartMenu.NET.AllRecommendedView > Grid
-    styles:
-      - Background:=<SolidColorBrush Color="{ThemeResource SystemChromeAutoOverlayColor}" />
-      - BorderBrush:=#19000000
-      - BorderThickness=0,1,0,0
-  - target: StartMenu.StartHome > Grid#PageRoot > Grid#MoreSuggestionsRoot > StartMenu.NET.AllRecommendedView > * > ItemsStackPanel
-    styles:
-      - Margin=8,8,8,0
-  - target: StartMenu.StartHome > Grid#PageRoot > Grid#MoreSuggestionsRoot > StartMenu.NET.AllRecommendedView > * > ItemsStackPanel > ListViewItem
-    styles:
-      - Margin=0,0,0,8
-      - MinHeight=44
   - target: StartMenu.StartHome > Grid#PageRoot > Grid#MoreSuggestionsRoot > Grid#MoreSuggestionsContainer > ContentControl > ContentPresenter > ExperienceExtensions.ReactNativeExperienceViewControl > Grid#RootViewContainer > Microsoft.ReactNative.ReactRootView > Panel > Panel > ListView#RecommendedList > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsStackPanel > ListViewItem > Grid#ContentBorder > ContentPresenter#ContentPresenter > Grid > Grid#ContentContainerL2
     styles:
       - Margin=0
@@ -1608,6 +1572,41 @@ controlStyles:
   - target: StartMenu.StartHome > Grid#PageRoot > Grid#MoreSuggestionsRoot > Grid#MoreSuggestionsContainer > ContentControl > ContentPresenter > ExperienceExtensions.ReactNativeExperienceViewControl > Grid#RootViewContainer > Microsoft.ReactNative.ReactRootView > Panel > Panel > ListView#RecommendedList > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsStackPanel > ListViewItem > Grid#ContentBorder > ContentPresenter#ContentPresenter > Grid > Grid#ContentContainerL2 > StackPanel > TextBlock
     styles:
       - Margin=0,0,8,0
+  - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > StartMenu.NET.TopLevelRecommendedView#Root
+    styles:
+      - Margin=0
+  - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > StartMenu.NET.TopLevelRecommendedView#Root > Grid
+    styles:
+      - Padding=4
+      - Background:=<SolidColorBrush Color="{ThemeResource SystemChromeAutoOverlayColor}" />
+      - BorderBrush:=#19000000
+      - BorderThickness=0,1,0,0
+  - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > StartMenu.NET.TopLevelRecommendedView#Root > * > ItemsWrapGrid#RecommendedItemsPanel
+    styles:
+      - ActualWidth=>RecommendedSectionItemsWrapGridWidth
+      - ItemWidth={{RecommendedSectionItemsWrapGridWidth}}
+  - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > StartMenu.NET.TopLevelRecommendedView#Root > * > ItemsWrapGrid#RecommendedItemsPanel > GridViewItem
+    styles:
+      - Margin=0
+      - Padding=6
+      - MinHeight=0
+      - MaxHeight=Infinity
+      - Width={{RecommendedSectionItemsWrapGridWidth}}
+  - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#TopLevelSuggestionsRoot > StartMenu.NET.TopLevelRecommendedView#Root > * > ItemsWrapGrid#RecommendedItemsPanel > GridViewItem > Border#ContentBorder
+    styles:
+      - Margin=4
+  - target: StartMenu.StartHome > Grid#PageRoot > Grid#MoreSuggestionsRoot > StartMenu.NET.AllRecommendedView > Grid
+    styles:
+      - Background:=<SolidColorBrush Color="{ThemeResource SystemChromeAutoOverlayColor}" />
+      - BorderBrush:=#19000000
+      - BorderThickness=0,1,0,0
+  - target: StartMenu.StartHome > Grid#PageRoot > Grid#MoreSuggestionsRoot > StartMenu.NET.AllRecommendedView > * > ItemsStackPanel
+    styles:
+      - Margin=8,8,8,0
+  - target: StartMenu.StartHome > Grid#PageRoot > Grid#MoreSuggestionsRoot > StartMenu.NET.AllRecommendedView > * > ItemsStackPanel > ListViewItem
+    styles:
+      - Margin=0,0,0,8
+      - MinHeight=48
   - target: StartMenu.StartHome > Grid#PageRoot > StackPanel#AllSectionsDisabledEmptyState
     styles:
       - Margin=0,12,0,12
@@ -1713,12 +1712,431 @@ controlStyles:
       - FontSize=14
       - FontWeight=Normal
       - Foreground:=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" />
+  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid > ScrollContentPresenter > ItemsPresenter > StackPanel
+    styles:
+      - FlowDirection=0
+      - ChildrenTransitions:=<TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="True" FromHorizontalOffset="0" FromVerticalOffset="-50" /></TransitionCollection>
+  - target: JumpViewUI.SystemItemListView#SystemItemList > StackPanel
+    styles:
+      - ChildrenTransitions:=<TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="True" FromHorizontalOffset="0" FromVerticalOffset="-50" /></TransitionCollection>
+  - target: ToolTip > ContentPresenter
+    styles:
+      - 'Transitions:=<TransitionCollection><ContentThemeTransition VerticalOffset="60" /></TransitionCollection> '
+      - CornerRadius=4
+      - BorderBrush:=$FlyoutBorderStroke
+      - BorderThickness=1,1,1,1
+      - Background:=$FlyoutBackground
+      - BackgroundSizing=0
+  - target: MenuFlyoutPresenter
+    styles:
+      - Width=Auto
+      - MinWidth=0
+      - Background:=$FlyoutBackgroundAlt
+      - BorderBrush:=$FlyoutBorderStrokeAlt
+      - BorderThickness=1
+      - CornerRadius=8
+  - target: MenuFlyoutPresenter > Border
+    styles:
+      - BorderBrush:=$FlyoutBorderStrokeAlt
+      - BorderThickness=1
+      - CornerRadius=8
+  - target: MenuFlyoutItem > Grid > TextBlock
+    styles:
+      - FontSize=14
+      - FontFamily=Segoe UI Variable
+  - target: Grid#GridForContextMenuInvoke_MustHave_No_Columns_Or_Rows > Grid > TextBlock
+    styles:
+      - FontSize=14
+      - FontFamily=Segoe UI Variable
+  - target: MenuFlyoutItem
+    styles:
+      - FontFamily=Segoe UI Variable
+      - FontSize=14
+  - target: MenuFlyoutSubItem
+    styles:
+      - FontFamily=Segoe UI Variable
+      - FontSize=14
+      - MinHeight=30
+  - target: ToggleMenuFlyoutItem
+    styles:
+      - FontFamily=Segoe UI Variable
+      - FontSize=14
+      - MinHeight=30
+  - target: MenuFlyoutItem > Grid@CommonStates
+    styles:
+      - Padding=12,0,12,0
+      - Margin=4,4,4,0
+      - MinHeight=28
+      - Width=Auto
+      - MinWidth=160
+      - HorizontalAlignment=3
+      - Background:=$NormalBtn
+      - Background@Normal:=transparent
+      - Background@Disabled:=transparent
+      - Background@Pressed:=$PressedBtn
+      - BorderBrush:=transparent
+      - BorderThickness=0
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=4
+  - target: MenuFlyoutSubItem > Grid@CommonStates
+    styles:
+      - Padding=12,0,12,0
+      - Margin=4,4,4,0
+      - MinHeight=28
+      - Width=Auto
+      - MinWidth=160
+      - HorizontalAlignment=3
+      - Background:=$NormalBtn
+      - Background@Normal:=transparent
+      - Background@Disabled:=transparent
+      - Background@Pressed:=$PressedBtn
+      - BorderBrush:=transparent
+      - BorderThickness=0
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=4
+  - target: ToggleMenuFlyoutItem > Grid@CommonStates
+    styles:
+      - Padding=12,0,12,0
+      - Margin=4,4,4,0
+      - MinHeight=28
+      - Width=Auto
+      - MinWidth=160
+      - HorizontalAlignment=3
+      - Background:=$NormalBtn
+      - Background@Normal:=transparent
+      - Background@Disabled:=transparent
+      - Background@Pressed:=$PressedBtn
+      - BorderBrush:=transparent
+      - BorderThickness=0
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=4
+  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid > ScrollContentPresenter > ItemsPresenter > * > ListView > Grid > Border
+    styles:
+      - Background:=transparent
+      - Opacity=1
+  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid > ScrollContentPresenter > ItemsPresenter > * > ListView > Grid
+    styles:
+      - Background:=transparent
+      - Opacity=1
+  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid > ScrollContentPresenter > ItemsPresenter > ItemsStackPanel
+    styles:
+      - Margin=0
+      - Padding=0
+  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid > ScrollContentPresenter > ItemsPresenter
+    styles:
+      - Margin=0,0,0,4
+      - Padding=0
+  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid > ScrollContentPresenter
+    styles:
+      - Margin=0
+      - Padding=0
+  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid
+    styles:
+      - Margin=0
+      - Padding=0
+  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border
+    styles:
+      - Margin=0
+      - Padding=0
+  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer
+    styles:
+      - Margin=0
+      - Padding=0
+  - target: ToggleMenuFlyoutItem > Grid > Grid > FontIcon
+    styles:
+      - Glyph:=&#xE73E;
+  - target: JumpViewUI.ControlHostMenuFlyoutPresenter
+    styles:
+      - Background:=$FlyoutBackground
+      - BorderBrush:=$TaskbarBorderStroke
+      - BorderThickness=1
+      - CornerRadius=8
+  - target: JumpViewUI.JumpListListViewItem
+    styles:
+      - CornerRadius=4
+      - Height=28
+      - Margin=4,4,4,0
+      - Background:=transparent
+  - target: JumpViewUI.JumpListListViewItem > Grid@CommonStates
+    styles:
+      - Padding=0,0,0,0
+      - Margin=0,0
+      - MinHeight=28
+      - Width=Auto
+      - MinWidth=0
+      - HorizontalAlignment=3
+      - Background:=transparent
+      - Background@PointerOver:=$NormalBtn
+      - Background@Pressed:=$PressedBtn
+      - BorderBrush:=transparent
+      - BorderThickness=0
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=4
+  - target: JumpViewUI.ItemNotFoundFlyoutControl > * > TextBlock
+    styles:
+      - FontFamily=Segoe UI Variable
+  - target: JumpViewUI.JumpListCategoryHeaderControl > Grid > TextBlock#HeadingTextBlock
+    styles:
+      - Margin=0,0,0,0
+      - FontFamily=Segoe UI Variable
+  - target: JumpViewUI.JumpListCategoryHeaderControl > Grid
+    styles:
+      - Height=Auto
+      - Margin=8,6,0,6
+  - target: MenuFlyoutSeparator
+    styles:
+      - Background:=transparent
+      - Padding=0,4,0,0
+  - target: MenuFlyoutSeparator > Rectangle
+    styles:
+      - Fill:=$FlyoutBorderStrokeAlt
+      - Opacity=1
+  - target: TextBlock#HeadingTextBlock
+    styles:
+      - Margin=8,2,8,2
+  - target: Button#PinButton
+    styles:
+      - Width=48
+  - target: Button#PinButton > Grid@CommonStates > Border
+    styles:
+      - Background:=transparent
+      - Background@PointerOver:=$NormalBtn
+      - Background@Pressed:=$PressedBtn
+      - BorderBrush:=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" Opacity="0.1" />
+      - BorderThickness=1,0,0,0
+      - CornerRadius=0,4,4,0
+  - target: Button#PinButton > Grid@CommonStates > Rectangle
+    styles:
+      - Fill:=$FloatBorderAlt
+      - Opacity=0
+      - HorizontalAlignment=Left
+      - VerticalAlignment=3
+      - MaxWidth=1
+      - MinWidth=1
+      - Width=Auto
+      - Height=Auto
+  - target: Button#ShareButton
+    styles:
+      - Width=48
+  - target: Button#ShareButton > Grid@CommonStates > Border
+    styles:
+      - Background:=transparent
+      - Background@PointerOver:=$NormalBtn
+      - Background@Pressed:=$PressedBtn
+      - BorderBrush:=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" Opacity="0.1" />
+      - BorderThickness=1,0,0,0
+      - CornerRadius=0
+  - target: Button#ShareButton > Grid@CommonStates > Rectangle
+    styles:
+      - Fill:=$FloatBorderAlt
+      - Opacity=0
+      - HorizontalAlignment=Left
+      - VerticalAlignment=3
+      - MaxWidth=1
+      - MinWidth=1
+      - Width=Auto
+      - Height=Auto
+  - target: FlyoutPresenter
+    styles:
+      - Background:=$FlyoutBackground
+      - BorderBrush:=transparent
+      - BorderThickness=0
+      - CornerRadius=8
+  - target: ComboBoxItem > Grid@CommonStates
+    styles:
+      - Background:=transparent
+      - BorderBrush:=transparent
+      - BorderThickness=0
+      - CornerRadius=0
+      - PointerOverBackground:=transparent
+      - PressedBackground:=transparent
+      - RevealBorderBrush:=Transparent
+      - RevealBackground:=transparent
+      - RevealBackgroundShowsAboveContent=False
+      - RevealBorderThickness=0
+  - target: ComboBox > Grid@CommonStates > Border#Background
+    styles:
+      - Background@Normal:=$NormalBtn
+      - Background@PointerOver:=$PointerOverBtn
+      - Background@Pressed:=$PressedBtn
+      - Background@Selected:=$NormalBtn
+      - Background@PointerOverSelected:=$PointerOverBtn
+      - Background@PressedSelected:=$PressedBtn
+      - BorderBrush:=$ButtonBorderAlt
+      - BorderBrush@Disabled:=transparent
+      - BorderThickness=1
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=4
+  - target: Button#ShutdownReasonButton
+    styles:
+      - MinWidth=0
+      - HorizontalAlignment=Right
+      - Width=Auto
+      - Height=32
+  - target: Button#ShutdownReasonButton > ContentPresenter@CommonStates
+    styles:
+      - Background@Normal:=$NormalBtn
+      - Background@PointerOver:=$PointerOverBtn
+      - Background@Pressed:=$PressedBtn
+      - BorderBrush:=$ButtonBorderAlt
+      - BorderBrush@Disabled:=transparent
+      - BorderThickness=1
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=4
+  - target: Canvas > Border#PopupBorder
+    styles:
+      - Background:=$FlyoutBackground
+      - BorderBrush:=$FlyoutBorderStroke
+      - BorderThickness=0
+      - CornerRadius=8
+  - target: ComboBoxItem > Grid#LayoutRoot@CommonStates
+    styles:
+      - Padding=0,0,0,0
+      - Margin=4,4,4,0
+      - MinHeight=28
+      - Width=Auto
+      - MinWidth=160
+      - HorizontalAlignment=3
+      - Background:=transparent
+      - Background@PointerOver:=$NormalBtn
+      - Background@Pressed:=$PressedBtn
+      - Background@Selected:=$NormalBtn
+      - Background@SelectedUnfocused:=$NormalBtn
+      - Background@SelectedPointerOver:=$PointerOverBtn
+      - Background@SelectedPressed:=$PressedBtn
+      - BorderBrush:=transparent
+      - BorderThickness=0
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=4
+  - target: ComboBoxItem > Grid#LayoutRoot > Rectangle#Pill
+    styles:
+      - Fill:=$AccentColor1
+      - RadiusX=1.5
+      - RadiusY=1.5
+      - Width=3
+  - target: ComboBoxItem > Grid#LayoutRoot > ContentPresenter#ContentPresenter
+    styles:
+      - Background:=transparent
+      - BorderBrush:=transparent
+      - BorderThickness=1
+      - CornerRadius=0
+  - target: JumpViewUI.ItemNotFoundFlyoutControl
+    styles:
+      - Margin=-2,-2,-2,-6
+  - target: JumpViewUI.ItemNotFoundFlyoutControl > StackPanel
+    styles:
+      - Background:=$NativeAcrylic3
+      - BorderBrush:=transparent
+      - BorderThickness=1
+      - CornerRadius=8
+      - Padding=-1
+      - Margin=0
+  - target: JumpViewUI.ItemNotFoundFlyoutControl > StackPanel > TextBlock
+    styles:
+      - FontFamily=Segoe UI Variable
+      - FontSize=14
+      - FontWeight=Normal
+  - target: JumpViewUI.ItemNotFoundFlyoutControl > * > StackPanel[2]
+    styles:
+      - Background:=<SolidColorBrush Color="{ThemeResource SystemChromeAutoOverlayColor}" />
+      - BorderBrush:=#19000000
+      - BorderThickness=0,0,0,1
+      - HorizontalAlignment=3
+      - Width=Auto
+      - MaxWidth=400
+      - Padding=16,100,16,16
+      - Margin=0,-100,0,0
+  - target: JumpViewUI.ItemNotFoundFlyoutControl > * > StackPanel[2] > Grid
+    styles:
+      - HorizontalAlignment=1
+      - Width=Auto
+  - target: JumpViewUI.ItemNotFoundFlyoutControl > * > StackPanel[2] > TextBlock
+    styles:
+      - HorizontalAlignment=3
+      - Width=Auto
+      - FontFamily=Segoe UI Variable
+      - FontSize=14
+      - FontWeight=Normal
+  - target: JumpViewUI.ItemNotFoundFlyoutControl > * > StackPanel[3]
+    styles:
+      - HorizontalAlignment=1
+      - Width=Auto
+      - Padding=0,12,0,14
+      - Margin=0
+  - target: Button#DeleteButton
+    styles:
+      - HorizontalAlignment=1
+      - Width=152
+      - Height=32
+      - Margin=0,0,6,0
+  - target: Button#CancelButton
+    styles:
+      - HorizontalAlignment=1
+      - Width=152
+      - Height=32
+      - Margin=6,0,0,0
+  - target: Button#DeleteButton > Grid@CommonStates
+    styles:
+      - Background:=transparent
+      - BorderBrush:=transparent
+      - BorderThickness=0
+      - CornerRadius=0
+  - target: Button#CancelButton > Grid@CommonStates
+    styles:
+      - Background:=transparent
+      - BorderBrush:=transparent
+      - BorderThickness=0
+      - CornerRadius=0
+  - target: Button#DeleteButton > Grid@CommonStates > ContentPresenter
+    styles:
+      - Background@Normal:=$NormalBtn
+      - Background@PointerOver:=$PointerOverBtn
+      - Background@Pressed:=$PressedBtn
+      - BorderBrush:=$ButtonBorderAlt
+      - BorderBrush@Disabled:=transparent
+      - BorderThickness=1
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=4
+  - target: Button#CancelButton > Grid@CommonStates > ContentPresenter
+    styles:
+      - Background:=transparent
+      - Background@Normal:=$AccentColor1
+      - Background@PointerOver:=$AccentColor3
+      - Background@Pressed:=$AccentColor2
+      - BorderBrush:=transparent
+      - BorderBrush@Normal:=$AccentColor1
+      - BorderBrush@PointerOver:=$AccentColor3
+      - BorderBrush@Pressed:=$AccentColor2
+      - BorderThickness=1
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=4
+  - target: Button#DeleteButton > Grid@CommonStates > ContentPresenter > TextBlock
+    styles:
+      - FontFamily=Segoe UI Variable
+      - FontSize=14
+      - FontWeight=Normal
+  - target: Button#CancelButton > Grid@CommonStates > ContentPresenter > TextBlock
+    styles:
+      - FontFamily=Segoe UI Variable
+      - FontSize=14
+      - FontWeight=Normal
+      - Foreground:=<SolidColorBrush Color="{ThemeResource SystemAltHighColor}" />
   - target: // ------------------------------ Windows 11 Start Menu SideBySide Layout ------------------------------
     styles:
       - //
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > Grid > ScrollViewer#ScrollViewer
     styles:
       - 'ScrollViewer.VerticalScrollMode={{IsSideBySideLayoutEnabled == `` ? 0 : {{StartHeight == StartMaxHeightValue ? 0 : 1}}}}'
+      - 'ScrollableHeight={{IsSideBySideLayoutEnabled == `` ? 0 : StartMaxHeightValue}}'
       - Height=Auto
       - VerticalAlignment=3
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter
@@ -1743,22 +2161,27 @@ controlStyles:
       - VerticalAlignment=3
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter > Grid > ContentPresenter#ZoomedInPresenter > GridView#AllAppsGrid > Border > Grid#SideBySidePinnedWrapper
     styles:
+      - Margin=0,0,0,-128
+      - Padding=0,2,0,0
       - ColumnDefinitions:=<ColumnDefinitionCollection><ColumnDefinition Width="*"/></ColumnDefinitionCollection>
-      - RowDefinitions:=<RowDefinitionCollection><RowDefinition Height="*"/><RowDefinition Height="Auto"/></RowDefinitionCollection>
+      - RowDefinitions:=<RowDefinitionCollection><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></RowDefinitionCollection>
       - Tag=1
       - Tag=>IsSideBySideLayoutEnabled
       - Height=Auto
       - VerticalAlignment=3
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter > Grid > ContentPresenter#ZoomedInPresenter > GridView#AllAppsGrid > Border > Grid#SideBySidePinnedWrapper > ScrollViewer#SideBySidePinnedScrollViewer
     styles:
+      - Margin=0
       - Padding=0
       - Grid.Row=0
       - Grid.RowSpan=1
-      - Grid.Column=0
+      - ScrollViewer.VerticalScrollMode=0
+      - Height=Auto
+      - VerticalAlignment=1
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter > Grid > ContentPresenter#ZoomedInPresenter > GridView#AllAppsGrid > Border > Grid#SideBySidePinnedWrapper > ScrollViewer#ScrollViewer
     styles:
-      - Margin=0,12,0,12
-      - Padding=0
+      - Margin=0,10,0,2
+      - Padding=0,0,0,0
       - MaxHeight=302
       - MinHeight=48
       - Height=Auto
@@ -1766,8 +2189,6 @@ controlStyles:
       - Grid.Row=1
       - Grid.RowSpan=1
       - Grid.Column=0
-      - IsVerticalScrollChainingEnabled=False
-      - IsHorizontalScrollChainingEnabled=False
       - VerticalOffset=>ValueOfScrolledAllAppsInSideBySide
       - ActualHeight=>AllAppsHeightInSideBySide
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter > Grid > ContentPresenter#ZoomedInPresenter > GridView#AllAppsGrid > Border > Grid#SideBySidePinnedWrapper > ScrollViewer#ScrollViewer > Border#Root > Grid > Grid > Windows.UI.Xaml.Controls.Primitives.ScrollBar#VerticalScrollBar
@@ -1780,6 +2201,8 @@ controlStyles:
       - BorderThickness=1
       - CornerRadius=8
       - Visibility={{AllAppsVisibility}}
+      - VerticalAlignment=3
+      - Height=Auto
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > * > Grid#SideBySidePinnedWrapper > * > Grid#AllListHeading
     styles:
       - Margin=0,-192,0,-1
@@ -1818,8 +2241,8 @@ controlStyles:
       - CornerRadius=4
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter > Grid > ContentPresenter#ZoomedInPresenter > GridView#AllAppsGrid > Border > Grid#SideBySidePinnedWrapper > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid
     styles:
-      - Margin=0,0,0,-10
-      - 'GroupPadding=8,{{$IsAllAppsCompacted == 1 ? 0 : 4}},8,{{$IsAllAppsCompacted == 1 ? 8 : 0}}'
+      - Margin=0,0,0,-72
+      - 'GroupPadding=8,{{$IsAllAppsCompacted == 1 ? 0 : 4}},8,{{$IsAllAppsCompacted == 1 ? 72 : 64}}'
       - MaximumRowsOrColumns=9999
       - ActualHeight=>AllAppsListHeight
       - Background:=<SolidColorBrush Color="{ThemeResource SystemChromeAutoOverlayColor}" />
@@ -2243,985 +2666,6 @@ controlStyles:
       - Grid.Row=3
       - Grid.RowSpan=2
       - Visibility=1
-  - target: // ------------------------------ Windows 10 Start Menu ------------------------------
-    styles:
-      - //
-  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid > ScrollContentPresenter > ItemsPresenter > StackPanel
-    styles:
-      - FlowDirection=0
-      - ChildrenTransitions:=<TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="True" FromHorizontalOffset="0" FromVerticalOffset="-50" /></TransitionCollection>
-  - target: JumpViewUI.SystemItemListView#SystemItemList > StackPanel
-    styles:
-      - ChildrenTransitions:=<TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="True" FromHorizontalOffset="0" FromVerticalOffset="-50" /></TransitionCollection>
-  - target: Canvas
-    styles:
-      - ActualHeight=>CanvasHeight
-      - ActualWidth=>CanvasWidth
-  - target: Canvas > StartUI.StartSizingFrame > StartUI.StartSizingFramePanel > ContentPresenter > Frame > ContentPresenter > StartUI.SplitViewFrame > Grid#RootGrid > Border#FallbackFullBleedBackground
-    styles:
-      - Visibility=1
-  - target: Canvas > StartUI.StartSizingFrame > StartUI.StartSizingFramePanel > ContentPresenter > Frame > ContentPresenter > StartUI.SplitViewFrame > Grid#RootGrid > Border#FullBleedBackground
-    styles:
-      - Visibility=1
-  - target: Canvas > StartUI.StartSizingFrame > StartUI.StartSizingFramePanel > ContentPresenter > Frame > ContentPresenter > StartUI.SplitViewFrame > Grid#RootGrid > Border#BackgroundColorOverlay
-    styles:
-      - Visibility=1
-  - target: Canvas > StartUI.StartSizingFrame > StartUI.StartSizingFramePanel@DropShadowStates > ContentPresenter > Frame > ContentPresenter > StartUI.SplitViewFrame > Grid#RootGrid > Border#AcrylicBorder
-    styles:
-      - Visibility=0
-      - Background:=$NativeAcrylic2
-      - BorderBrush:=$TaskbarBorderStroke
-      - BorderThickness=1
-      - BorderThickness@DropShadowCollapsed=0
-      - CornerRadius=8
-      - CornerRadius@DropShadowCollapsed=0
-  - target: Canvas > StartUI.StartSizingFrame > StartUI.StartSizingFramePanel@DropShadowStates > Image#DropShadow
-    styles:
-      - Margin=-12
-      - NineGrid=12
-      - Canvas.ZIndex=-99
-      - Visibility=0
-      - Visibility@DropShadowCollapsed=1
-  - target: Canvas > StartUI.StartSizingFrame > StartUI.StartSizingFramePanel@DropShadowStates
-    styles:
-      - Margin=12
-      - Margin@DropShadowCollapsed=0
-  - target: Canvas > StartUI.StartSizingFrame > StartUI.StartSizingFramePanel > ContentPresenter > Frame > ContentPresenter > StartUI.SplitViewFrame > Grid#RootGrid > SplitView#RootContent > Grid > Grid#ContentRoot > Border > Grid#ContentPaneGrid > StartUI.AllAppsPane#AllAppsPanel > SemanticZoom#ZoomControl > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter > Grid > ContentPresenter#ZoomedInPresenter > StartUI.AllAppsGridListView#AppsList
-    styles:
-      - Padding=0,0,0,0
-  - target: Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter#contentPresenter@CommonStates > StartUI.TileViewControl > Grid#MainGrid
-    styles:
-      - CornerRadius=4
-  - target: Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter#contentPresenter@CommonStates > StartUI.TileViewControl > Grid#MainGrid > Border#Background
-    styles:
-      - Background@Normal:=$NormalBtn
-      - Background@PointerOver:=$PointerOverBtn
-      - Background@Pressed:=$PressedBtn
-      - BorderBrush:=$ButtonBorderAlt
-      - BorderThickness=1
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-  - target: Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter
-    styles:
-      - PointerOverBackground:=transparent
-      - PressedBackground:=transparent
-      - RevealBorderBrush:=Transparent
-      - RevealBackground:=transparent
-      - RevealBackgroundShowsAboveContent=False
-      - RevealBorderThickness=0
-  - target: StartUI.AllAppsGridListViewItem > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter
-    styles:
-      - Width=Auto
-      - MinWidth=0
-      - HorizontalAlignment=3
-  - target: StartUI.AllAppsGridListView#AppsList > * > Button#Header > Border#Border@CommonStates
-    styles:
-      - Background@Normal:=transparent
-      - Background@PointerOver:=$NormalBtn
-      - Background@Pressed:=$PressedBtn
-      - BorderBrush@PointerOver:=$ButtonBorderAlt
-      - BorderBrush@Pressed:=$ButtonBorderAlt
-      - BorderThickness=1
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-      - Padding=12,8
-  - target: StartUI.AllAppsGridListView#AppsList > * > Button#Header
-    styles:
-      - Margin=0,0,0,0
-  - target: StartUI.AllAppsGridListView#AppsList > * > Button#Header > Border#Border@CommonStates > TextBlock
-    styles:
-      - HorizontalAlignment=Left
-      - VerticalAlignment=1
-      - FontSize=14
-  - target: StartUI.AllAppsGridListView#AppsList > * > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter@CommonStates > Grid
-    styles:
-      - Background@Normal:=transparent
-      - Background@PointerOver:=$NormalBtn
-      - Background@Pressed:=$PressedBtn
-      - BorderBrush@PointerOver:=$ButtonBorderAlt
-      - BorderBrush@Pressed:=$ButtonBorderAlt
-      - BorderThickness=1
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-      - Padding=3,-1
-      - Margin=0
-  - target: StartUI.NavigationPaneBadgeView > Grid
-    styles:
-      - Margin=0,-16,0,16
-  - target: StartUI.NavigationPaneBadgeView > Grid > Rectangle
-    styles:
-      - Fill:=$AccentColor1
-      - Stroke:=transparent
-      - StrokeThickness=0
-  - target: StartUI.NavigationPaneBadgeView#Badge > Grid > TextBlock
-    styles:
-      - Foreground:=<SolidColorBrush Color="{ThemeResource SystemAltHighColor}" />
-      - FontFamily=Segoe UI Variable
-  - target: StartUI.AllAppsPane#AllAppsPanel > SemanticZoom#ZoomControl > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter > Grid > ContentPresenter#ZoomedOutPresenter
-    styles:
-      - Background:=transparent
-      - BorderBrush:=transparent
-      - BorderThickness=0
-      - CornerRadius=0
-  - target: StartUI.AllAppsPane#AllAppsPanel > * > ListView#ZoomAppsList > * > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter@CommonStates > Border
-    styles:
-      - Background@Normal:=transparent
-      - Background@PointerOver:=$NormalBtn
-      - Background@Pressed:=$PressedBtn
-      - BorderBrush@PointerOver:=$ButtonBorderAlt
-      - BorderBrush@Pressed:=$ButtonBorderAlt
-      - BorderThickness=1
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-  - target: StartUI.AllAppsPane#AllAppsPanel > * > ListView#ZoomAppsList > * > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter@CommonStates > Viewbox
-    styles:
-      - HorizontalAlignment=3
-      - VerticalAlignment=3
-      - Width=48
-      - Height=48
-  - target: StartUI.AllAppsPane#AllAppsPanel > * > ListView#ZoomAppsList > * > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter@CommonStates > Viewbox > Border
-    styles:
-      - Background@Normal:=transparent
-      - Background@PointerOver:=$NormalBtn
-      - Background@Pressed:=$PressedBtn
-      - BorderBrush@PointerOver:=$ButtonBorderAlt
-      - BorderBrush@Pressed:=$ButtonBorderAlt
-      - BorderThickness=1
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-      - HorizontalAlignment=3
-      - VerticalAlignment=3
-      - Width=48
-      - Height=48
-  - target: StartUI.AllAppsPane#AllAppsPanel > * > ListView#ZoomAppsList > * > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter@CommonStates > Viewbox > Border > TextBlock
-    styles:
-      - HorizontalAlignment=1
-      - VerticalAlignment=1
-      - Margin=0
-  - target: StartUI.NavigationPaneButton
-    styles:
-      - Height=40
-  - target: StartUI.NavigationPaneButton > ContentPresenter@CommonStates
-    styles:
-      - Background@Normal:=transparent
-      - Background@PointerOver:=$NormalBtn
-      - Background@Pressed:=$PressedBtn
-      - BorderBrush:=$ButtonBorderAlt
-      - BorderBrush@Normal:=transparent
-      - BorderBrush@Disabled:=transparent
-      - BorderThickness=0
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-      - Height=Auto
-      - Margin=4,0,4,4
-      - Padding=-4,0
-  - target: StartUI.ExpandCollapseButton
-    styles:
-      - Margin=0
-      - Height=44
-      - AccessKey=C
-      - IsAccessKeyScope=True
-  - target: StartUI.ExpandCollapseButton > ContentPresenter@CommonStates
-    styles:
-      - Background@Normal:=transparent
-      - Background@PointerOver:=$NormalBtn
-      - Background@Pressed:=$PressedBtn
-      - BorderBrush:=$ButtonBorderAlt
-      - BorderBrush@Normal:=transparent
-      - BorderBrush@Disabled:=transparent
-      - BorderThickness=0
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-      - Height=Auto
-      - Margin=4,4,4,4
-      - Padding=-4,0
-      - HorizontalAlignment=Left
-      - Width=40
-  - target: StartUI.ExpandCollapseButton#NavigationPaneHamburgerButton > ContentPresenter#LayoutRoot > StartUI.NavigationPaneItemPanel > TextBlock
-    styles:
-      - FontWeight=Normal
-      - Text=Start Menu
-      - Visibility=1
-  - target: FontIcon#Glyph[Glyph=]
-    styles:
-      - Glyph=
-  - target: StartUI.ViewSelectionListView#NavigationPaneViewSelectionListView > * > StartUI.NavigationPaneItemPanel > FontIcon#Glyph
-    styles:
-      - Foreground:=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" />
-  - target: StartUI.ViewSelectionListView#NavigationPaneViewSelectionListView > * > StartUI.NavigationPaneItemPanel > TextBlock
-    styles:
-      - Foreground:=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" />
-  - target: StartUI.ViewSelectionListView#NavigationPaneViewSelectionListView > * > ListViewItem
-    styles:
-      - Height=40
-  - target: StartUI.ViewSelectionListView#NavigationPaneViewSelectionListView > * > Grid#RootPanel
-    styles:
-      - Margin=0,0,0,0
-  - target: StartUI.ViewSelectionListView#NavigationPaneViewSelectionListView > * > Grid#RootPanel@CommonStates > ContentPresenter
-    styles:
-      - Background@Normal:=transparent
-      - Background@PointerOver:=$NormalBtn
-      - Background@Pressed:=$PressedBtn
-      - Background@Selected:=$NormalBtn
-      - Background@PointerOverSelected:=$PointerOverBtn
-      - Background@PressedSelected:=$PressedBtn
-      - BorderBrush:=$ButtonBorderAlt
-      - BorderBrush@Normal:=transparent
-      - BorderBrush@Disabled:=transparent
-      - BorderThickness=0
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-      - Height=Auto
-      - Margin=4,0,4,4
-      - Padding=-4,0
-  - target: StartUI.ViewSelectionListView#NavigationPaneViewSelectionListView > * > Grid#RootPanel@CommonStates > Rectangle#SelectionRectangle
-    styles:
-      - Fill:=$AccentColor1
-      - RadiusX=1.5
-      - RadiusY=1.5
-      - Height=16
-      - Width=3
-      - VerticalAlignment=1
-      - Margin=4,-2,-4,2
-      - Visibility=1
-      - Visibility@Selected=0
-      - Visibility@PointerOverSelected=0
-      - Visibility@PressedSelected=0
-      - Opacity=1
-      - Canvas.ZIndex=99
-  - target: StartUI.AppListView#NavigationPanePlacesListView > * > ListViewItem
-    styles:
-      - Height=40
-  - target: StartUI.AppListView#NavigationPanePlacesListView > * > Grid@CommonStates > ContentPresenter
-    styles:
-      - Background@Normal:=transparent
-      - Background@PointerOver:=$NormalBtn
-      - Background@Pressed:=$PressedBtn
-      - BorderBrush:=$ButtonBorderAlt
-      - BorderBrush@Normal:=transparent
-      - BorderBrush@Disabled:=transparent
-      - BorderThickness=0
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-      - Height=Auto
-      - Margin=4,0,4,4
-      - Padding=-4,0
-  - target: ProgressBar#ProgressBar > Grid > Border#DeterminateRoot
-    styles:
-      - CornerRadius=2
-      - Margin=0,1
-  - target: ProgressBar#ProgressBar > Grid > Border#DeterminateRoot > Rectangle#ProgressBarIndicator
-    styles:
-      - Fill:=$AccentColor1
-      - RadiusX=3
-      - RadiusY=3
-      - Margin=0,-1
-  - target: FontIcon
-    styles:
-      - FontFamily=Segoe Fluent Icons
-  - target: StartUI.StartSizingFrame > StartUI.StartSizingFramePanel@DropShadowStates > * > SplitView#RootContent
-    styles:
-      - DisplayMode=2
-      - DisplayMode@DropShadowCollapsed=3
-      - LightDismissOverlayMode=0
-      - CompactPaneLength=48
-      - OpenPaneLength=200
-  - target: StartUI.StartSizingFrame > StartUI.StartSizingFramePanel@DropShadowStates > * > SplitView#RootContent > Grid > Grid#PaneRoot > * > StartUI.NavigationPaneGrid#RootPanel > Border#BackgroundElement
-    styles:
-      - Background:=$FlyoutBackground
-      - BorderBrush:=$FlyoutBorderStroke
-      - Background@DropShadowCollapsed:=transparent
-      - BorderBrush@DropShadowCollapsed:=transparent
-      - BorderThickness=1
-      - BorderThickness@DropShadowCollapsed=0,1,1,1
-      - CornerRadius=8
-      - CornerRadius@DropShadowCollapsed=0,8,8,0
-      - BackgroundSizing=1
-      - Visibility=0
-  - target: StartUI.NavigationPaneGrid#RootPanel > Image#DropShadow
-    styles:
-      - Margin=-12
-      - NineGrid=12,12,12,12
-      - Canvas.ZIndex=-99
-      - Visibility=1
-  - target: SplitView#RootContent > Grid > Grid#PaneRoot
-    styles:
-      - Margin=0
-      - Padding=0
-  - target: SplitView#RootContent > Grid > Grid#ContentRoot > Border > Grid#ContentPaneGrid
-    styles:
-      - Margin=0
-  - target: StartUI.SplitViewFrame > Grid#RootGrid > SplitView#RootContent > Grid > Grid#ContentRoot
-    styles:
-      - Background:=<SolidColorBrush Color="{ThemeResource SystemChromeAutoOverlayColor}" />
-      - BorderBrush:=#19000000
-      - BorderThickness=1,0,0,0
-      - Margin=-1,0,0,0
-      - Padding=0,0,0,0
-  - target: StartUI.AllAppsPane#AllAppsPanel
-    styles:
-      - MinWidth=260
-  - target: Canvas > StartUI.StartSizingFrame > StartUI.StartSizingFramePanel@ScreenPosition > * > SplitView#RootContent
-    styles:
-      - FlowDirection=0
-      - FlowDirection@TopRight=1
-  - target: Canvas > StartUI.StartSizingFrame > StartUI.StartSizingFramePanel@ScreenPosition > * > StartUI.AllAppsPane#AllAppsPanel
-    styles:
-      - FlowDirection@TopRight=0
-      - Margin=12,0,0,0
-      - Margin@TopRight=0,0,12,0
-  - target: Canvas > StartUI.StartSizingFrame > StartUI.StartSizingFramePanel@ScreenPosition > * > Border#GridPane
-    styles:
-      - ActualWidth=>TilesPaneWidth
-      - 'Margin={{TilesPaneWidth > 0 ? 10 : 0 }},0,0,0'
-      - FlowDirection@TopRight=0
-      - 'Margin@TopRight=0,0,{{TilesPaneWidth > 0 ? 10 : 0 }},0'
-  - target: StartUI.NavigationPaneView#NavigationPane
-    styles:
-      - UserAccountPictureWidthAndHeight=24
-  - target: StartUI.UserTileView#UserTile > StartUI.NavigationPaneButton#UserTileButton > ContentPresenter#LayoutRoot > StartUI.NavigationPaneItemPanel > TextBlock#UserTileNameText
-    styles:
-      - Visibility=0
-      - FontFamily=Segoe UI Variable
-      - HorizontalAlignment=Left
-      - Width=Auto
-  - target: StartUI.GroupHeaderControl#header > Grid#MainGrid > Rectangle#BackgroundElement
-    styles:
-      - Visibility=1
-  - target: StartUI.GroupHeaderControl#header > Grid#MainGrid@InteractionStates > Grid#ContentFrame
-    styles:
-      - Background@InteractionState_Edit:=$NormalBtn
-      - Background@InteractionState_FullscreenEdit:=$NormalBtn
-      - Background@InteractionState_Rest:=transparent
-      - Background@InteractionState_ManageMode:=$NormalBtn
-      - Background@InteractionState_Pressed:=$PressedBtn
-      - Background@InteractionState_FullscreenPressed:=$PressedBtn
-      - Background@InteractionState_Drag:=$NormalBtn
-      - Background@InteractionState_FullscreenDrag:=$NormalBtn
-      - CornerRadius=4
-      - BorderBrush:=#19000000
-      - BorderBrush@InteractionState_Rest:=transparent
-      - BorderThickness=1
-      - Padding=-1
-  - target: StartUI.GroupHeaderControl#header > Grid#MainGrid > Grid#ContentFrame > Border#NameTextBlockHost > TextBlock#NameTextBlock
-    styles:
-      - FontFamily=Segoe UI Variable
-      - FontSize=14
-      - FontWeight=SemiBold
-      - Margin=8,0,0,0
-  - target: Canvas > StartUI.StartSizingFrame > StartUI.StartSizingFramePanel@DropShadowStates > * > TextBox > Grid > Border#BackgroundElement
-    styles:
-      - Background:=transparent
-      - BorderThickness=0
-      - CornerRadius=0
-  - target: Canvas > StartUI.StartSizingFrame > StartUI.StartSizingFramePanel@DropShadowStates > * > TextBox
-    styles:
-      - FontFamily=Segoe UI Variable
-      - FontSize=12
-      - FontWeight=Normal
-  - target: Canvas > StartUI.StartSizingFrame > StartUI.StartSizingFramePanel@DropShadowStates > * > ScrollViewer#ContentElement
-    styles:
-      - FontSize=14
-      - FontWeight=SemiBold
-      - Foreground:=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" />
-      - Margin=7,0,0,7
-      - FontFamily=Segoe UI Variable
-      - Margin@DropShadowCollapsed=2,0,0,0
-  - target: Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter@CommonStates > StackPanel
-    styles:
-      - Background@Normal:=$NormalBtn
-      - Background@PointerOver:=$PointerOverBtn
-      - Background@Pressed:=$PressedBtn
-      - Background@Selected:=$NormalBtn
-      - Background@PointerOverSelected:=$PointerOverBtn
-      - Background@PressedSelected:=$PressedBtn
-      - BorderBrush:=$ButtonBorderAlt
-      - BorderBrush@Disabled:=transparent
-      - BorderThickness=1
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-      - Padding=4,4,4,4
-      - Width=Auto
-      - HorizontalAlignment=Left
-      - Height=24
-  - target: TextBlock#ExpandCollapseButtonText
-    styles:
-      - FontSize=12
-      - VerticalAlignment=1
-  - target: Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter#Root > Grid > TextBlock#FolderGlyph
-    styles:
-      - FontSize=12
-      - VerticalAlignment=1
-      - Margin=0,0,9,0
-  - target: Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter#Root > StackPanel > TextBlock#FolderGlyph
-    styles:
-      - FontSize=10
-      - VerticalAlignment=1
-      - Margin=4,0,4,0
-  - target: Canvas > StartUI.StartSizingFrame
-    styles:
-      - Canvas.Top=>SMFullScreen
-  - target: TextBlock#Badge
-    styles:
-      - VerticalAlignment=Top
-      - HorizontalAlignment=Right
-      - Grid.Column=0
-      - Grid.ColumnSpan=3
-      - FontSize=12
-      - Margin=0,5,1,0
-  - target: StartUI.TileViewControl[AutomationProperties.Name=Phone Link] > * > Border#SmallLogo
-    styles:
-      - Visibility={{(TilesBadgeVisibility - 1) * -1}}
-      - Opacity=1
-      - Background:=$AccentColor1
-      - CornerRadius=8
-      - Height=16
-      - Width={{TilesBadgeWidth * 1.5}}
-      - HorizontalAlignment=Right
-      - VerticalAlignment=Top
-      - Margin=0,6,-2,0
-      - Grid.Column=3
-  - target: StartUI.TileViewControl[AutomationProperties.Name=Phone Link] > * > TextBlock#Badge
-    styles:
-      - Margin=0,5,1,0
-      - FontSize=12
-      - FontFamily=Segoe UI Variable
-      - FontWeight=SemiBold
-      - Foreground:=<SolidColorBrush Color="{ThemeResource SystemAltHighColor}" />
-      - HorizontalAlignment=Right
-      - VerticalAlignment=Top
-      - Tag=1
-      - Tag=>TilesBadgeVisibility
-      - ActualWidth=>TilesBadgeWidth
-  - target: ToolTip > ContentPresenter
-    styles:
-      - 'Transitions:=<TransitionCollection><ContentThemeTransition VerticalOffset="60" /></TransitionCollection> '
-      - CornerRadius=4
-      - BorderBrush:=$FlyoutBorderStroke
-      - BorderThickness=1,1,1,1
-      - Background:=$FlyoutBackground
-      - BackgroundSizing=0
-  - target: MenuFlyoutPresenter
-    styles:
-      - Width=Auto
-      - MinWidth=0
-      - Background:=$FlyoutBackgroundAlt
-      - BorderBrush:=$FlyoutBorderStrokeAlt
-      - BorderThickness=1
-      - CornerRadius=8
-  - target: MenuFlyoutPresenter > Border
-    styles:
-      - BorderBrush:=$FlyoutBorderStrokeAlt
-      - BorderThickness=1
-      - CornerRadius=8
-  - target: MenuFlyoutItem > Grid > TextBlock
-    styles:
-      - FontSize=14
-      - FontFamily=Segoe UI Variable
-  - target: Grid#GridForContextMenuInvoke_MustHave_No_Columns_Or_Rows > Grid > TextBlock
-    styles:
-      - FontSize=14
-      - FontFamily=Segoe UI Variable
-  - target: MenuFlyoutItem
-    styles:
-      - FontFamily=Segoe UI Variable
-      - FontSize=14
-  - target: MenuFlyoutSubItem
-    styles:
-      - FontFamily=Segoe UI Variable
-      - FontSize=14
-      - MinHeight=30
-  - target: ToggleMenuFlyoutItem
-    styles:
-      - FontFamily=Segoe UI Variable
-      - FontSize=14
-      - MinHeight=30
-  - target: MenuFlyoutItem > Grid@CommonStates
-    styles:
-      - Padding=12,0,12,0
-      - Margin=4,4,4,0
-      - MinHeight=28
-      - Width=Auto
-      - MinWidth=160
-      - HorizontalAlignment=3
-      - Background:=$NormalBtn
-      - Background@Normal:=transparent
-      - Background@Disabled:=transparent
-      - Background@Pressed:=$PressedBtn
-      - BorderBrush:=transparent
-      - BorderThickness=0
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-  - target: MenuFlyoutSubItem > Grid@CommonStates
-    styles:
-      - Padding=12,0,12,0
-      - Margin=4,4,4,0
-      - MinHeight=28
-      - Width=Auto
-      - MinWidth=160
-      - HorizontalAlignment=3
-      - Background:=$NormalBtn
-      - Background@Normal:=transparent
-      - Background@Disabled:=transparent
-      - Background@Pressed:=$PressedBtn
-      - BorderBrush:=transparent
-      - BorderThickness=0
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-  - target: ToggleMenuFlyoutItem > Grid@CommonStates
-    styles:
-      - Padding=12,0,12,0
-      - Margin=4,4,4,0
-      - MinHeight=28
-      - Width=Auto
-      - MinWidth=160
-      - HorizontalAlignment=3
-      - Background:=$NormalBtn
-      - Background@Normal:=transparent
-      - Background@Disabled:=transparent
-      - Background@Pressed:=$PressedBtn
-      - BorderBrush:=transparent
-      - BorderThickness=0
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid > ScrollContentPresenter > ItemsPresenter > * > ListView > Grid > Border
-    styles:
-      - Background:=transparent
-      - Opacity=1
-  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid > ScrollContentPresenter > ItemsPresenter > * > ListView > Grid
-    styles:
-      - Background:=transparent
-      - Opacity=1
-  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid > ScrollContentPresenter > ItemsPresenter > ItemsStackPanel
-    styles:
-      - Margin=0
-      - Padding=0
-  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid > ScrollContentPresenter > ItemsPresenter
-    styles:
-      - Margin=2,2,2,6
-      - Padding=0
-  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid > ScrollContentPresenter
-    styles:
-      - Margin=0
-      - Padding=0
-  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid
-    styles:
-      - Margin=0
-      - Padding=0
-  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border
-    styles:
-      - Margin=0
-      - Padding=0
-  - target: ScrollViewer#MenuFlyoutPresenterScrollViewer
-    styles:
-      - Margin=0
-      - Padding=0
-  - target: ToggleMenuFlyoutItem > Grid > Grid > FontIcon
-    styles:
-      - Glyph:=&#xE73E;
-  - target: JumpViewUI.ControlHostMenuFlyoutPresenter
-    styles:
-      - Background:=$FlyoutBackground
-      - BorderBrush:=$TaskbarBorderStroke
-      - BorderThickness=1
-      - CornerRadius=8
-  - target: JumpViewUI.JumpListListViewItem
-    styles:
-      - CornerRadius=4
-      - Height=28
-      - Margin=4,4,4,0
-      - Background:=transparent
-  - target: JumpViewUI.JumpListListViewItem > Grid@CommonStates
-    styles:
-      - Padding=0,0,0,0
-      - Margin=0,0
-      - MinHeight=28
-      - Width=Auto
-      - MinWidth=0
-      - HorizontalAlignment=3
-      - Background:=transparent
-      - Background@PointerOver:=$NormalBtn
-      - Background@Pressed:=$PressedBtn
-      - BorderBrush:=transparent
-      - BorderThickness=0
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-  - target: JumpViewUI.ItemNotFoundFlyoutControl > StackPanel > TextBlock
-    styles:
-      - FontFamily=Segoe UI Variable
-      - FontSize=14
-      - FontWeight=Normal
-  - target: JumpViewUI.ItemNotFoundFlyoutControl > * > TextBlock
-    styles:
-      - FontFamily=Segoe UI Variable
-  - target: JumpViewUI.JumpListCategoryHeaderControl > Grid > TextBlock#HeadingTextBlock
-    styles:
-      - Margin=0,0,0,0
-      - FontFamily=Segoe UI Variable
-  - target: JumpViewUI.JumpListCategoryHeaderControl > Grid
-    styles:
-      - Height=Auto
-      - Margin=8,6,0,6
-  - target: MenuFlyoutSeparator
-    styles:
-      - Background:=transparent
-      - Padding=2,6,2,2
-  - target: MenuFlyoutSeparator > Rectangle
-    styles:
-      - Fill:=$FlyoutBorderStrokeAlt
-      - Opacity=1
-  - target: TextBlock#HeadingTextBlock
-    styles:
-      - Margin=8,2,8,2
-  - target: Button#PinButton
-    styles:
-      - Width=48
-  - target: Button#PinButton > Grid@CommonStates > Border
-    styles:
-      - Background:=transparent
-      - Background@PointerOver:=$NormalBtn
-      - Background@Pressed:=$PressedBtn
-      - BorderBrush:=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" Opacity="0.1" />
-      - BorderThickness=1,0,0,0
-      - CornerRadius=0,4,4,0
-  - target: Button#PinButton > Grid@CommonStates > Rectangle
-    styles:
-      - Fill:=$FloatBorderAlt
-      - Opacity=0
-      - HorizontalAlignment=Left
-      - VerticalAlignment=3
-      - MaxWidth=1
-      - MinWidth=1
-      - Width=Auto
-      - Height=Auto
-  - target: Button#ShareButton
-    styles:
-      - Width=48
-  - target: Button#ShareButton > Grid@CommonStates > Border
-    styles:
-      - Background:=transparent
-      - Background@PointerOver:=$NormalBtn
-      - Background@Pressed:=$PressedBtn
-      - BorderBrush:=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" Opacity="0.1" />
-      - BorderThickness=1,0,0,0
-      - CornerRadius=0
-  - target: Button#ShareButton > Grid@CommonStates > Rectangle
-    styles:
-      - Fill:=$FloatBorderAlt
-      - Opacity=0
-      - HorizontalAlignment=Left
-      - VerticalAlignment=3
-      - MaxWidth=1
-      - MinWidth=1
-      - Width=Auto
-      - Height=Auto
-  - target: FlyoutPresenter
-    styles:
-      - Background:=$FlyoutBackground
-      - BorderBrush:=transparent
-      - BorderThickness=0
-      - CornerRadius=8
-  - target: ComboBoxItem > Grid@CommonStates
-    styles:
-      - Background:=transparent
-      - BorderBrush:=transparent
-      - BorderThickness=0
-      - CornerRadius=0
-      - PointerOverBackground:=transparent
-      - PressedBackground:=transparent
-      - RevealBorderBrush:=Transparent
-      - RevealBackground:=transparent
-      - RevealBackgroundShowsAboveContent=False
-      - RevealBorderThickness=0
-  - target: ComboBox > Grid@CommonStates > Border#Background
-    styles:
-      - Background@Normal:=$NormalBtn
-      - Background@PointerOver:=$PointerOverBtn
-      - Background@Pressed:=$PressedBtn
-      - Background@Selected:=$NormalBtn
-      - Background@PointerOverSelected:=$PointerOverBtn
-      - Background@PressedSelected:=$PressedBtn
-      - BorderBrush:=$ButtonBorderAlt
-      - BorderBrush@Disabled:=transparent
-      - BorderThickness=1
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-  - target: Button#ShutdownReasonButton
-    styles:
-      - MinWidth=0
-      - HorizontalAlignment=Right
-      - Width=Auto
-      - Height=32
-  - target: Button#ShutdownReasonButton > ContentPresenter@CommonStates
-    styles:
-      - Background@Normal:=$NormalBtn
-      - Background@PointerOver:=$PointerOverBtn
-      - Background@Pressed:=$PressedBtn
-      - BorderBrush:=$ButtonBorderAlt
-      - BorderBrush@Disabled:=transparent
-      - BorderThickness=1
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-  - target: Canvas > Border#PopupBorder
-    styles:
-      - Background:=$FlyoutBackground
-      - BorderBrush:=$FlyoutBorderStroke
-      - BorderThickness=0
-      - CornerRadius=8
-  - target: Windows.UI.Xaml.Controls.Primitives.CarouselPanel
-    styles:
-      - Margin=0,-4,0,0
-  - target: ComboBoxItem > Grid#LayoutRoot@CommonStates
-    styles:
-      - Padding=0,0,0,0
-      - Margin=4,4,4,0
-      - MinHeight=28
-      - Width=Auto
-      - MinWidth=160
-      - HorizontalAlignment=3
-      - Background:=transparent
-      - Background@PointerOver:=$NormalBtn
-      - Background@Pressed:=$PressedBtn
-      - Background@Selected:=$NormalBtn
-      - Background@SelectedUnfocused:=$NormalBtn
-      - Background@SelectedPointerOver:=$PointerOverBtn
-      - Background@SelectedPressed:=$PressedBtn
-      - BorderBrush:=transparent
-      - BorderThickness=0
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-  - target: ComboBoxItem > Grid#LayoutRoot > Rectangle#Pill
-    styles:
-      - Fill:=$AccentColor1
-      - RadiusX=1.5
-      - RadiusY=1.5
-      - Width=3
-  - target: ComboBoxItem > Grid#LayoutRoot > ContentPresenter#ContentPresenter
-    styles:
-      - Background:=transparent
-      - BorderBrush:=transparent
-      - BorderThickness=1
-      - CornerRadius=0
-  - target: Windows.UI.Xaml.Controls.Primitives.ScrollBar
-    styles:
-      - Margin=1
-  - target: Windows.UI.Xaml.Controls.Primitives.ScrollBar > Grid > Grid > Rectangle
-    styles:
-      - Fill:=<AcrylicBrush TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.5" />
-      - RadiusX=4
-      - RadiusY=4
-  - target: Windows.UI.Xaml.Controls.Primitives.ScrollBar#VerticalScrollBar > Grid#Root@ConsciousStates > * > Rectangle#ThumbVisual
-    styles:
-      - Fill:=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" Opacity="0.5" />
-      - RadiusX=3
-      - RadiusY=3
-      - Width=6
-      - Width@Collapsed=2
-      - RadiusX@Collapsed=1
-      - RadiusY@Collapsed=1
-      - Width@CollapsedWithoutAnimation=2
-      - RadiusX@CollapsedWithoutAnimation=1
-      - RadiusY@CollapsedWithoutAnimation=1
-  - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton > Grid#Root
-    styles:
-      - Background:=transparent
-  - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton > Grid#Root > FontIcon#Arrow[Glyph=]
-    styles:
-      - Glyph=
-      - Foreground:=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" Opacity="0.5" />
-  - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton > Grid#Root > FontIcon#Arrow[Glyph=]
-    styles:
-      - Glyph=
-      - Foreground:=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" Opacity="0.5" />
-  - target: Canvas > StartUI.StartSizingFrame > StartUI.StartSizingFramePanel@ScreenPosition > * > TextBox > Grid > Button#DeleteButton > Grid > Border > TextBlock#GlyphElement
-    styles:
-      - Foreground:=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" />
-  - target: Canvas > StartUI.StartSizingFrame > StartUI.StartSizingFramePanel > * > TextBox > Grid > Button#DeleteButton > Grid@CommonStates > Border
-    styles:
-      - Background:=transparent
-      - Background@PointerOver:=$NormalBtn
-      - Background@Pressed:=$PressedBtn
-      - BorderBrush:=transparent
-      - BorderThickness=0
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-  - target: Canvas > StartUI.StartSizingFrame > StartUI.StartSizingFramePanel@ScreenPosition > * > TextBox > Grid > Button#DeleteButton
-    styles:
-      - MaxHeight=24
-      - MaxWidth=24
-      - MinHeight=24
-      - MinWidth=24
-  - target: Border#UninstallFlyoutPresenterBorder
-    styles:
-      - Background:=$NativeAcrylic3
-      - BorderBrush:=$TaskbarBorderStroke
-      - BorderThickness=1
-      - CornerRadius=8
-  - target: StartUI.UninstallFlyoutControl
-    styles:
-      - Margin=20
-  - target: StartUI.UninstallFlyoutControl > StackPanel
-    styles:
-      - Background:=<SolidColorBrush Color="{ThemeResource SystemChromeAutoOverlayColor}" />
-      - BorderBrush:=#19000000
-      - BorderThickness=0,0,0,1
-      - Margin=-31,-30,-31,34
-      - Padding=31,22,31,-20
-      - MaxWidth=300
-  - target: StartUI.UninstallFlyoutControl > StackPanel > TextBlock
-    styles:
-      - FontFamily=Segoe UI Variable
-      - FontSize=14
-      - FontWeight=Normal
-      - Text=This app and its related information will be removed
-  - target: StartUI.UninstallFlyoutControl > StackPanel > Button#UninstallButton
-    styles:
-      - Margin=14,28,-14,-28
-      - Width=128
-      - Height=32
-  - target: StartUI.UninstallFlyoutControl > StackPanel > Button#UninstallButton > Grid@CommonStates
-    styles:
-      - Background:=transparent
-      - BorderBrush:=transparent
-      - BorderThickness=0
-      - CornerRadius=0
-  - target: StartUI.UninstallFlyoutControl > StackPanel > Button#UninstallButton > Grid@CommonStates > ContentPresenter
-    styles:
-      - Background@Normal:=$NormalBtn
-      - Background@PointerOver:=$PointerOverBtn
-      - Background@Pressed:=$PressedBtn
-      - BorderBrush:=$ButtonBorderAlt
-      - BorderBrush@Disabled:=transparent
-      - BorderThickness=1
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-      - FontFamily=Segoe UI Variable
-      - FontSize=14
-      - FontWeight=Normal
-  - target: JumpViewUI.ItemNotFoundFlyoutControl
-    styles:
-      - Margin=-2,-2,-2,-6
-  - target: JumpViewUI.ItemNotFoundFlyoutControl > StackPanel
-    styles:
-      - Background:=$NativeAcrylic3
-      - BorderBrush:=transparent
-      - BorderThickness=1
-      - CornerRadius=8
-      - Padding=-1
-      - Margin=0
-  - target: JumpViewUI.ItemNotFoundFlyoutControl > * > StackPanel[2]
-    styles:
-      - Background:=<SolidColorBrush Color="{ThemeResource SystemChromeAutoOverlayColor}" />
-      - BorderBrush:=#19000000
-      - BorderThickness=0,0,0,1
-      - HorizontalAlignment=3
-      - Width=Auto
-      - MaxWidth=400
-      - Padding=16,100,16,16
-      - Margin=0,-100,0,0
-  - target: JumpViewUI.ItemNotFoundFlyoutControl > * > StackPanel[2] > Grid
-    styles:
-      - HorizontalAlignment=1
-      - Width=Auto
-  - target: JumpViewUI.ItemNotFoundFlyoutControl > * > StackPanel[2] > TextBlock
-    styles:
-      - HorizontalAlignment=3
-      - Width=Auto
-      - FontFamily=Segoe UI Variable
-      - FontSize=14
-      - FontWeight=Normal
-  - target: JumpViewUI.ItemNotFoundFlyoutControl > * > StackPanel[3]
-    styles:
-      - HorizontalAlignment=1
-      - Width=Auto
-      - Padding=0,12,0,14
-      - Margin=0
-  - target: Button#DeleteButton
-    styles:
-      - HorizontalAlignment=1
-      - Width=152
-      - Height=32
-      - Margin=0,0,6,0
-  - target: Button#CancelButton
-    styles:
-      - HorizontalAlignment=1
-      - Width=152
-      - Height=32
-      - Margin=6,0,0,0
-  - target: Button#DeleteButton > Grid@CommonStates
-    styles:
-      - Background:=transparent
-      - BorderBrush:=transparent
-      - BorderThickness=0
-      - CornerRadius=0
-  - target: Button#CancelButton > Grid@CommonStates
-    styles:
-      - Background:=transparent
-      - BorderBrush:=transparent
-      - BorderThickness=0
-      - CornerRadius=0
-  - target: Button#DeleteButton > Grid@CommonStates > ContentPresenter
-    styles:
-      - Background@Normal:=$NormalBtn
-      - Background@PointerOver:=$PointerOverBtn
-      - Background@Pressed:=$PressedBtn
-      - BorderBrush:=$ButtonBorderAlt
-      - BorderBrush@Disabled:=transparent
-      - BorderThickness=1
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-  - target: Button#CancelButton > Grid@CommonStates > ContentPresenter
-    styles:
-      - Background:=transparent
-      - Background@Normal:=$AccentColor1
-      - Background@PointerOver:=$AccentColor3
-      - Background@Pressed:=$AccentColor2
-      - BorderBrush:=transparent
-      - BorderBrush@Normal:=$AccentColor1
-      - BorderBrush@PointerOver:=$AccentColor3
-      - BorderBrush@Pressed:=$AccentColor2
-      - BorderThickness=1
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-      - BackgroundSizing=InnerBorderEdge
-      - CornerRadius=4
-  - target: Button#DeleteButton > Grid@CommonStates > ContentPresenter > TextBlock
-    styles:
-      - FontFamily=Segoe UI Variable
-      - FontSize=14
-      - FontWeight=Normal
-  - target: Button#CancelButton > Grid@CommonStates > ContentPresenter > TextBlock
-    styles:
-      - FontFamily=Segoe UI Variable
-      - FontSize=14
-      - FontWeight=Normal
-      - Foreground:=<SolidColorBrush Color="{ThemeResource SystemAltHighColor}" />
-  - target: StartUI.TileViewControl > Grid#MainGrid > Grid#BadgeGrid > TextBlock#DisplayName
-    styles:
-      - MaxLines=1
-      - TextTrimming=1
-      - TextWrapping=2
-      - HorizontalAlignment=1
-      - Margin=4,0,4,4
   - target: // ------------------------------ Windows 11 Lock Screen ------------------------------
     styles:
       - //
@@ -3278,6 +2722,10 @@ controlStyles:
   - target: LockApp.MainPage > * > ContentPresenter#WidgetContent
     styles:
       - Background=Transparent
+  - target: LockApp.MainPage > * > Border#WidgetBorder
+    styles:
+      - BorderBrush:=$FlyoutBorderStroke
+      - BorderThickness=1
   - target: LockApp.MainPage > * > StackPanel#WidgetGroupPanel > ContentPresenter > LockCanvas.LockCanvasWidgetFrame > Grid > Border
     styles:
       - BorderThickness=0
@@ -3572,6 +3020,7 @@ webContentStyles:
   - target: '#temporaryMessage:has(> .indexingMessage)'
     styles:
       - 'display: none !important'
+webContentCustomJs: ''
 ```
 </details>
 
