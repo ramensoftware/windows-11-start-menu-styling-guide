@@ -65,7 +65,7 @@ controlStyles:
       - 'Background@PointerOver=#55E23B4E'
       - 'BorderBrush@PointerOver=#AAF6CF73'
       - 'Background@Pressed=#80E23B4E'
-  - target: 'TextBlock#PinnedListHeaderText, TextBlock#AllListHeadingText, TextBlock#TopLevelSuggestionsListHeaderText, TextBlock#MoreSuggestionsListHeaderText'
+  - target: 'TextBlock#PinnedListHeaderText, TextBlock#AllListHeadingText, TextBlock#TopLevelSuggestionsListHeaderText, TextBlock#MoreSuggestionsListHeaderText, TextBlock#ZoomedOutHeading'
     styles:
       - 'Foreground=#FFF6CF73'
   - target: 'StartMenu.FolderModal > Grid > Border'
