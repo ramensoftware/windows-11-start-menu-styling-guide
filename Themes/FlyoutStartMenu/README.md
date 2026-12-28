@@ -2161,10 +2161,9 @@ controlStyles:
       - VerticalAlignment=3
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter > Grid > ContentPresenter#ZoomedInPresenter > GridView#AllAppsGrid > Border > Grid#SideBySidePinnedWrapper
     styles:
-      - Margin=0,0,0,-128
       - Padding=0,2,0,0
       - ColumnDefinitions:=<ColumnDefinitionCollection><ColumnDefinition Width="*"/></ColumnDefinitionCollection>
-      - RowDefinitions:=<RowDefinitionCollection><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></RowDefinitionCollection>
+      - RowDefinitions:=<RowDefinitionCollection><RowDefinition Height="*"/><RowDefinition Height="Auto"/></RowDefinitionCollection>
       - Tag=1
       - Tag=>IsSideBySideLayoutEnabled
       - Height=Auto
@@ -2175,12 +2174,10 @@ controlStyles:
       - Padding=0
       - Grid.Row=0
       - Grid.RowSpan=1
-      - ScrollViewer.VerticalScrollMode=0
-      - Height=Auto
-      - VerticalAlignment=1
   - target: StartMenu.StartHome > Grid#PageRoot > SemanticZoom#TopLevelRoot > Grid > ScrollViewer#ScrollViewer > ScrollContentPresenter#ScrollContentPresenter > Grid > ContentPresenter#ZoomedInPresenter > GridView#AllAppsGrid > Border > Grid#SideBySidePinnedWrapper > ScrollViewer#ScrollViewer
     styles:
-      - Margin=0,10,0,2
+      - Visibility={{AllAppsVisibility}}
+      - Margin=0,10,0,12
       - Padding=0,0,0,0
       - MaxHeight=302
       - MinHeight=48
