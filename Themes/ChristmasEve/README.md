@@ -58,8 +58,9 @@ controlStyles:
       - 'BorderBrush=#FFF6CF73'
       - 'BorderThickness=1.5'
       - 'CornerRadius=18'
-  - target: 'Border#ContentBorder@CommonStates > Grid#DroppedFlickerWorkaroundWrapper > Border'
+  - target: 'Border#ContentBorder@CommonStates > Grid#DroppedFlickerWorkaroundWrapper > Border#BackgroundBorder'
     styles:
+      - 'BorderThickness=1'
       - 'CornerRadius=12'
       - 'Background@PointerOver=#55E23B4E'
       - 'BorderBrush@PointerOver=#AAF6CF73'
