@@ -52,7 +52,7 @@ controlStyles:
   - target: 'Border#AcrylicOverlay'
     styles:
       - 'Visibility=Collapsed'
-  - target: 'StartMenu.SearchBoxToggleButton > Grid > Border#BorderElement'
+  - target: 'StartMenu.SearchBoxToggleButton > Grid > Border#BorderElement, Border#TaskbarSearchBackground'
     styles:
       - 'Background=#E60A2A24'
       - 'BorderBrush=#FFF6CF73'
