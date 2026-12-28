@@ -53,6 +53,9 @@ controlStyles:
       - 'BorderBrush:=$Ribbon'
       - 'BorderThickness=1.5'
       - 'CornerRadius=18'
+  - target: 'Border#StartDropShadow, Border#RightCompanionDropShadow, Border#dropshadow'
+    styles:
+      - 'CornerRadius=18'
   - target: 'Border#AcrylicOverlay'
     styles:
       - 'Visibility=Collapsed'
