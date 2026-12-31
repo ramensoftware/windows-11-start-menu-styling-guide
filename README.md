@@ -166,6 +166,7 @@ following themes are available:
 | [Luminosity](Themes/Luminosity/README.md) | [![Luminosity](Themes/Luminosity/screenshot-small.png)](Themes/Luminosity/screenshot.png)
 | [LiquidMinimal](Themes/LiquidMinimal/README.md) | [![LiquidMinimal](Themes/LiquidMinimal/screenshot-small.png)](Themes/LiquidMinimal/screenshot.png)
 | [ChristmasEve](Themes/ChristmasEve/README.md) | [![ChristmasEve](Themes/ChristmasEve/screenshot-small.png)](Themes/ChristmasEve/screenshot.png)
+| [Compact Pinned Start](Themes/Compact%20Pinned%20Start/README.md) | Screenshot pending |
 
 ### Windows 10 Start menu themes
 
