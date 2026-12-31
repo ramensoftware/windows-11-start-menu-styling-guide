@@ -4,6 +4,10 @@ A space-efficient theme for the redesigned Windows 11 Start menu. It keeps the n
 
 Author: [granterogers](https://github.com/granterogers)
 
+![Compact Pinned Start screenshot](screenshot.png)
+
+*Screenshot of the tested personal setup, with the separate native application launcher button and All apps section hidden. The theme does not add that button.*
+
 ## Compatibility
 
 Tested on Windows 11 build 26300.10251 with Windows 11 Start Menu Styler 1.8. The redesigned Start menu is required. Older/classic layouts and other Windows builds have not been tested.
