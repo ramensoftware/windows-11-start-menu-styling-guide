@@ -67,7 +67,7 @@ controlStyles:
       - CornerRadius=61,61,57,57
       - BorderThickness=1,0.5,1,0.5
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource InnerBevelLightEdge}" Offset="0" /><GradientStop Color="{ThemeResource InnerBevelCore}" Offset="0.2" /><GradientStop Color="{ThemeResource InnerBevelCore}" Offset="0.8" /><GradientStop Color="{ThemeResource InnerBevelLightEdge}" Offset="1" /></LinearGradientBrush>
-  - target: Grid#Root > Border
+  - target: StartMenu.FolderModal#StartFolderModal > Grid#Root > Border, StartMenu.ExpandedFolderList > Grid#Root > Border
     styles:
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeFolderTop}" Offset="0.0" /><GradientStop Color="{ThemeResource SpecEdgeGentleTop}" Offset="0.2" /><GradientStop Color="{ThemeResource BorderMid30}" Offset="0.3" /><GradientStop Color="{ThemeResource BorderCore10}" Offset="0.65" /><GradientStop Color="{ThemeResource BorderMid30}" Offset="0.75" /><GradientStop Color="{ThemeResource SpecEdgeSubtleBot}" Offset="1" /></LinearGradientBrush>
       - Background:=$GlassDark2
@@ -134,7 +134,7 @@ controlStyles:
       - BorderThickness=0.3,1,0.3,1
       - Height={{MenuHeight * 0.069}}
       - MinHeight=52
-      - MaxHeight=56
+      - MaxHeight=54
       - Padding=0
       - Margin:=10,0,0,10
       - Width={{MenuWidth * 0.89}}
@@ -166,14 +166,23 @@ controlStyles:
       - Background@Pressed:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.58" />
       - BorderBrush@PointerOver:=$fluidBorder
       - BorderBrush@Pressed:=$fluidBorder
-      - // Accent glass hover/press pill for bottom tray Profile button (Power button too but it gets retargeted downwards, so this doesn't apply to power button, to keep things seperated)
-  - target: StartDocked.NavigationPaneButton#PowerButton > Grid@CommonStates > Border
+      - // Accent glass hover/press pill for bottom tray Profile & Power button
+  - target: StartDocked.AppListViewItem > Grid@CommonStates
     styles:
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.03" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.97" ScaleY="0.97" />
+      - // Tactile hover/press scale bounce for bottom tray folder shortcut buttons
+  - target: StartDocked.AppListViewItem > Grid@CommonStates > Border
+    styles:
+      - CornerRadius=20
+      - BorderThickness=1
       - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.38" />
       - Background@Pressed:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.58" />
       - BorderBrush@PointerOver:=$fluidBorder
       - BorderBrush@Pressed:=$fluidBorder
-      - // Accent glass hover/press pill for Power button
+      - // Accent glass hover/press pill for bottom tray folder shortcut buttons
   - target: Microsoft.UI.Xaml.Controls.DropDownButton > Grid@CommonStates
     styles:
       - CornerRadius=15
@@ -330,10 +339,11 @@ controlStyles:
       - CornerRadius=58
       - BorderThickness=$BorderThickness
       - BorderBrush:=$BorderBrush
-  - target: Grid#CompanionRoot > Border#AcrylicOverlay
+  - target: Grid#CompanionRoot > Grid#MainContent > Border#AcrylicOverlay
     styles:
       - Visibility=0
       - IsHitTestVisible=False
+      - Grid.RowSpan=3
       - Background:=Transparent
       - Margin=0.3,1,0.3,1
       - CornerRadius=57
@@ -464,7 +474,7 @@ controlStyles:
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.015" ScaleY="1.015" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.98" ScaleY="0.98" />
       - // Hover highlight pill for toggle right-click options
-  - target: JumpViewUI.JumpListListView#ItemList > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsStackPanel > ListViewItem > Grid#LayoutRoot@CommonStates > Border#BackgroundBorder
+  - target: JumpViewUI.JumpListListViewItem > Grid#LayoutRoot@CommonStates > Border#BackgroundBorder
     styles:
       - CornerRadius=14
       - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
@@ -841,7 +851,6 @@ controlStyles:
       - SystemBackdrop:=<WindhawkBlur BackgroundSource="ScreenBackdrop" BlurAmount="5" TintColor="{ThemeResource MainGlassBg}" TintSaturation="1.5" FallbackColor="{ThemeResource WinSFallbackBg}" />
       - CornerRadius={{WinSFlyoutHeight==``?33:WinSFlyoutHeight>200?max(45,min(55,WinSFlyoutHeight*0.13)):WinSFlyoutHeight>=80?max(42.5,min(52.5,WinSFlyoutHeight*0.2625)):max(33,min(36,WinSFlyoutHeight*0.45))}}
       - ActualHeight=>WinSFlyoutHeight
-      - ActualWidth=>WinSFlyoutWidth
       - // WinUI 3 right-click menu popup - true 5px ScreenBackdrop blur matching Start Menu
   - target: Microsoft.UI.Xaml.Controls.MenuFlyoutPresenter > Microsoft.UI.Xaml.Controls.Border
     styles:
@@ -1091,8 +1100,6 @@ themeResourceVariables:
   - DialogButtonText@Light=#E4000000
   - SecondaryBtnBg@Dark=#25FFFFFF
   - SecondaryBtnBg@Light=#2CE4E8EE
-  - SecondaryBtnBorder@Dark=#20FFFFFF
-  - SecondaryBtnBorder@Light=#2E1C2026
   - SearchBoxGlassBg@Dark=#19292929
   - SearchBoxGlassBg@Light=#24DFE4EC
   - SearchPageBoxGlassBg@Dark=#193A3A3A
@@ -1324,6 +1331,11 @@ webContentStyles:
       - 'border: 1px solid rgba(220, 220, 220, 0.30) !important'
       - 'border-radius: 18px !important'
       - // Frosted whitish Liquid Glass hover & active highlight on apps/recent searches
+  - target: html body .groupHeader.selectable:hover, html body .groupHeader.selectable[aria-selected="true"]
+    styles:
+      - 'background: rgba(255, 255, 255, 0.11) !important'
+      - 'border-radius: 18px !important'
+      - // Same highlight for group headers with a "See more" link
   - target: '.suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)))'
     styles:
       - 'border-radius: 999px !important'
@@ -1543,6 +1555,10 @@ webContentStyles:
       - 'background-color: rgba(24, 30, 38, 0.06) !important'
       - 'border: 1px solid rgba(24, 30, 38, 0.18) !important'
       - // Light mode macOS 27 translucent cool-slate hover & selection highlight
+  - target: html body .lightTheme .groupHeader.selectable:hover, html body .lightTheme .groupHeader.selectable[aria-selected="true"]
+    styles:
+      - 'background: rgba(24, 30, 38, 0.10) !important'
+      - // Light mode highlight for group headers
   - target: .lightTheme li.rightHeaderButtons, .lightTheme li.rightHeaderButtons.itemTooltip
     styles:
       - 'background-color: rgba(226, 231, 238, 0.28) !important'
