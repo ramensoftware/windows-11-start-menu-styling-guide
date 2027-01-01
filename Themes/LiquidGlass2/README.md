@@ -605,7 +605,7 @@ controlStyles:
   - target: ListView#RecommendedList
     styles:
       - Margin=0,{{ -1 * max(100, min(180, MenuHeight * 0.165)) }},0,0
-      - ItemContainerTransitions:=<TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="True" FromHorizontalOffset="0" FromVerticalOffset="40" /><AddDeleteThemeTransition /><RepositionThemeTransition /></TransitionCollection>
+      - ItemContainerTransitions:=<TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="True" FromHorizontalOffset="0" FromVerticalOffset="30" /><AddDeleteThemeTransition /><RepositionThemeTransition /></TransitionCollection>
       - // Staggered ladder slide-in toward the right for expanded Recommended items
   - target: Grid#MoreSuggestionsRoot > Grid > * > ListView#RecommendedList
     styles:
