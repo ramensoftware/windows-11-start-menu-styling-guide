@@ -850,17 +850,22 @@ controlStyles:
       - CornerRadius=12
       - Background:=Transparent
       - // Hides the default inner blue dot and sets the LiquidGlass2 pill size
-  - target: RunUX.ResultsListView#ResultsList > * > Grid#HorizontalTemplate > Microsoft.UI.Xaml.Controls.Primitives.Thumb#HorizontalThumb > Border
+  - target: RunUX.ResultsListView#ResultsList > * > Grid#HorizontalTemplate > Microsoft.UI.Xaml.Controls.Primitives.Thumb#HorizontalThumb > Border@CommonStates
     styles:
       - CornerRadius=12
       - Background:=<WindhawkBlur BlurAmount="3" TintColor="{ThemeResource SliderThumbBg}" TintSaturation="1.5" />
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeWhite}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderCore25}" Offset="0.28" /><GradientStop Color="{ThemeResource BorderCore19}" Offset="0.4" /><GradientStop Color="{ThemeResource BorderCore19}" Offset="0.6" /><GradientStop Color="{ThemeResource BorderCore25}" Offset="0.72" /><GradientStop Color="{ThemeResource SpecEdgeWhite}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - Margin:=-20,0,20,0
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.08" ScaleY="1.08" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="1.2" ScaleY="0.96" />
       - // LiquidGlass2 pill thumb shell matching Control Center (ScreenBackdrop blur + bright-edge border)
   - target: RunUX.ResultsListView#ResultsList > * > Microsoft.UI.Xaml.IUIElementOverrides#PreviewButton
     styles:
       - CornerRadius=25
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
       - // Show/Hide preview button (PalettePreviewButton) - full circle radius
   - target: RunUX.ResultsListView#ResultsList > * > Microsoft.UI.Xaml.IUIElementOverrides#PreviewButton > ContentPresenter#ContentPresenter@CommonStates, RunUX.ResultsListView#ResultsList > * > Microsoft.UI.Xaml.IUIElementOverrides#PreviewButton > * > ContentPresenter#ContentPresenter@CommonStates
     styles:
@@ -872,10 +877,7 @@ controlStyles:
       - Background@Checked:=<SolidColorBrush Color="{ThemeResource ComposerSelectedHoverBg}" />
       - Background@CheckedPointerOver:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.55" />
       - Background@CheckedPressed:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.7" />
-      - BorderBrush@PointerOver:=$fluidBorder
-      - BorderBrush@Pressed:=$fluidBorder
-      - BorderBrush@Checked:=$fluidBorder
-      - BorderBrush@CheckedPointerOver:=$fluidBorder
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="{ThemeResource SpecEdgeRowBtn}" /><GradientStop Offset="0.25" Color="{ThemeResource BorderMid39High}" /><GradientStop Offset="0.75" Color="{ThemeResource BorderMid39High}" /><GradientStop Offset="1" Color="{ThemeResource SpecEdgeRowBtn}" /></LinearGradientBrush>
       - RenderTransformOrigin=0.5,0.5
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
@@ -964,6 +966,7 @@ controlStyles:
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.9" ScaleY="0.9" />
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
       - // Bottom-right primary action button ("Open" / "Apply") - accent glass pill with hover/press scale
   - target: RunUX.ResultsListView#ResultsList > * > Grid@CommonStates > ContentPresenter#ContentPresenter
     styles:
@@ -984,6 +987,7 @@ controlStyles:
       - Background@Selected:=<SolidColorBrush Color="{ThemeResource RowItemSelectedBg}" />
       - Background@PointerOverSelected:=<SolidColorBrush Color="{ThemeResource RowItemSelectedHoverBg}" />
       - Background@PressedSelected:=<SolidColorBrush Color="{ThemeResource RowItemSelectedPressedBg}" />
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
       - // Result row header surface - frosted glass highlight fill matching LiquidGlass2 states
   - target: RunUX.ResultsListView#ResultsList > * > Button#PreviewButton, RunUX.ResultsListView#ResultsList > * > Button#MoreActionsButton, RunUX.ResultsListView#ResultsList > * > Button#ActionButton, RunUX.ResultsListView#ResultsList > * > Button#AttachButton
     styles:
@@ -1001,6 +1005,7 @@ controlStyles:
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.9" ScaleY="0.9" />
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
       - // Circular glass highlight + subtle scale on hover/press for each right-side row icon button
   - target: RunUX.ResultsListView#ResultsList > * > Border#CardSurface
     styles:
@@ -1025,6 +1030,7 @@ controlStyles:
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.06" ScaleY="1.06" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.94" ScaleY="0.94" />
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
       - // Frosted circular glass + hover/press bounce for Win+S back button
   - target: RunUX.SystemComposerControl > Grid#RootGrid > Grid#ClippingAnchor > Microsoft.UI.Xaml.IUIElementOverrides#PaletteComposerInstance > Grid#BackPlate > Border#NavigationBar > Grid > Microsoft.UI.Xaml.IUIElementOverrides#CategoryFilterButton
     styles:
@@ -1042,6 +1048,7 @@ controlStyles:
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.04" ScaleY="1.04" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
       - // Low-opacity accent glass pill + hover/press bounce for Win+S category filter button
   - target: RunUX.ResultsListView#ResultsList > * > Grid#CardFrame > Canvas > Microsoft.UI.Xaml.Shapes.Path#CardFrameFill
     styles:
@@ -1065,18 +1072,19 @@ controlStyles:
       - CornerRadius=25
       - BorderThickness=1
       - Background:=<SolidColorBrush Color="{ThemeResource RowItemHoverBg}" />
-      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource CircleBtnHoverBg}" />
-      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource CircleBtnPressedBg}" />
-      - Background@Checked:=<SolidColorBrush Color="{ThemeResource CircleBtnHoverBg}" />
-      - Background@CheckedPointerOver:=<SolidColorBrush Color="{ThemeResource CircleBtnCheckedHoverBg}" />
-      - Background@CheckedPressed:=<SolidColorBrush Color="{ThemeResource RowItemHoverBg}" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.5" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.7" />
+      - Background@Checked:=<SolidColorBrush Color="{ThemeResource RowItemHoverBg}" />
+      - Background@CheckedPointerOver:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.5" />
+      - Background@CheckedPressed:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.7" />
       - BorderBrush:=$fluidBorder
       - RenderTransformOrigin=0.5,0.5
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
-      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
-      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.9" ScaleY="0.9" />
-      - RenderTransform@CheckedPointerOver:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
-      - RenderTransform@CheckedPressed:=<ScaleTransform ScaleX="0.9" ScaleY="0.9" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.08" ScaleY="1.08" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.94" ScaleY="0.94" />
+      - RenderTransform@CheckedPointerOver:=<ScaleTransform ScaleX="1.08" ScaleY="1.08" />
+      - RenderTransform@CheckedPressed:=<ScaleTransform ScaleX="0.94" ScaleY="0.94" />
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
       - // Circular neutral glass highlight and hover/press bounce for Like / Dislike feedback buttons
   - target: RunUX.ResultsListView#ResultsList > * > ContentPresenter#RenderedCard > * > Button, RunUX.ResultsListView#ResultsList > * > ContentPresenter#RenderedCardVisual > * > Button
     styles:
@@ -1096,7 +1104,8 @@ controlStyles:
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.05" ScaleY="1.05" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
-      - // Accent glass pill fill and hover/press bounce for clickable file paths inside expanded cards
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - // Accent glass pill fill and hover/press bounce for clickable file paths inside expanded Adaptive cards
 themeResourceVariables:
   - AccentColor@Dark={ThemeResource SystemAccentColorLight1}
   - AccentColor@Light={ThemeResource SystemAccentColorDark1}
