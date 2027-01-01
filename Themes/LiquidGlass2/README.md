@@ -73,6 +73,8 @@ controlStyles:
       - Background:=$GlassDark2
       - BorderThickness=1
       - CornerRadius=62
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,64
       - // App folder flyout in pinned app list
   - target: StartMenu.StartHome > Grid#PageRoot
     styles:
@@ -166,6 +168,7 @@ controlStyles:
       - Background@Pressed:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.58" />
       - BorderBrush@PointerOver:=$fluidBorder
       - BorderBrush@Pressed:=$fluidBorder
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
       - // Accent glass hover/press pill for bottom tray Profile & Power button
   - target: StartDocked.AppListViewItem > Grid@CommonStates
     styles:
@@ -182,6 +185,7 @@ controlStyles:
       - Background@Pressed:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.58" />
       - BorderBrush@PointerOver:=$fluidBorder
       - BorderBrush@Pressed:=$fluidBorder
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
       - // Accent glass hover/press pill for bottom tray folder shortcut buttons
   - target: Microsoft.UI.Xaml.Controls.DropDownButton > Grid@CommonStates
     styles:
@@ -193,6 +197,9 @@ controlStyles:
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.05" ScaleY="1.025" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,8
       - // Dropdown button to select the way you wanna see your apps
   - target: Button#AddButton
     styles:
@@ -214,6 +221,7 @@ controlStyles:
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.05" ScaleY="1.05" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
   - target: Button#FolderPlate > Grid@CommonStates > Border
     styles:
       - Background@Normal:=<WindhawkBlur BlurAmount="15" TintColor="{ThemeResource FolderTileNormalBg}"/>
@@ -279,16 +287,21 @@ controlStyles:
       - Background:=<WindhawkBlur BlurAmount="8" TintColor="{ThemeResource TitlePillGlassBg}" TintSaturation="1.5"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeBright}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderMid69}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderMid3C}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
-      - CornerRadius=30
+      - CornerRadius=35
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,48
   - target: Windows.UI.Xaml.Controls.ContentDialog > Border#Container
     styles:
       - Background=Transparent
+      
   - target: Grid#CommandSpace
     styles:
       - Background=Transparent
+      
   - target: Grid#DialogSpace
     styles:
       - Background=Transparent
+      
   - target: ScrollViewer#ContentScrollViewer
     styles:
       - Background=Transparent
@@ -307,12 +320,17 @@ controlStyles:
   - target: Grid#DialogSpace > Grid#CommandSpace > Button#PrimaryButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - Background:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource AccentColor}" TintOpacity="0.5" />
-      - Background@PointerOver:=<WindhawkBlur BlurAmount="12" TintColor="#D09A1B12" TintOpacity="0.5" />
-      - Background@Pressed:=<WindhawkBlur BlurAmount="12" TintColor="#D09A1B12" TintOpacity="0.6" />
+      - Background@PointerOver:=<WindhawkBlur BlurAmount="12" TintColor="#D09A1B12" TintOpacity="0.6" />
+      - Background@Pressed:=<WindhawkBlur BlurAmount="12" TintColor="#D09A1B12" TintOpacity="0.7" />
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeBright}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderMid60High}" Offset="0.17" /><GradientStop Color="{ThemeResource BorderMid39}" Offset="0.27" /><GradientStop Color="{ThemeResource BorderCore20High}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderMid39}" Offset="0.71" /><GradientStop Color="{ThemeResource BorderMid60}" Offset="0.83" /><GradientStop Color="{ThemeResource SpecEdgeSilver}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=16
       - FontWeight=Medium
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - RenderTransformOrigin=0.5,0.7
+      - RenderTransform:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.03" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.97" ScaleY="0.97" />
   - target: Button#SecondaryButton
     styles:
       - Background:=<WindhawkBlur BlurAmount="15" TintColor="{ThemeResource SecondaryBtnBg}"/>
@@ -323,13 +341,18 @@ controlStyles:
   - target: Grid#DialogSpace > Grid#CommandSpace > Button#CloseButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - Background:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource AccentColor}" TintOpacity="0.5" />
-      - Background@PointerOver:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource AccentColor}" TintOpacity="0.4" />
+      - Background@PointerOver:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource AccentColor}" TintOpacity="0.6" />
       - Background@Pressed:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource AccentColor}" TintOpacity="0.7" />
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeBright}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderMid60High}" Offset="0.17" /><GradientStop Color="{ThemeResource BorderMid39}" Offset="0.27" /><GradientStop Color="{ThemeResource BorderCore20High}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderMid39}" Offset="0.71" /><GradientStop Color="{ThemeResource BorderMid60}" Offset="0.83" /><GradientStop Color="{ThemeResource SpecEdgeSilver}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - CornerRadius=16
       - FontWeight=Medium
       - Foreground:=<SolidColorBrush Color="{ThemeResource DialogButtonText}" />
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - RenderTransformOrigin=0.5,0.7
+      - RenderTransform:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.03" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.97" ScaleY="0.97" />
   - target: Grid#RightCompanionContainerGrid
     styles:
       - Height=Auto
@@ -507,8 +530,9 @@ controlStyles:
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.05" ScaleY="1.03" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
       - Shadow:=<ThemeShadow />
-      - Translation=0,0,24
+      - Translation=0,0,16
       - // "Show All" button in Recommended section
   - target: Grid#TopLevelSuggestionsListHeader
     styles:
@@ -522,7 +546,7 @@ controlStyles:
       - Padding={{ -1 * max(44, min(88, RecmHyt * 1)) }},{{ max(0, min(1000, RecmHyt * 0.08)) }},{{ max(0, min(1000, RecmHyt * 0.09)) }},{{ max(0, min(1000, RecmHyt * 0.09)) }}
       - Margin={{ max(52, min(102, RecmHyt * 1.2)) }},{{ max(22, min(44, RecmHyt * 0.5)) }},0,0
       - Shadow:=<ThemeShadow />
-      - Translation=0,0,24
+      - Translation=0,0,16
       - // Bg of recommended/recent section header
   - target: Grid#TopLevelSuggestionsRoot > Grid#TopLevelSuggestionsListHeader > TextBlock#TopLevelSuggestionsListHeaderText
     styles:
@@ -548,7 +572,7 @@ controlStyles:
       - Padding={{ max(44, min(88, AllAppHyt * 1)) }},{{ max(5, min(1000, AllAppHyt * 0.1)) }},{{ max(44, min(88, AllAppHyt * 1)) }},{{ max(6, min(1000, AllAppHyt * 0.11)) }}
       - Margin={{ max(52, min(102, AllAppHyt * 1.12)) }},{{RecVis * 15}},{{ max(52, min(102, AllAppHyt * 1.12)) }},0
       - Shadow:=<ThemeShadow />
-      - Translation=0,0,24
+      - Translation=0,0,16
   - target: Button#HideMoreSuggestionsButton
     styles:
       - Margin=0,{{ max(65, min(100, MenuHeight * 0.106)) }},{{ max(48, min(70, MenuWidth * 0.075)) }},0
@@ -560,7 +584,7 @@ controlStyles:
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.05" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
       - Shadow:=<ThemeShadow />
-      - Translation=0,0,24
+      - Translation=0,0,16
       - CornerRadius=16
       - // "Back" button inside expanded recommended section
   - target: Button#HideMoreSuggestionsButton > Grid@CommonStates > Border#BackgroundBorder
@@ -581,6 +605,8 @@ controlStyles:
   - target: ListView#RecommendedList
     styles:
       - Margin=0,{{ -1 * max(100, min(180, MenuHeight * 0.165)) }},0,0
+      - ItemContainerTransitions:=<TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="True" FromHorizontalOffset="0" FromVerticalOffset="40" /><AddDeleteThemeTransition /><RepositionThemeTransition /></TransitionCollection>
+      - // Staggered ladder slide-in toward the right for expanded Recommended items
   - target: Grid#MoreSuggestionsRoot > Grid > * > ListView#RecommendedList
     styles:
       - Margin=0
@@ -632,6 +658,7 @@ controlStyles:
       - BorderBrush@Pressed:=$startItemFluidBorder
       - BackgroundSizing=InnerBorderEdge
       - CornerRadius=18
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.12" />
   - target: Border#ContentBorder@CommonStates > Grid#DroppedFlickerWorkaroundWrapper > ContentPresenter#ContentPresenter > ContentControl > Grid#RootGrid > Border#LogoBackgroundPlate > Image#AllAppsItemLogo
     styles:
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.8" ScaleY="0.8" />
@@ -703,6 +730,10 @@ controlStyles:
   - target: GridView#RecommendedList > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter
     styles:
       - Margin=0
+  - target: Grid#MoreSuggestionsRoot > GridView#RecommendedList > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter, Grid#MoreSuggestionsRoot > Grid > GridView#RecommendedList > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter, Grid#MoreSuggestionsRoot > Grid > * > GridView#RecommendedList > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter
+    styles:
+      - Margin=0,{{ max(100, min(180, MenuHeight * 0.165)) }},0,{{ max(60, min(100, MenuHeight * 0.1)) }}
+      - // Overrides Margin=0 above strictly for the brief 2-column GridView inside MoreSuggestionsRoot to avoid that 0.5 flicker
   - target: GridView#PinnedList > Border > ScrollViewer > Border > Grid > ScrollContentPresenter > ItemsPresenter > ItemsWrapGrid > GridViewItem
     styles:
       - Width=Auto
@@ -742,6 +773,7 @@ controlStyles:
       - CornerRadius=40
       - Shadow:=<ThemeShadow />
       - Translation=0,0,32
+      - Background:=Transparent
   - target: Windows.UI.Xaml.Controls.FlyoutPresenter > Windows.UI.Xaml.Controls.Border
     styles:
       - Background:=Transparent
@@ -762,6 +794,10 @@ controlStyles:
   - target: AccountControl.View.UserProfileView
     styles:
       - Margin=10
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,16
+      - Transitions:=<TransitionCollection><EntranceThemeTransition FromHorizontalOffset="0" FromVerticalOffset="18" /></TransitionCollection>
+      - // Only the "Account" part in whole flyout without the Microsoft 365 / Cloud storage / view my benefit buttons
   - target: AccountControl.View.UserProfileView > Grid
     styles:
       - Background:=<WindhawkBlur BlurAmount="10" TintColor="{ThemeResource SearchBoxGlassBg}" TintSaturation="1.5" />
@@ -775,12 +811,14 @@ controlStyles:
       - BorderThickness=1
       - CornerRadius=20
       - Margin=0,10,15,0
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,8
+      - Transitions:=<TransitionCollection><EntranceThemeTransition FromHorizontalOffset="0" FromVerticalOffset="12" /></TransitionCollection>
   - target: AccountControl.View.DeviceOpsView > StackPanel@CommonStates > Button
     styles:
       - Margin=0
       - Background:=Transparent
       - CornerRadius=20
-  # === New Win+S Search Panel (ShellHost.exe / WinUI 3 / RunUX ONLY) ===
   - target: RunUX.ResultsListView#ResultsList > * > Grid#SliderContainer
     styles:
       - MinHeight=25
@@ -1336,7 +1374,7 @@ webContentStyles:
       - 'background: rgba(255, 255, 255, 0.11) !important'
       - 'border-radius: 18px !important'
       - // Same highlight for group headers with a "See more" link
-  - target: '.suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)))'
+  - target: .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)))
     styles:
       - 'border-radius: 999px !important'
       - 'border: 1px solid transparent !important'
@@ -1344,35 +1382,35 @@ webContentStyles:
       - 'overflow: hidden !important'
       - 'transition: background-color 0.083s ease-in-out, border-color 0.083s ease-in-out !important'
       - // Circular shape strictly for leaf inline Run as admin / Pin / Close (X) buttons
-  - target: '.suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))):hover'
+  - target: .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))):hover
     styles:
       - 'background-color: color-mix(in srgb, AccentColor 32%, transparent) !important'
       - 'border-radius: 999px !important'
       - 'border: 1px solid color-mix(in srgb, AccentColor 60%, rgba(210, 210, 210, 0.35)) !important'
       - 'margin-right: 1px !important'
       - // Low-opacity accent circular hover pill for inline Run as admin / Pin buttons
-  - target: '.suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))):active'
+  - target: .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))):active
     styles:
       - 'background-color: color-mix(in srgb, AccentColor 52%, transparent) !important'
       - 'border-radius: 999px !important'
       - 'border: 1px solid color-mix(in srgb, AccentColor 75%, rgba(255, 255, 255, 0.4)) !important'
       - 'margin-right: 1px !important'
       - // Deeper accent circular click state for inline Run as admin / Pin buttons
-  - target: 'html body .suggestion .removeIcon:hover, html body .suggestion .removeIcon button:hover, html body .suggestion button:has(.removeIcon):hover, html body .suggestion button[aria-label*="Remove" i]:hover, html body .suggestion button[aria-label*="Delete" i]:hover, html body .suggestion button[title*="Remove" i]:hover, html body .suggestion button[title*="Delete" i]:hover, html body .suggestion [role="button"][aria-label*="Remove" i]:hover, html body .suggestion [role="button"][aria-label*="Delete" i]:hover'
+  - target: html body .suggestion .removeIcon:hover, html body .suggestion .removeIcon button:hover, html body .suggestion button:has(.removeIcon):hover, html body .suggestion button[aria-label*="Remove" i]:hover, html body .suggestion button[aria-label*="Delete" i]:hover, html body .suggestion button[title*="Remove" i]:hover, html body .suggestion button[title*="Delete" i]:hover, html body .suggestion [role="button"][aria-label*="Remove" i]:hover, html body .suggestion [role="button"][aria-label*="Delete" i]:hover
     styles:
       - 'background-color: rgba(196, 43, 28, 0.45) !important'
       - 'border-radius: 999px !important'
       - 'border: 1px solid rgba(255, 110, 95, 0.60) !important'
       - 'margin-right: 1px !important'
       - // Low-opacity reddish circular hover pill strictly for the Close/Remove (X) button
-  - target: 'html body .suggestion .removeIcon:active, html body .suggestion .removeIcon button:active, html body .suggestion button:has(.removeIcon):active, html body .suggestion button[aria-label*="Remove" i]:active, html body .suggestion button[aria-label*="Delete" i]:active, html body .suggestion button[title*="Remove" i]:active, html body .suggestion button[title*="Delete" i]:active, html body .suggestion [role="button"][aria-label*="Remove" i]:active, html body .suggestion [role="button"][aria-label*="Delete" i]:active'
+  - target: html body .suggestion .removeIcon:active, html body .suggestion .removeIcon button:active, html body .suggestion button:has(.removeIcon):active, html body .suggestion button[aria-label*="Remove" i]:active, html body .suggestion button[aria-label*="Delete" i]:active, html body .suggestion button[title*="Remove" i]:active, html body .suggestion button[title*="Delete" i]:active, html body .suggestion [role="button"][aria-label*="Remove" i]:active, html body .suggestion [role="button"][aria-label*="Delete" i]:active
     styles:
       - 'background-color: rgba(154, 27, 18, 0.68) !important'
       - 'border-radius: 999px !important'
       - 'border: 1px solid rgba(255, 130, 115, 0.78) !important'
       - 'margin-right: 1px !important'
       - // Deeper crimson click state strictly for the Close/Remove (X) button
-  - target: 'html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)))::before, html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)))::after, html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))) *, html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))) *:hover, html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))) *:focus, html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))) *::before, html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))) *::after'
+  - target: html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)))::before, html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText)))::after, html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))) *, html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))) *:hover, html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))) *:focus, html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))) *::before, html body .suggestion :where(button, [role="button"]):where(:not(:has(img)):not(:has(button)):not(:has([role="button"])):not(:has(.details)):not(:has(.primaryText))) *::after
     styles:
       - 'background-color: transparent !important'
       - 'background: transparent !important'
@@ -1425,11 +1463,11 @@ webContentStyles:
       - 'padding: 6px !important'
       - 'box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important'
       - // Translucent neutral Liquid Glass for right-click menus and the Options dropdown (zero accent)
-  - target: '.contextMenu::before, .contextMenu::after, ul.contextMenu::before, ul.contextMenu::after, [role="menu"]::before, [role="menu"]::after'
+  - target: .contextMenu::before, .contextMenu::after, ul.contextMenu::before, ul.contextMenu::after, [role="menu"]::before, [role="menu"]::after
     styles:
       - 'display: none !important'
       - // Removes default square backdrop pseudo-elements behind rounded menus
-  - target: '.contextMenu li, ul.contextMenu li, .contextMenu [role="menuitem"], .contextMenu button, [role="menu"] li, [role="menu"] [role="menuitem"], [role="menu"] button'
+  - target: .contextMenu li, ul.contextMenu li, .contextMenu [role="menuitem"], .contextMenu button, [role="menu"] li, [role="menu"] [role="menuitem"], [role="menu"] button
     styles:
       - 'background: transparent !important'
       - 'background-color: transparent !important'
@@ -1442,7 +1480,7 @@ webContentStyles:
     styles:
       - 'width: 100% !important'
       - // Makes up for the side margins removed above, which the default width leaves room for
-  - target: '.contextMenu li:hover, .contextMenu li.selected, ul.contextMenu li:hover, ul.contextMenu li.selected, .contextMenu [role="menuitem"]:hover, .contextMenu button:hover, [role="menu"] li:hover, [role="menu"] [role="menuitem"]:hover, [role="menu"] button:hover'
+  - target: .contextMenu li:hover, .contextMenu li.selected, ul.contextMenu li:hover, ul.contextMenu li.selected, .contextMenu [role="menuitem"]:hover, .contextMenu button:hover, [role="menu"] li:hover, [role="menu"] [role="menuitem"]:hover, [role="menu"] button:hover
     styles:
       - 'background: rgba(255, 255, 255, 0.14) !important'
       - 'background-color: rgba(255, 255, 255, 0.14) !important'
@@ -1541,7 +1579,6 @@ webContentStyles:
       - 'background-color: color-mix(in srgb, AccentColor 58%, transparent) !important'
       - 'border: 1px solid color-mix(in srgb, AccentColor 85%, rgba(255, 255, 255, 0.55)) !important'
       - // Deeper accent click state for "Open" and "Options v" buttons
-  # === Light Mode Overrides for Classic Search (webContentStyles) ===
   - target: .lightTheme.zeroInput19H1 [role="heading"]:not(.groupHeader):not(.groupTitle):not(:has([role="heading"])), .lightTheme.zeroInput19H1 h2, .lightTheme.zeroInput19H1 .headerTitle, .lightTheme.zeroInput19H1 .recentHeader
     styles:
       - 'background-color: rgba(226, 231, 238, 0.30) !important'
@@ -1577,11 +1614,11 @@ webContentStyles:
       - 'border: 1px solid rgba(20, 24, 32, 0.18) !important'
       - 'box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16) !important'
       - // Light mode macOS 27 translucent Liquid Glass for right-click menus and Options dropdown
-  - target: '.lightTheme .contextMenu li, .lightTheme ul.contextMenu li, .lightTheme .contextMenu [role="menuitem"], .lightTheme .contextMenu button, .lightTheme [role="menu"] li, .lightTheme [role="menu"] [role="menuitem"], .lightTheme [role="menu"] button'
+  - target: .lightTheme .contextMenu li, .lightTheme ul.contextMenu li, .lightTheme .contextMenu [role="menuitem"], .lightTheme .contextMenu button, .lightTheme [role="menu"] li, .lightTheme [role="menu"] [role="menuitem"], .lightTheme [role="menu"] button
     styles:
       - 'color: #16181D !important'
       - // Light mode dark text inside right-click and Options menus
-  - target: '.lightTheme .contextMenu li:hover, .lightTheme .contextMenu li.selected, .lightTheme ul.contextMenu li:hover, .lightTheme ul.contextMenu li.selected, .lightTheme .contextMenu [role="menuitem"]:hover, .lightTheme .contextMenu button:hover, .lightTheme [role="menu"] li:hover, .lightTheme [role="menu"] [role="menuitem"]:hover, .lightTheme [role="menu"] button:hover'
+  - target: .lightTheme .contextMenu li:hover, .lightTheme .contextMenu li.selected, .lightTheme ul.contextMenu li:hover, .lightTheme ul.contextMenu li.selected, .lightTheme .contextMenu [role="menuitem"]:hover, .lightTheme .contextMenu button:hover, .lightTheme [role="menu"] li:hover, .lightTheme [role="menu"] [role="menuitem"]:hover, .lightTheme [role="menu"] button:hover
     styles:
       - 'background: rgba(24, 30, 38, 0.10) !important'
       - 'background-color: rgba(24, 30, 38, 0.10) !important'
