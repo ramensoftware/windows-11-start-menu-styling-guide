@@ -861,7 +861,7 @@ controlStyles:
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeWhite}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderCore25}" Offset="0.28" /><GradientStop Color="{ThemeResource BorderCore19}" Offset="0.4" /><GradientStop Color="{ThemeResource BorderCore19}" Offset="0.6" /><GradientStop Color="{ThemeResource BorderCore25}" Offset="0.72" /><GradientStop Color="{ThemeResource SpecEdgeWhite}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - Margin:=-14,0,23,0
-      - // 3px narrower than the thumb on each side, which leaves room to grow at the ends of the track.
+      - // Leaves about 4px at each end of the slider, where the thumb grows on hover and press.
       - RenderTransformOrigin=0.5,0.5
       - RenderTransform:=<ScaleTransform ScaleX="1" ScaleY="1" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.08" ScaleY="1.08" />
