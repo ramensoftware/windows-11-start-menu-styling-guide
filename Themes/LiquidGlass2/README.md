@@ -828,10 +828,6 @@ controlStyles:
       - MinHeight=25
       - Margin=0
       - // Keeps the taller 26px LiquidGlass2 slider thumb and 20px track from clipping
-  - target: RunUX.ResultsListView#ResultsList > * > Grid#HorizontalTemplate
-    styles:
-      - Margin=0,0,0,0
-      - // Fits the 20px inset of the track, which would clip the thumb at the maximum.
   - target: RunUX.ResultsListView#ResultsList > * > Grid#HorizontalTemplate > Microsoft.UI.Xaml.Shapes.Rectangle#HorizontalTrackRect
     styles:
       - Height=20
