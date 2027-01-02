@@ -187,10 +187,13 @@ controlStyles:
       - BorderBrush@Pressed:=$fluidBorder
       - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
       - // Accent glass hover/press pill for bottom tray folder shortcut buttons
+  - target: Microsoft.UI.Xaml.Controls.DropDownButton#ViewSelectionButton
+    styles:
+      - CornerRadius=15
+      - Margin=0,0,{{ 52 - max(50, min(100, MenuHeight * 0.068)) }},0
   - target: Microsoft.UI.Xaml.Controls.DropDownButton > Grid@CommonStates
     styles:
       - CornerRadius=15
-      - Margin=0,0,{{ -1 * max(50, min(100, MenuHeight * 0.068)) }},0
       - Background:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource DropDownGlassBg}" />
       - BorderBrush:=<LinearGradientBrush StartPoint="0.45,0" EndPoint="0.55,1"><GradientStop Color="{ThemeResource SpecEdgeMidSilver}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderCore05Light}" Offset="0.28" /><GradientStop Color="{ThemeResource BorderCore04Soft}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderCore05Light}" Offset="0.72" /><GradientStop Color="{ThemeResource SpecEdgeMidSoft}" Offset="1" /></LinearGradientBrush>
       - RenderTransformOrigin=0.5,0.8
@@ -576,6 +579,7 @@ controlStyles:
   - target: Button#HideMoreSuggestionsButton
     styles:
       - Margin=0,{{ max(65, min(100, MenuHeight * 0.106)) }},{{ max(48, min(70, MenuWidth * 0.075)) }},0
+      - Canvas.ZIndex=10
       - // "Back" button inside expanded recommended section
   - target: Button#HideMoreSuggestionsButton > Grid@CommonStates
     styles:
@@ -824,6 +828,10 @@ controlStyles:
       - MinHeight=25
       - Margin=0
       - // Keeps the taller 26px LiquidGlass2 slider thumb and 20px track from clipping
+  - target: RunUX.ResultsListView#ResultsList > * > Grid#HorizontalTemplate
+    styles:
+      - Margin=0,0,0,0
+      - // Fits the 20px inset of the track, which would clip the thumb at the maximum.
   - target: RunUX.ResultsListView#ResultsList > * > Grid#HorizontalTemplate > Microsoft.UI.Xaml.Shapes.Rectangle#HorizontalTrackRect
     styles:
       - Height=20
@@ -832,21 +840,21 @@ controlStyles:
       - Fill:=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.2" />
       - Stroke:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeSoft}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderMid40}" Offset="0.2" /><GradientStop Color="{ThemeResource BorderCore19}" Offset="0.5" /><GradientStop Color="{ThemeResource BorderMid40}" Offset="0.8" /><GradientStop Color="{ThemeResource SpecEdgeSoft}" Offset="1" /></LinearGradientBrush>
       - StrokeThickness=1
-      - Margin:=20,0,20,0
+      - Margin:=28,0,23,0
       - // Thick frosted glass track matching Control Center slider
   - target: RunUX.ResultsListView#ResultsList > * > Grid#HorizontalTemplate > Microsoft.UI.Xaml.Shapes.Rectangle#HorizontalDecreaseRect
     styles:
       - Height=18
       - RadiusX=10
       - RadiusY=10
-      - Margin=20,0,0,0
+      - Margin=28,0,-10,0
       - Fill:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="1" />
       - // Accent progress fill flowing slightly under the translucent pill thumb
   - target: RunUX.ResultsListView#ResultsList > * > Grid#HorizontalTemplate > Microsoft.UI.Xaml.Controls.Primitives.Thumb#HorizontalThumb
     styles:
       - Visibility=Visible
       - Height=26
-      - Width=45
+      - Width=51
       - CornerRadius=12
       - Background:=Transparent
       - // Hides the default inner blue dot and sets the LiquidGlass2 pill size
@@ -856,7 +864,8 @@ controlStyles:
       - Background:=<WindhawkBlur BlurAmount="3" TintColor="{ThemeResource SliderThumbBg}" TintSaturation="1.5" />
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SpecEdgeWhite}" Offset="0.0" /><GradientStop Color="{ThemeResource BorderCore25}" Offset="0.28" /><GradientStop Color="{ThemeResource BorderCore19}" Offset="0.4" /><GradientStop Color="{ThemeResource BorderCore19}" Offset="0.6" /><GradientStop Color="{ThemeResource BorderCore25}" Offset="0.72" /><GradientStop Color="{ThemeResource SpecEdgeWhite}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
-      - Margin:=-20,0,20,0
+      - Margin:=-14,0,23,0
+      - // 3px narrower than the thumb on each side, which leaves room to grow at the ends of the track.
       - RenderTransformOrigin=0.5,0.5
       - RenderTransform:=<ScaleTransform ScaleX="1" ScaleY="1" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.08" ScaleY="1.08" />
@@ -865,7 +874,6 @@ controlStyles:
   - target: RunUX.ResultsListView#ResultsList > * > Microsoft.UI.Xaml.IUIElementOverrides#PreviewButton
     styles:
       - CornerRadius=25
-      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
       - // Show/Hide preview button (PalettePreviewButton) - full circle radius
   - target: RunUX.ResultsListView#ResultsList > * > Microsoft.UI.Xaml.IUIElementOverrides#PreviewButton > ContentPresenter#ContentPresenter@CommonStates, RunUX.ResultsListView#ResultsList > * > Microsoft.UI.Xaml.IUIElementOverrides#PreviewButton > * > ContentPresenter#ContentPresenter@CommonStates
     styles:
@@ -884,6 +892,7 @@ controlStyles:
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.9" ScaleY="0.9" />
       - RenderTransform@CheckedPointerOver:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
       - RenderTransform@CheckedPressed:=<ScaleTransform ScaleX="0.9" ScaleY="0.9" />
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
       - // Circular glass highlight + accent hover + bounce for Show/Hide preview button
   - target: Microsoft.UI.Xaml.Controls.MenuFlyoutPresenter
     styles:
@@ -1100,7 +1109,7 @@ controlStyles:
       - Background@Pressed:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.75" />
       - BorderBrush:=$fluidBorder
       - Margin:=0,0,4,0
-      - RenderTransformOrigin=0.5,0.5
+      - RenderTransformOrigin=0.75,0.5
       - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
       - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.05" ScaleY="1.05" />
       - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
@@ -1197,8 +1206,6 @@ themeResourceVariables:
   - CircleBtnHoverBg@Light=#22181E26
   - CircleBtnPressedBg@Dark=#1AFFFFFF
   - CircleBtnPressedBg@Light=#30181E26
-  - CircleBtnCheckedHoverBg@Dark=#48FFFFFF
-  - CircleBtnCheckedHoverBg@Light=#34181E26
   - MainBorderEdge@Dark=#70909090
   - MainBorderEdge@Light=#8CFFFFFF
   - MainBorderCore@Dark=#10404040
