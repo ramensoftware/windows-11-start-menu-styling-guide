@@ -1099,6 +1099,10 @@ controlStyles:
     styles:
       - CornerRadius=14
       - // Clickable path / action button inside expanded Adaptive Cards - pill radius
+  - target: RunUX.ResultsListView#ResultsList > * > ContentPresenter#RenderedCard > * > Button[HorizontalAlignment=2], RunUX.ResultsListView#ResultsList > * > ContentPresenter#RenderedCardVisual > * > Button[HorizontalAlignment=2]
+    styles:
+      - Margin=14,0,0,0
+      - // Leaves room for the path button to grow to the left on hover when the path fills the row
   - target: RunUX.ResultsListView#ResultsList > * > ContentPresenter#RenderedCard > * > Button > ContentPresenter#ContentPresenter@CommonStates, RunUX.ResultsListView#ResultsList > * > ContentPresenter#RenderedCardVisual > * > Button > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - CornerRadius=14
