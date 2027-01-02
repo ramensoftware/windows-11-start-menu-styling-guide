@@ -1103,6 +1103,10 @@ controlStyles:
     styles:
       - Margin=14,0,0,0
       - // Leaves room for the path button to grow to the left on hover when the path fills the row
+  - target: RunUX.ResultsListView#ResultsList > * > ContentPresenter#RenderedCard > * > Button > Grid#RootGrid, RunUX.ResultsListView#ResultsList > * > ContentPresenter#RenderedCardVisual > * > Button > Grid#RootGrid
+    styles:
+      - CornerRadius=20
+      - // Hover fill of the full-width button of web cards ("Learn more") - same radius as its border
   - target: RunUX.ResultsListView#ResultsList > * > ContentPresenter#RenderedCard > * > Button > ContentPresenter#ContentPresenter@CommonStates, RunUX.ResultsListView#ResultsList > * > ContentPresenter#RenderedCardVisual > * > Button > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - CornerRadius=14
